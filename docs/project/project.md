@@ -1584,6 +1584,8 @@ The principal findings are summarized below.
 | Remote deployment | Application, Prometheus, and Grafana verified on Jetstream2 |
 | Hybrid AI architecture | Provider integration, caching, inference budgeting, and fallback implemented |
 | HighErrorRate experiment | 481 HTTP 500 responses; 93.68% observed error ratio; alert fired and recovered |
+| Redis concurrency | 20 simultaneous attempts; 10 accepted and 10 rejected |
+| Redis failure resilience | Monitoring and rule-based diagnosis remained operational during Redis outage |
 | Live AI diagnostic evaluation | Pending |
 
 Overall, the results demonstrate that the prototype integrates application monitoring, incident detection, troubleshooting recommendations, and supporting reliability mechanisms.
