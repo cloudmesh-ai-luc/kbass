@@ -1142,7 +1142,7 @@ The recorded automated test execution produced the results presented in Table 5.
 | Tests passed | 156 |
 | Additional subtests passed | 10 |
 | Failed tests | 0 |
-| Recorded execution time | 0.47 seconds |
+| Recorded execution time | 0.53 seconds |
 
 All 156 tests and 10 additional subtests completed successfully, with no recorded test failures.
 
@@ -1503,9 +1503,53 @@ Additional reliability mechanisms include:
 
 Automated tests verified the expected fallback behavior and inference-budget decisions.
 
+### 5.7.3 Redis Inference Budget and Failure Resilience Experiments
+
+Additional controlled experiments evaluated the shared Redis-backed inference budget, concurrent reservation behavior, and application operation during Redis unavailability.
+
+The configured inference budget permitted a maximum of 10 inference attempts within a rolling 60-second window.
+
+A concurrent reservation experiment submitted 20 simultaneous requests to Redis using the implemented Lua-based reservation logic. The experiment produced the following results:
+
+**Table 5.5. Concurrent Redis Inference Budget Results**
+
+| Metric | Result |
+|---|---:|
+| Concurrent reservation attempts | 20 |
+| Accepted reservations | 10 |
+| Rejected reservations | 10 |
+| Final Redis reservations | 10 |
+| Configured budget | 10 per 60 seconds |
+
+The results demonstrate that the Redis reservation mechanism maintained the configured limit under concurrent access. No more than 10 reservations were accepted during the experiment.
+
+A separate failure-resilience experiment evaluated the application's behavior when Redis became unavailable. The Redis container was deliberately stopped while the Flask application, Prometheus, Grafana, and cAdvisor remained operational.
+
+The application health endpoint continued returning HTTP 200 responses. A controlled workload generated 45 HTTP 500 requests, resulting in a HighErrorRate incident.
+
+The incident API successfully returned the detected incident with a rule-based diagnosis, despite AI assistance remaining enabled. This behavior was consistent with the implementation's fail-closed inference-budget policy: when the shared Redis budget could not be checked, AI inference was not attempted and deterministic troubleshooting recommendations were returned instead.
+
+Redis was subsequently restarted, and connectivity was verified successfully using the Redis PING command, which returned PONG.
+
+**Table 5.6. Redis Failure and Recovery Results**
+
+| Measurement | Observed result |
+|---|---|
+| Redis during failure experiment | Stopped |
+| Flask health endpoint | HTTP 200 |
+| Controlled HTTP error workload | 45 requests |
+| HighErrorRate incident | Firing |
+| Incident API | Successful |
+| Diagnosis type during Redis outage | Rule-based |
+| Redis after recovery | PONG |
+
+Together, these experiments demonstrate two important reliability properties: atomic enforcement of the shared inference budget under concurrent requests and continued availability of monitoring and deterministic troubleshooting during a Redis outage.
+
+The results also illustrate the distinction between the availability of the monitoring application and the availability of its optional AI capabilities. Redis unavailability prevented AI inference but did not prevent incident detection or rule-based diagnosis.
+
 These mechanisms demonstrate that the AI component is designed to operate as an optional enhancement rather than a mandatory dependency of the monitoring system.
 
-### 5.7.3 Evaluation Limitations
+### 5.7.4 Evaluation Limitations
 
 Although the hybrid architecture and its supporting reliability mechanisms have been implemented, a comprehensive quantitative evaluation of live AI inference has not yet been completed.
 
