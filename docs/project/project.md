@@ -1647,7 +1647,11 @@ The alert detection experiments demonstrated that Prometheus could identify appl
 
 Remote deployment validation further demonstrated that the application and its monitoring infrastructure could operate outside the local development environment. Successful Prometheus target discovery and Grafana health verification provided evidence of basic monitoring integration on Jetstream2.
 
-Finally, the hybrid AI architecture demonstrates an approach in which deterministic troubleshooting remains available independently of external inference services. Provider integration, response validation, diagnosis caching, and inference budgeting provide supporting mechanisms for this design. Nevertheless, the effectiveness of live AI-generated diagnoses has not yet been established through quantitative experiments.
+Finally, the hybrid AI architecture demonstrates an approach in which deterministic troubleshooting remains available independently of optional inference services. Provider integration, response validation, diagnosis caching, and inference budgeting provide supporting mechanisms for this design.
+
+The additional Redis experiments provide evidence of the reliability of these mechanisms under concurrent access and supporting-service failure. In the concurrency experiment, 20 simultaneous reservation attempts resulted in 10 accepted and 10 rejected requests, consistent with the configured inference limit. In a separate Redis outage experiment, the application continued responding to health checks and returning rule-based incident diagnoses while Redis was unavailable. These observations demonstrate that the shared inference budget can enforce a limit under concurrent access and that the monitoring application can retain its core troubleshooting functionality when its shared budgeting service fails.
+
+Nevertheless, the effectiveness and accuracy of live AI-generated diagnoses have not yet been established through quantitative experiments.
 
 Taken together, these findings demonstrate functional integration and operational feasibility within the scope of the prototype, while leaving broader scalability and diagnostic effectiveness for future evaluation.
 
@@ -1790,7 +1794,11 @@ This design reduces the dependency of core troubleshooting functionality on exte
 
 The implementation incorporates several mechanisms supporting reliable operation, including bounded diagnosis caching, inference budgeting, Redis-backed shared limits, structured response validation, and explicit handling of supporting-service failures.
 
-These mechanisms address practical concerns associated with integrating AI services into an operational monitoring application.
+The Redis-backed inference budget is particularly important when multiple application workers may attempt AI inference concurrently. The controlled concurrency experiment demonstrated that the implemented Lua-based reservation mechanism accepted 10 of 20 simultaneous attempts, maintaining the configured maximum of 10 reservations within the rolling 60-second window. This provides experimental evidence that the shared budget prevents concurrent workers from independently exceeding the configured limit.
+
+The Redis outage experiment further demonstrated the value of the hybrid troubleshooting architecture. When Redis was stopped, the application continued responding to health checks and its incident API returned rule-based diagnostic recommendations rather than attempting AI inference without a verified budget reservation. Redis recovery was subsequently confirmed through a successful connectivity check.
+
+These findings illustrate a useful separation between core monitoring functionality and optional AI capabilities. A failure in supporting infrastructure can restrict AI-assisted operations without necessarily disabling incident detection or deterministic troubleshooting. However, the experiments establish behavior under the tested conditions rather than comprehensive production reliability.
 
 ### 6.4.4 Security-Conscious Application Management
 
@@ -1843,9 +1851,13 @@ The implementation therefore separated registration, approval, target preview, a
 
 Measuring alert detection and recovery required controlled application failures and repeated observations of Prometheus alert states.
 
-The experiments highlighted the importance of distinguishing application failure time, container command completion, alert evaluation, and client-observed state transitions.
+The experiments highlighted the importance of distinguishing application failure time, container command completion, alert evaluation, and client-observed state transitions. This distinction is important when interpreting monitoring latency measurements.
 
-This distinction is important when interpreting monitoring latency measurements.
+The additional Redis outage experiment provided another important operational observation. Although the shared inference-budget service was unavailable, the Flask application continued responding to health checks and the incident API returned rule-based recommendations for a detected HighErrorRate incident. This demonstrated that the failure of an optional supporting service did not automatically result in the loss of the core monitoring and troubleshooting workflow.
+
+The concurrent reservation experiment also highlighted the importance of testing shared resource controls under simultaneous access rather than relying exclusively on sequential functional tests. The observed 10 accepted and 10 rejected reservations provided evidence that the configured shared inference limit was maintained during the tested concurrent workload.
+
+These experiments reinforced the importance of evaluating not only whether individual components work under normal conditions, but also how the overall application behaves when supporting services become unavailable or multiple workers compete for shared resources.
 
 ### 6.6.5 Managing Development Scope
 
