@@ -1,12 +1,14 @@
 # AI-Assisted Cloud Monitoring and Troubleshooting Dashboard
 
-**Academic Project Report**
+## Academic Project Report
 
-**Student:** Khalidou Bass
-**Course:** COMP 488 – Cloud Computing, DevOps, and AI
-**Instructor:** Gregor von Laszewski
-**Institution:** Loyola University Chicago
-**Date:** November 2026
+| **Academic Information** | **Details** |
+|:---|:---|
+| Student | Khalidou Bass |
+| Course | COMP 488 – Cloud Computing, DevOps, and AI |
+| Instructor | Gregor von Laszewski |
+| Institution | Loyola University Chicago |
+| Date | November 2026 |
 
 ---
 
@@ -1916,11 +1918,11 @@ In conclusion, this project demonstrates the successful implementation and exper
 
 [6] P. Notaro, J. Cardoso, and M. Gerndt, "A Survey of AIOps Methods for Failure Management," ACM Transactions on Intelligent Systems and Technology, vol. 12, no. 6, Art. no. 81, Nov. 2021, doi: 10.1145/3483424.
 
-[7] L. Zhang et al., "A Survey of AIOps in the Era of Large Language Models," ACM Computing Surveys, vol. 58, no. 2, Art. no. 44, pp. 1–35, 2026, doi: 10.1145/3746635.
+[7] L. Zhang, T. Jia, M. Jia, Y. Wu, and A. Liu, "A Survey of AIOps in the Era of Large Language Models," ACM Computing Surveys, vol. 58, no. 2, Art. no. 44, pp. 1–35, 2026, doi: 10.1145/3746635.
 
 [8] X. Zhang et al., "Automated Root Causing of Cloud Incidents using In-Context Learning with GPT-4," in Companion Proceedings of the 32nd ACM International Conference on the Foundations of Software Engineering (FSE Companion 2024), 2024, pp. 266–277, doi: 10.1145/3663529.3663846.
 
-[9] Y. Chen et al., "Automatic Root Cause Analysis via Large Language Models for Cloud Incidents," in Proceedings of the 19th ACM European Conference on Computer Systems (EuroSys 2024), 2024, pp. 674–688, doi: 10.1145/3627703.3629553.
+[9] Y. Chen, H. Xie, M. Ma, Y. Kang, and X. Gao, "Automatic Root Cause Analysis via Large Language Models for Cloud Incidents," in Proceedings of the 19th ACM European Conference on Computer Systems (EuroSys 2024), 2024, pp. 674–688, doi: 10.1145/3627703.3629553.
 
 [10] T. Ahmed, S. Ghosh, C. Bansal, T. Zimmermann, X. Zhang, and S. Rajmohan, "Recommending Root-Cause and Mitigation Steps for Cloud Incidents using Large Language Models," in Proceedings of the 2023 IEEE/ACM 45th International Conference on Software Engineering (ICSE), 2023, pp. 1737–1749, doi: 10.1109/ICSE48619.2023.00149.
 
