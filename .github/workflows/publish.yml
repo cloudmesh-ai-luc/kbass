@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - main
+      - project-implementation
 
 permissions:
   contents: write
