@@ -7,7 +7,7 @@
 **Course:** COMP 488 – Cloud Computing, DevOps, and AI  
 **Instructor:** Gregor von Laszewski  
 **Date:** October 2026
-**Status:** In Progress – Monitoring and Rule-Based Troubleshooting Implemented
+**Status:** In Progress – Monitoring, Rule-Based Troubleshooting, and Hybrid AI Integration Implemented
 
 ## 1. Project Overview
 
@@ -21,7 +21,7 @@ The primary objective remains to build a reliable end-to-end cloud monitoring an
 
 ## 2. System Overview and Implementation
 
-The system follows a phased implementation approach. The core monitoring pipeline, incident API, and rule-based troubleshooting are implemented. LLM-assisted analysis, performance evaluation, and cloud deployment remain planned:
+The system follows a phased implementation approach. The core monitoring pipeline, incident API, rule-based troubleshooting, and optional LLM integration are implemented. Local monitoring and performance evaluations have been conducted; live LLM evaluation and cloud deployment remain planned:
 
 1. **Application Deployment:** Deploy a containerized Python/Flask web application locally and to selected cloud environments.
 2. **Monitoring and Metrics Collection:** Collect application performance metrics, availability information, and relevant operational data.
@@ -40,7 +40,7 @@ The target architecture consists of:
 - **Application Layer:** A containerized Flask application exposing health information and monitoring metrics.
 - **Monitoring Layer:** Prometheus for metrics collection and alert evaluation.
 - **Visualization Layer:** Grafana for monitoring dashboards and performance visualization.
-- **Troubleshooting Layer:** Implemented rule-based incident explanations and recommendations, with secure LLM-assisted analysis planned.
+- **Troubleshooting Layer:** Implemented rule-based and optional LLM-assisted incident analysis, supporting OpenAI and Ollama with caching, inference limits, and automatic fallback.
 - **Backend API Layer:** Flask-based REST APIs for providing incident information to client applications.
 - **Mobile Layer:** CloudOps Companion, a Flutter application for remote monitoring and notifications.
 - **Cloud Infrastructure Layer:** Local Docker deployment and selected cloud environments for deployment and evaluation.
@@ -65,7 +65,7 @@ The project is expected to use:
 | **Firebase Cloud Messaging** | Planned mobile push notification delivery |
 | **GitHub / GitHub Actions / Makefile** | Version control, automation, testing, and deployment workflows |
 
-The final cloud deployment environments, AI integration, and mobile notification mechanism will be selected based on project requirements, available resources, and implementation feasibility.
+The AI integration currently supports OpenAI and Ollama. Live model evaluation, final cloud deployment environments, and the mobile notification mechanism remain subject to project requirements, available resources, and implementation feasibility.
 
 ## 4. Project Objectives
 
@@ -167,7 +167,7 @@ The project will be developed incrementally during the remainder of the semester
 | **Phase 2: Monitoring and Visualization** | Integrate Prometheus and Grafana |
 | **Phase 3: Incident Detection** | Validate alert firing and incident detection; incident API and rule-based troubleshooting implemented |
 | **Phase 4: Performance Evaluation** | Measure detection latency, alert timing, and API response times; record experimental results |
-| **Phase 5: Secure AI-Assisted Troubleshooting** | Integrate an LLM, protect sensitive incident data, and evaluate recommendations |
+| **Phase 5: Secure AI-Assisted Troubleshooting** | Hybrid OpenAI/Ollama integration, caching, inference budgeting, and fallback implemented; live inference, privacy review, and recommendation evaluation pending |
 | **Phase 6: Cloud Deployment and Evaluation** | Deploy the monitoring system to at least one cloud environment (Chameleon Cloud/OpenStack or AWS), validate its operation, and evaluate deployment characteristics; Lima is not required |
 | **Phase 7: Optional Mobile Extension** | Develop a Flutter prototype for incident notifications and remote monitoring, subject to time |
 | **Phase 8: Integration and Demonstration** | Complete testing, documentation, performance evaluation, and the final demonstration |
@@ -206,7 +206,7 @@ The simulation endpoint was confirmed to return HTTP 404 after the experiment, i
 
 ### 8.3 Automated Testing
 
-The project test suite completed successfully with **11 tests passed** and no failures.
+An earlier test run completed with **11 tests passed**. The latest verified run on November 2, 2026 completed with **149 tests passed and 3 subtests passed**, with no failures.
 
 ### 8.4 Alert Detection and Recovery Latency
 
@@ -241,7 +241,7 @@ The experiments validate alert firing, resolution, and client-observed detection
 
 API response times and workload performance have been evaluated separately in Section 9.
 
-Future evaluation will include additional alert latency trials, cloud deployment comparisons, and secure LLM-assisted troubleshooting. The current troubleshooting implementation is rule-based; LLM integration remains planned.
+Future evaluation will include additional alert latency trials, cloud deployment comparisons, and live LLM-assisted troubleshooting experiments. The current implementation supports rule-based and optional AI-assisted analysis, but successful live inference and diagnostic quality have not yet been established.
 
 ## 9. Performance Evaluation
 
@@ -308,7 +308,118 @@ production WSGI server.
 The reusable benchmarking script, detailed methodology, and complete
 results summary are documented in `benchmarks/README.md`.
 
-## 10. Conclusion
+## 10. Implementation Progress — November 2026
+
+### 10.1 Web Dashboard and Application Management
+
+The Flask application includes a web dashboard for monitoring and administration. Implemented functionality includes:
+
+- Administrator authentication and browser session management.
+- Application registration and persistent storage using SQLite.
+- Validation of application endpoints and registration inputs.
+- Prometheus file-based service discovery for registered monitoring targets.
+- Monitoring approval and revocation for registered applications.
+- Incident information and troubleshooting guidance through the backend API.
+- A discovery preview endpoint for inspecting registered Prometheus targets without activating them.
+
+### 10.2 Modular AI Provider Architecture and Hybrid Troubleshooting
+
+The backend implements hybrid incident analysis, combining rule-based troubleshooting with optional LLM-generated recommendations.
+
+The original AI client was refactored into a modular provider architecture to improve separation of concerns and extensibility.
+
+Implemented components include:
+
+- A shared provider interface for consistent AI integration.
+- A provider factory for selecting an implementation through configuration.
+- An OpenAI provider using the hosted chat-completions API.
+- An Ollama provider supporting local inference.
+- Structured diagnostic responses containing an explanation, possible causes, and recommended actions.
+- Automatic rule-based fallback when AI is disabled, unavailable, or returns invalid output.
+
+The provider abstraction follows a design pattern also found in the Cloudmesh AI LLM Mock reference project. The implementation adapts the provider abstraction to this monitoring application rather than reproducing the reference project's complete mock-service architecture.
+
+AI-assisted analysis remains disabled by default and requires explicit configuration.
+
+### 10.3 Reliability, Security, and Inference Budgeting
+
+Implemented safeguards include:
+
+- Restricting AI requests to selected incident fields.
+- Restricting supported AI service endpoints.
+- Treating incident details as untrusted input in model instructions.
+- Read-only troubleshooting recommendations without automatic remediation.
+- An in-memory diagnosis cache configured for 900 seconds and 100 entries.
+- Redis-backed inference budget coordination, with a configurable limit of 10 requests per 60 seconds.
+- Rule-based fallback when the inference budget is exhausted or Redis is unavailable.
+- Synchronization to reduce duplicate inference for concurrent requests.
+
+These controls improve operational reliability and reduce unnecessary AI requests. They do not eliminate risks such as sensitive information appearing within incident descriptions or prompt-injection attempts.
+
+### 10.4 Monitoring and Observability
+
+Prometheus and Grafana have been extended to monitor AI inference budget decisions.
+
+Implemented functionality includes:
+
+- A Prometheus counter named `cloudops_ai_budget_decisions_total`.
+- Three decision outcomes: `allowed`, `exhausted`, and `unavailable`.
+- Instrumentation of the hybrid troubleshooting workflow.
+- A Grafana dashboard panel titled **AI Inference Budget Decisions**.
+- Verification that Prometheus successfully collects the counter and retains recorded budget exhaustion events.
+
+The integration was tested using a controlled budget-exhaustion scenario. The rule-based fallback was activated, the AI provider was not called, and Prometheus successfully collected the corresponding counter increment.
+
+### 10.5 Swagger UI and API Documentation
+
+The application now includes interactive API documentation using Swagger UI and an OpenAPI 3.0.3 specification.
+
+The documentation is accessible through:
+
+- `/docs/`: Interactive Swagger UI.
+- `/openapi.json`: Machine-readable OpenAPI specification.
+
+The specification documents nine API operations covering:
+
+- Application health and monitoring.
+- Application listing and registration.
+- Monitoring approval and revocation.
+- Administrator login, logout, and session management.
+- Prometheus target discovery.
+
+Authentication schemes document the management token, browser session, and CSRF token requirements.
+
+The integration was verified through Flask's test client and the Docker Compose environment. Both documentation endpoints returned HTTP 200, and the interactive Swagger interface successfully executed the health endpoint.
+
+### 10.6 Automated Testing and Packaging
+
+On November 2, 2026, the project was verified using:
+
+- Editable installation through the project's Python packaging configuration.
+- Full automated test suite: **149 tests passed and 3 subtests passed**.
+- `git diff --check`: successful.
+- Docker Compose rebuild and service verification.
+- OpenAPI route coverage verification: all nine implemented API operations documented.
+- Swagger UI and OpenAPI endpoint verification: HTTP 200.
+
+The test suite covers application management, authentication, monitoring discovery, incident handling, AI provider behavior, hybrid troubleshooting, caching, inference budgeting, Prometheus metrics, and validation.
+
+Provider integration and incident-analysis tests use controlled test responses where appropriate. Passing automated tests do not independently establish successful live inference against an external OpenAI service or a running Ollama instance.
+
+### 10.7 Remaining Evaluation Work
+
+The next development and evaluation activities include:
+
+1. Verify live inference with configured OpenAI and Ollama providers.
+2. Measure LLM response latency and evaluate diagnostic usefulness.
+3. Compare provider behavior and investigate additional provider implementations where justified.
+4. Further evaluate Redis-backed inference budgeting under concurrent requests and service failures.
+5. Document pull-based monitoring limitations and possible event-driven alternatives.
+6. Review safeguards for sensitive incident descriptions and externally hosted models.
+7. Evaluate cloud deployment and additional monitoring benchmarks as time permits.
+8. Review the architecture against the instructor's Cloudmesh AI LLM Mock reference and identify any remaining integration requirements.
+
+## 11. Conclusion
 
 This project aims to demonstrate how cloud computing, DevOps monitoring, and AI-assisted troubleshooting can be integrated into a practical system for detecting and understanding application incidents.
 

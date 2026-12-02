@@ -1,7 +1,144 @@
-# kbass
-# Khalidou Bass | kbass4@luc.edu #
+# CloudOps AI
 
-*  Accounts: https://github.com/cloudmesh-ai-luc/kbass
+**AI-Assisted Cloud Monitoring and Troubleshooting Dashboard**
+
+CloudOps AI is a containerized monitoring platform designed to help developers and system administrators observe application health, investigate incidents, and troubleshoot operational problems.
+
+The project combines Flask, Prometheus, Grafana, cAdvisor, and Redis with rule-based troubleshooting and optional AI-assisted incident analysis. Docker Compose provides a reproducible environment for local development and planned cloud deployments.
+
+**Project:** COMP 488 — Cloud Computing
+
+**Institution:** Loyola University Chicago
+
+**Development status:** Local Docker Compose deployment verified on macOS; Linux AMD64 image build and health checks verified. AWS EC2 and Chameleon Cloud deployment validation pending.
+
+---
+
+## Architecture
+
+CloudOps AI uses a containerized monitoring architecture:
+
+- **Flask:** Web dashboard, application registry, authentication, and incident APIs.
+- **Prometheus:** Metrics collection and monitoring.
+- **Grafana:** Metrics visualization and dashboards.
+- **cAdvisor:** Container resource monitoring.
+- **Redis:** Supporting application infrastructure.
+- **AI troubleshooting:** Rule-based incident analysis with optional hosted AI or Ollama integration.
+- **Docker Compose:** Service orchestration and reproducible deployment.
+
+## Key Features
+
+- Application registration and health monitoring.
+- Monitoring dashboards and operational metrics.
+- Incident detection and troubleshooting recommendations.
+- Optional AI-assisted incident explanations.
+- Administrator authentication and protected management endpoints.
+- Automated tests and deployment smoke checks.
+- Support for local deployment and planned cloud deployment on AWS EC2 and Chameleon Cloud.
+
+---
+
+## Testing and Validation
+
+The latest verified local test run completed successfully with **156 passing tests and 10 subtests**.
+
+The Docker Compose deployment also passed smoke checks for all five services: Flask, Prometheus, Grafana, cAdvisor, and Redis.
+
+These results reflect local validation. End-to-end deployment testing on AWS EC2 and Chameleon Cloud remains pending.
+
+## Quick Start
+
+**Prerequisites:** Git, Python 3, Docker with Compose v2, and Make. Ensure Docker is running.
+
+```bash
+git clone https://github.com/kbass-maker/kbass.git
+cd kbass
+git checkout project-implementation
+make check
+make setup
+make up
+make status
+make smoke
+```
+
+Once the services are healthy, open the application at http://localhost:8000.
+
+To stop the application:
+
+```bash
+make down
+```
+
+## Documentation
+
+- [Deployment Guide](docs/deployment.md) — Installation, configuration, verification, and cloud deployment guidance.
+- [Project Report](docs/project/project.md) — Architecture, implementation, evaluation, and future work.
+- [Midterm Report](docs/project/midterm.md) — Earlier project progress and milestones.
+
+For detailed configuration and security guidance, consult the deployment guide before deploying to a remote server.
+
+---
+
+## Coursework and Cloudmesh Contributions
+
+**Student:** Khalidou Bass (`kbass4@luc.edu`)
+
+**Course repository:** https://github.com/cloudmesh-ai-luc/kbass
+
+### October 2026 — Progress and Contributions
+
+### Cloudmesh VM Contributions
+
+- [x] Contributed to the `cloudmesh-ai-vm` project.
+- [x] Submitted [PR #53](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/53) addressing Lima provider discovery, SSH configuration, and related CLI behavior.
+- [x] Verified local Multipass VM functionality.
+- [x] Explored Jetstream and Chameleon VM operations using the Cloudmesh CLI.
+- [ ] Confirm final review and merge status of PR #53.
+- [ ] Complete and document any additional required Cloudmesh provider benchmarks.
+
+### Assignment — Project Organization (Due October 29, 2026)
+
+- [x] Organize project Python source code under `src/`.
+- [x] Provide a `pyproject.toml` for Python packaging.
+- [x] Provide a `Makefile` with installation and testing commands.
+- [x] Maintain project documentation under `docs/` and `project/`.
+- [x] Verify editable installation using `make install`.
+- [x] Verify automated testing using `make test`.
+- [x] Reviewed `cloudmesh-ai-llm-mock` and `cloudmesh-ai-vm` as reference projects.
+- [x] Evaluated the Jetstream-hosted Gemma model using Cline in VS Code; reviewed its recommendations before implementing changes.
+- [x] Complete final repository organization and secret-exposure review.
+
+### Jetstream LLM Evaluation Results
+
+- **Tool:** Cline extension in VS Code.
+- **Model:** `gemma431bit`, accessed through the Jetstream-hosted LLM service.
+- **Method:** Read-only review of the monitoring project's structure, reliability, security, and AI troubleshooting implementation.
+- **Recommendations:** Improve AI response handling, registry initialization, prompt context, Prometheus timeout configuration, and error logging.
+- **Implemented improvement:** Added safe operational logging for AI inference failures, invalid responses, and exhausted inference budgets.
+- **Validation:** Added three automated logging tests; the full suite passed with **138 tests**.
+- **Security:** No API keys, incident descriptions, or raw exception messages are included in the new log statements.
+
+### Repository Security Review
+
+- Reviewed Git-tracked files for unintended credentials and sensitive artifacts.
+- Scanned tracked text files for common private-key and API-token patterns.
+- Inspected two potential matches; both were legitimate application or test code.
+- Verified that local environment files, application databases, and generated monitoring targets are excluded from Git.
+- Extended `.gitignore` to protect additional environment files and dated backups.
+- No exposed credentials were identified by these checks; the review does not guarantee detection of every secret format.
+
+### Assignment — Compromised Jetstream Key (Due October 29, 2026)
+
+- [ ] Prepare a response describing actions to take if a Jetstream SSH key or credential is compromised.
+- [ ] Post the response to the required Piazza discussion.
+
+### Weekly Coursework Documentation
+
+- [x] Update the project implementation report for October 2026.
+- [ ] Review and maintain weekly coursework and Cloudmesh contribution records.
+- [ ] Document benchmark methodology and results for completed Cloudmesh provider operations.
+
+---
 
 ## Week 4 Tasks (Due Sep 24, 2026, 9am)
 
