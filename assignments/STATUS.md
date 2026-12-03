@@ -1,5 +1,15 @@
 # COMP 488 — Weekly Status
 
+* due Thus Nov 19 to Dec 10: 
+    * What concrete progress did you make in your local cloud
+       * include the link to your smoke test results in cloudmesh-ai-vm-results
+    * What progress have you made in chameleon and/or jetstream
+       * include the link to your smoke test results in cloudmesh-ai-vm-results
+     * What progress have you made in your public cloud such as aws, azure, gcp
+        * include the link to your smoke test results in cloudmesh-ai-vm-results
+
+* Worked very intently in Hackaton with Gregor over multiple days. Has only to update the results github
+
 ## Week of November 2–8, 2026
 
 - **Cloudmesh contributions:** Submitted [PR #115](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/115) addressing VM, SSH, and SSH-key failure handling. Added regression tests; 25 targeted tests passed.
