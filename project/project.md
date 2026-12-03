@@ -8,7 +8,7 @@
 | Course | COMP 488 – Cloud Computing, DevOps, and AI |
 | Instructor | Gregor von Laszewski |
 | Institution | Loyola University Chicago |
-| Date | November 2026 |
+| Date | December 2026 |
 
 ---
 
