@@ -127,3 +127,42 @@ The application, Prometheus, Grafana, and cAdvisor are bound to `127.0.0.1` by d
 - Maintain backups of persistent application data and configuration.
 
 Detailed AWS EC2 and Chameleon Cloud deployment procedures will be documented after testing on their respective environments.
+
+
+## 8. Verified Remote Deployment — Jetstream2
+
+A remote deployment experiment was conducted on an Ubuntu virtual machine hosted on Indiana University Jetstream2.
+
+The deployment focused on the Flask application, Prometheus, and Grafana.
+
+### Verification Results
+
+The following checks were completed:
+
+1. Verified Flask application availability.
+2. Checked the application health endpoint.
+3. Confirmed Prometheus access to the Flask metrics endpoint.
+4. Verified Prometheus target discovery and healthy status of the `flask-app` target.
+5. Checked the Grafana health endpoint and database status.
+
+Prometheus successfully discovered the Flask metrics endpoint at `app:8000` and reported the monitoring target as healthy.
+
+### Deployment Scope and Limitations
+
+The experiment demonstrated basic application availability and monitoring integration in a remote cloud environment.
+
+However, it was a limited deployment rather than a complete deployment of all five local services. It did not include sustained performance benchmarking, live AI inference evaluation, or comparative cloud performance testing.
+
+The virtual machine was deleted after verification to avoid unnecessary consumption of shared cloud computing resources.
+
+## 9. Deployment Validation Status
+
+| Environment | Status |
+|---|---|
+| Local Docker Compose | Verified |
+| Linux AMD64 image build and health checks | Verified |
+| Jetstream2 | Core application, Prometheus, and Grafana verified |
+| AWS EC2 | Validation pending |
+| Chameleon Cloud | Validation pending |
+
+The cloud deployment configuration is prepared, but successful Compose configuration validation should not be interpreted as a completed remote deployment.
