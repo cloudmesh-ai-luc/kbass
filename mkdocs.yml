@@ -59,17 +59,20 @@ markdown_extensions:
           format: !!python/name:pymdownx.superfences.fence_code_format
 
 exclude_docs: |
+  index.md
   **/*.bak
   **/*.bak-*
   **/*.backup
   **/.DS_Store
+  project/presentation/final/README.md
+  project/presentation/final/results/README.md
+  instructor_feedback_2026-10-15.md
 
 nav:
-  - Home: index.md
+  - Home: project/project.md
   - Research:
-      - Academic Project Report: project/project.md
       - Midterm Report: project/midterm.md
-      - Instructor Feedback: instructor_feedback_2026-10-15.md
+      - Final Project Presentation: project/presentation/final/presentation.md
   - Operations:
       - Deployment Guide: deployment.md
 

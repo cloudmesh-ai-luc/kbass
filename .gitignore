@@ -240,3 +240,6 @@ id_ed25519
 
 # Runtime-generated Prometheus service discovery targets
 /prometheus/targets/
+
+# Private presentation materials
+/private/
