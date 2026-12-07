@@ -505,7 +505,7 @@ Our Prometheus configuration evaluates alert rules every five seconds.
 
 An alert generally progresses through these states:
 
-```mermaid id="q8l4mp"
+```mermaid
 flowchart TD
     A["Metric condition evaluated"] --> B{"Condition satisfied?"}
     B -->|"No"| C["Inactive"]
@@ -548,7 +548,7 @@ The incident is then passed to the hybrid troubleshooting component for diagnost
 
 ### Alert processing flow
 
-```mermaid id="a1n4fx"
+```mermaid
 flowchart TD
     A["Prometheus Metrics"] --> B["Alert Rule Evaluation"]
     B --> C["Pending / Firing Alert"]
@@ -628,7 +628,7 @@ The implementation is located in:
 
 The workflow follows these steps:
 
-```mermaid id="hybrid01"
+```mermaid
 flowchart TD
     A["Incident received"] --> B["Generate rule-based fallback"]
     B --> C{"AI enabled?"}
@@ -729,7 +729,7 @@ The factory creates the selected provider through a common interface.
 
 ### 10.3 Provider Architecture
 
-```mermaid id="provider01"
+```mermaid
 flowchart TD
     A["Hybrid Troubleshooting"]
     B["AI Client"]
@@ -1088,7 +1088,7 @@ The administrator remains responsible for evaluating and carrying out corrective
 
 ## 12.6 Security and Reliability Architecture
 
-```mermaid id="security01"
+```mermaid
 flowchart TD
     U["Administrator"] --> AUTH["Authentication"]
     AUTH --> CSRF["Session and CSRF Validation"]
@@ -1260,7 +1260,7 @@ The dashboard provides several operational benefits:
 
 ### Dashboard architecture
 
-```mermaid id="grafana01"
+```mermaid
 flowchart LR
     APP["Flask Metrics"]
     CAD["cAdvisor Metrics"]
@@ -1336,8 +1336,6 @@ Our project uses two interfaces with different responsibilities:
 
 ---
 
----
-
 # 14. Controlled Incident Demonstrations
 
 ## Demonstration method
@@ -1361,17 +1359,17 @@ A temporary Docker container named `cloudops-cpu-demo` was used to generate sust
 
 The alert was first observed in the pending state and then transitioned to firing after the condition persisted for the configured one-minute duration. The Flask dashboard displayed the incident and its AI-assisted explanation, possible causes, and recommended investigation steps. The temporary workload was stopped and removed, and recovery was verified.
 
-![Grafana CPU and memory utilization during the controlled CPU workload](images/incident-evidence/04_grafana_cpu_memory_spike.png)
+![Grafana CPU and memory utilization during the controlled CPU workload](images/incident-evidence/04_grafana_cpu_memory_spike.png){ .incident-screenshot }
 
-*Figure 14.1. Grafana resource panels showing the temporary container's CPU utilization rising toward 100% during the controlled workload.*
+*Figure 14.1. Grafana resource panels showing the temporary container's CPU utilization rising toward 100% during the controlled workload.*{: .incident-caption }
 
-![HighCPUUsage pending state and diagnosis](images/incident-evidence/05_cpu_pending_diagnosis.png)
+![HighCPUUsage pending state and diagnosis](images/incident-evidence/05_cpu_pending_diagnosis.png){ .incident-screenshot }
 
-*Figure 14.2. Flask dashboard showing `HighCPUUsage` in the pending state with AI-assisted troubleshooting guidance.*
+*Figure 14.2. Flask dashboard showing `HighCPUUsage` in the pending state with AI-assisted troubleshooting guidance.*{: .incident-caption }
 
-![HighCPUUsage firing state and concurrent memory alert](images/incident-evidence/03_cpu_firing_and_memory_pending.png)
+![HighCPUUsage firing state and concurrent memory alert](images/incident-evidence/03_cpu_firing_and_memory_pending.png){ .incident-screenshot }
 
-*Figure 14.3. Flask dashboard showing `HighCPUUsage` firing. `HighMemoryUsage` is also shown as pending in this captured view; the two alerts are separate conditions.*
+*Figure 14.3. Flask dashboard showing `HighCPUUsage` firing. `HighMemoryUsage` is also shown as pending in this captured view; the two alerts are separate conditions.*{: .incident-caption }
 
 ## 14.2 High HTTP Error Rate
 
@@ -1379,17 +1377,17 @@ The HTTP error scenario generated requests to the application's `/test/error` en
 
 The Flask dashboard displayed the firing incident and AI-assisted diagnostic guidance. After the error-generation activity stopped and the error-rate condition cleared, recovery was verified.
 
-![Grafana HTTP request rate during the error simulation](images/incident-evidence/06_grafana_http_error_spike.png)
+![Grafana HTTP request rate during the error simulation](images/incident-evidence/06_grafana_http_error_spike.png){ .incident-screenshot }
 
-*Figure 14.4. Grafana HTTP request-rate panel showing the temporary increase in requests to `/test/error` during the controlled error simulation.*
+*Figure 14.4. Grafana HTTP request-rate panel showing the temporary increase in requests to `/test/error` during the controlled error simulation.*{: .incident-caption }
 
-![HighErrorRate pending state](images/incident-evidence/09_high_error_rate_pending.png)
+![HighErrorRate pending state](images/incident-evidence/09_high_error_rate_pending.png){ .incident-screenshot }
 
-*Figure 14.5. Flask dashboard showing `HighErrorRate` in the pending state.*
+*Figure 14.5. Flask dashboard showing `HighErrorRate` in the pending state.*{: .incident-caption }
 
-![HighErrorRate firing state and diagnosis](images/incident-evidence/08_high_error_rate_firing.png)
+![HighErrorRate firing state and diagnosis](images/incident-evidence/08_high_error_rate_firing.png){ .incident-screenshot }
 
-*Figure 14.6. Flask dashboard showing `HighErrorRate` firing and the associated AI-assisted explanation, possible causes, and recommended actions.*
+*Figure 14.6. Flask dashboard showing `HighErrorRate` firing and the associated AI-assisted explanation, possible causes, and recommended actions.*{: .incident-caption }
 
 ## 14.3 Application Availability and Memory Pressure
 
