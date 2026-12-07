@@ -129,6 +129,9 @@ function renderIncidents(incidents) {
         cell.className = "empty-state";
         row.appendChild(cell);
         tbody.appendChild(row);
+
+        selectedIncidentKey = null;
+        renderTroubleshooting(null);
         return;
     }
 

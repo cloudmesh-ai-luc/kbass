@@ -18,7 +18,7 @@ Cloud-based applications require continuous monitoring and effective incident ma
 
 The platform combines a Python Flask backend with Prometheus for metrics collection and alert evaluation, Grafana for monitoring visualization, and cAdvisor for container resource monitoring. SQLite provides persistent application registration, while Redis supports shared request limiting and AI inference budgeting. Its hybrid troubleshooting architecture combines deterministic diagnostic rules with configurable large language model integrations to generate structured incident explanations and troubleshooting recommendations. Reliability mechanisms include structured response validation, configurable inference timeouts, diagnosis caching, inference budgeting, and automatic fallback to rule-based analysis.
 
-The system was evaluated through automated functional testing, controlled application failure and recovery experiments, HTTP performance benchmarking, and remote deployment validation. The automated test suite completed with 156 passing tests and 10 passing subtests. Across three controlled application downtime trials, mean Prometheus alert detection and recovery latencies were approximately 24.66 seconds and 9.62 seconds, respectively. A separate controlled HTTP error-rate experiment generated 481 HTTP 500 responses over approximately 100.2 seconds, producing an observed error ratio of 93.68%. The HighErrorRate alert transitioned to the firing state and subsequently returned to its inactive state after normal operation was restored. HTTP performance benchmarking recorded 29,000 successful requests during an approximately 31-second sustained workload, achieving an overall measured throughput of 938.92 requests per second and a 95th-percentile response latency of 17.605 milliseconds. Additionally, the primary application and monitoring services were successfully deployed and operationally verified on the Jetstream2 research cloud.
+The system was evaluated through automated functional testing, controlled application failure and recovery experiments, HTTP performance benchmarking, and remote deployment validation. The automated test suite completed with 156 passing tests and 10 passing subtests. Across three controlled application downtime trials, mean Prometheus alert detection and recovery latencies were approximately 24.66 seconds and 9.62 seconds, respectively. A separate controlled HTTP error-rate experiment generated 481 HTTP 500 responses over approximately 100.2 seconds, producing an observed error ratio of 93.68%. The HighErrorRate alert transitioned to the firing state and subsequently returned to its inactive state after normal operation was restored. HTTP performance benchmarking recorded 29,000 successful requests during an approximately 31-second sustained workload, achieving an overall measured throughput of 938.92 requests per second and a 95th-percentile response latency of 17.605 milliseconds. Additionally, CloudOps AI was successfully deployed on an Ubuntu 24.04.5 LTS virtual machine on the Indiana University Jetstream2 research cloud. All five services—Flask, Prometheus, Grafana, cAdvisor, and Redis—passed the deployment smoke test (5/5). Prometheus target discovery, alert-rule loading, container CPU metrics, Grafana health, and remote browser access through SSH port forwarding were also verified.
 
 The findings demonstrate the feasibility of integrating application monitoring, incident detection, and hybrid troubleshooting within a modular containerized platform. However, the evaluation is limited to the tested environments and workloads. Further investigation is required to evaluate live AI inference performance and diagnostic quality, as well as deployment behavior on additional cloud platforms, including AWS and Chameleon Cloud.
 
@@ -83,7 +83,7 @@ The principal contributions of this project are as follows:
 - **AI integration safeguards:** Development of structured AI responses, configurable inference timeouts, caching, request budgeting, and automatic fallback to rule-based analysis.
 - **Automated testing and deployment support:** Development of automated tests, deployment validation scripts, health checks, and Docker Compose configurations.
 - **Experimental evaluation:** Measurement of application response latency and throughput, Prometheus alert detection and recovery latency, and application behavior under controlled workloads.
-- **Remote deployment demonstration:** Deployment and operational verification of the primary application and monitoring services on the Jetstream2 research cloud.
+- **Remote deployment demonstration:** Deployment and operational verification of the complete five-service application and monitoring stack on Indiana University Jetstream2.
 
 The project focuses on developing and evaluating a functional prototype that demonstrates the integration of cloud monitoring, DevOps practices, and AI-assisted troubleshooting. It does not attempt to establish production-scale performance or demonstrate fully autonomous incident remediation.
 
@@ -591,23 +591,37 @@ This environment is used for automated functional testing, controlled incident s
 
 ### 3.7.2 Remote Jetstream2 Deployment
 
-The remote deployment was conducted on an Ubuntu virtual machine hosted on the Jetstream2 research cloud [11].
+A complete remote deployment was conducted on an Ubuntu 24.04.5 LTS
+virtual machine hosted on Indiana University Jetstream2 [11].
 
-Docker Compose was used to deploy the Flask application, Prometheus, and Grafana.
+Docker Engine and Docker Compose were used to deploy all five services:
 
-The deployment was verified through service health checks and Prometheus target discovery.
+- Flask application.
+- Prometheus.
+- Grafana.
+- cAdvisor.
+- Redis.
 
-Prometheus successfully discovered the Flask metrics endpoint at `app:8000` and reported the `flask-app` target as healthy.
+All five services passed their health checks and the deployment
+smoke test completed successfully (5/5).
 
-Grafana's health endpoint also confirmed that its database was operational.
+Prometheus successfully discovered the Flask and cAdvisor monitoring
+targets. The configured alert rules were loaded, and container CPU
+metrics were available through the Prometheus query API.
 
-The remote experiment was limited to the primary application and monitoring services. It did not constitute a complete deployment of every local supporting component or a performance comparison between cloud providers.
+Grafana's health endpoint confirmed that its database was operational.
+The application and monitoring interfaces were subsequently accessed
+from the development machine through SSH port forwarding.
 
-The virtual machine was deleted after the verification activities to avoid unnecessary consumption of shared cloud computing resources.
+AI inference was disabled during this deployment. Consequently, the
+experiment validated the remote monitoring infrastructure and service
+integration independently of an external AI provider.
+
+The VM was preserved through OpenStack shelving for subsequent reuse.
 
 ### 3.7.3 Deployment Boundaries
 
-The current implementation has been validated locally and through a limited Jetstream2 deployment.
+The current implementation has been validated through local deployment and a complete five-service remote deployment on Jetstream2.
 
 Deployment validation on AWS EC2 and Chameleon Cloud remains outstanding.
 
@@ -1111,7 +1125,7 @@ The local monitoring infrastructure was orchestrated using Docker Compose, which
 
 Prometheus was configured with a five-second metrics scraping interval and a five-second rule evaluation interval. The ApplicationDown alert used a pending period of 15 seconds before transitioning to the firing state.
 
-The remote deployment was conducted on an Indiana University Jetstream2 virtual machine. This environment was used to verify application availability, Prometheus metrics collection, monitoring target discovery, and Grafana operational health.
+The remote deployment was conducted on an Ubuntu 24.04.5 LTS virtual machine hosted on Indiana University Jetstream2. All five services were deployed and verified through health checks and a successful 5/5 smoke test. Additional checks covered Prometheus target discovery, alert-rule loading, container CPU metrics, Grafana health, and remote browser access through SSH port forwarding. AI inference was disabled during this experiment.
 
 The local and remote environments served different evaluation purposes: the local environment supported controlled experiments and performance measurements, whereas the remote environment was used to validate deployment and monitoring integration outside the development machine.
 
@@ -1444,36 +1458,85 @@ Further experiments with additional trials and direct timestamp collection would
 
 ### 5.6.1 Deployment Environment
 
-A remote deployment experiment was conducted on an Indiana University Jetstream2 virtual machine [11] to evaluate the operation of the monitoring application outside the local development environment.
+A remote deployment experiment was conducted on an Ubuntu 24.04.5 LTS
+virtual machine hosted on Indiana University Jetstream2 [11]. The
+experiment evaluated whether the CloudOps AI application and its
+supporting monitoring services could be deployed and operated outside
+the local development environment.
 
-The deployment focused on the Flask application, Prometheus, and Grafana.
+The deployment used Docker Engine and Docker Compose with the project's
+main configuration and cloud-specific override.
 
-The experiment aimed to verify service availability, application metrics exposure, and integration between the application and the monitoring infrastructure.
+The five deployed services were:
+
+- Flask application: application dashboard, APIs, and application metrics.
+- Prometheus: metrics collection, target discovery, and alert evaluation.
+- Grafana: monitoring visualization.
+- cAdvisor: container resource metrics.
+- Redis: shared request limiting and AI inference budgeting.
+
+AI inference was disabled during this deployment. Consequently, the
+experiment evaluated the monitoring and deployment infrastructure
+independently of an external AI provider.
 
 ### 5.6.2 Deployment Verification
 
-The following checks were performed:
+The remote deployment was verified through container health checks,
+the deployment smoke-test script, Prometheus APIs, and Grafana's health
+endpoint.
 
-- Verified that the Flask application was accessible.
-- Checked the application health endpoint.
-- Confirmed that Prometheus could access the application's metrics endpoint.
-- Verified that Prometheus successfully discovered the Flask application as a monitoring target.
-- Checked the Grafana health endpoint and database status.
+The deployment smoke test completed successfully, with all five
+service checks passing.
 
-Prometheus successfully discovered the `app:8000` metrics endpoint and reported the `flask-app` target as healthy.
+| Verification | Result |
+|---|---|
+| Flask application health | Passed |
+| Prometheus readiness | Passed |
+| Grafana health | Passed |
+| cAdvisor health | Passed |
+| Redis connectivity | Passed |
+| Deployment smoke test | 5/5 checks passed |
+| Prometheus Flask target discovery | Healthy |
+| Prometheus cAdvisor target discovery | Healthy |
+| Prometheus alert-rule loading | Verified |
+| Container CPU metrics | Available |
+| Remote Grafana access | Verified through SSH port forwarding |
 
-Grafana's health endpoint also confirmed that its database was operational.
+Prometheus successfully discovered the Flask application at
+`app:8000` and cAdvisor at `cadvisor:8080`. Both targets reported
+a healthy status, and Prometheus successfully loaded the configured
+application and infrastructure alert rules.
+
+The Prometheus query API also returned container CPU metrics,
+confirming that infrastructure metrics were being collected.
+
+Grafana's health API returned a healthy database status. The Flask
+application and monitoring interfaces were subsequently accessed
+remotely through an SSH tunnel. This allowed the dashboards to be
+viewed from the development machine without exposing the administrative
+interfaces directly to the public internet.
+
+Deployment verification evidence was retained separately from the
+Git repository.
 
 ### 5.6.3 Results and Limitations
 
-The experiment demonstrated that the core application and monitoring components could operate in a remote cloud environment.
+The December 7, 2026 deployment successfully demonstrated that all five
+CloudOps AI services could be started, become healthy, and operate
+together in a remote Jetstream2 environment.
 
-However, the deployment was limited to service availability and monitoring integration. It did not include sustained performance benchmarking, live AI inference evaluation, or a comparative assessment of cloud providers.
+The successful 5/5 smoke test, healthy Prometheus targets, loaded
+alert rules, available container metrics, and remote Grafana access
+provide evidence of functional deployment and monitoring integration.
 
-The virtual machine was deleted after the verification activities to avoid unnecessary consumption of shared cloud computing resources.
+However, this experiment was not designed to measure remote application
+performance, cloud scalability, or live AI inference quality. It also
+did not constitute a comparative evaluation of cloud providers.
 
-Deployment validation on AWS EC2 and Chameleon Cloud remains outstanding.
-
+The deployment therefore establishes successful operational
+verification on Jetstream2, rather than equivalent validation across
+multiple cloud platforms. AWS EC2 and Chameleon Cloud deployment
+evaluations remain outstanding.
 
 ## 5.7 Evaluation of Hybrid AI-Assisted Troubleshooting
 
@@ -1583,7 +1646,7 @@ The principal findings are summarized below.
 | Average HTTP latency | 9.75 ms |
 | Application failure detection | 24.658 seconds average |
 | Application recovery detection | 9.619 seconds average |
-| Remote deployment | Application, Prometheus, and Grafana verified on Jetstream2 |
+| Remote deployment | Five services deployed and healthy on Jetstream2; smoke test passed (5/5) |
 | Hybrid AI architecture | Provider integration, caching, inference budgeting, and fallback implemented |
 | HighErrorRate experiment | 481 HTTP 500 responses; 93.68% observed error ratio; alert fired and recovered |
 | Redis concurrency | 20 simultaneous attempts; 10 accepted and 10 rejected |
@@ -1647,7 +1710,7 @@ The HTTP performance experiments demonstrated that the application handled the t
 
 The alert detection experiments demonstrated that Prometheus could identify application downtime and recognize recovery. The relatively consistent measurements across the three trials suggest that the configured scraping and alert evaluation mechanisms behaved consistently in the tested environment.
 
-Remote deployment validation further demonstrated that the application and its monitoring infrastructure could operate outside the local development environment. Successful Prometheus target discovery and Grafana health verification provided evidence of basic monitoring integration on Jetstream2.
+Remote deployment validation demonstrated that all five services could operate together outside the local development environment. The successful smoke test, healthy Prometheus targets, loaded alert rules, available container CPU metrics, Grafana health verification, and remote dashboard access provided evidence of complete service and monitoring integration on Jetstream2.
 
 Finally, the hybrid AI architecture demonstrates an approach in which deterministic troubleshooting remains available independently of optional inference services. Provider integration, response validation, diagnosis caching, and inference budgeting provide supporting mechanisms for this design.
 
@@ -1762,7 +1825,7 @@ The project implements a Docker Compose deployment that coordinates the Flask ap
 
 The local deployment was used for functional testing, controlled incident simulation, monitoring verification, and HTTP performance evaluation.
 
-In addition, the primary application and monitoring services were deployed and operationally verified on a Jetstream2 virtual machine. The deployment demonstrated that the application could operate outside the local development environment and integrate with remote monitoring and visualization services.
+In addition, all five services were deployed and operationally verified on a Jetstream2 virtual machine. The successful smoke test and additional monitoring checks demonstrated that the complete application stack could operate outside the local development environment.
 
 The use of configurable application settings, containerized services, and service-specific configurations supports adaptation to different deployment environments. The implementation also incorporates persistent SQLite application storage and shared Redis-based operational controls.
 
@@ -1873,7 +1936,7 @@ These experiences reinforced the importance of incremental development, automate
 
 Although the core functionality has been implemented and tested, several areas remain outside the scope of the completed experimental evaluation or require further validation.
 
-The current experimental evaluation is primarily based on local Docker Compose deployment and a limited Jetstream2 deployment. Equivalent validation on AWS and Chameleon Cloud remains outstanding.
+The experimental evaluation includes local Docker Compose testing and a complete five-service remote deployment on Jetstream2. Equivalent deployment validation on AWS and Chameleon Cloud remains outstanding.
 
 The HTTP benchmarks use a lightweight endpoint and the Flask development server. More representative workloads and a production WSGI server are necessary for meaningful capacity evaluation.
 
@@ -1888,7 +1951,7 @@ These limitations define the boundary of the current implementation and provide 
 
 This project presented the design, implementation, and experimental evaluation of an AI-Assisted Cloud Monitoring and Troubleshooting Dashboard. Its primary objective was to investigate how application monitoring, incident detection, and AI-assisted troubleshooting could be integrated into a unified platform.
 
-The implemented system combines a Flask-based backend with Prometheus metrics collection, Grafana visualization, cAdvisor container monitoring, and Redis supporting infrastructure. It also incorporates persistent application registration through SQLite, administrator authentication, browser session management, monitoring approval, and application discovery mechanisms.
+The implemented system combines a Flask-based backend with Prometheus metrics collection, Grafana visualization, cAdvisor container monitoring, SQLite for persistent application registration, and Redis for shared request limiting and AI inference budgeting. It also incorporates administrator authentication, browser session management, monitoring approval, and application discovery mechanisms.
 
 A central contribution is the hybrid troubleshooting architecture, which combines deterministic diagnostic rules with optional large language model integrations. The implementation incorporates structured response validation, configurable inference providers, diagnosis caching, inference budgeting, and fallback mechanisms. Automated testing confirmed that deterministic troubleshooting remains available across the tested scenarios involving disabled AI assistance, provider failures, invalid responses, exhausted inference budgets, and Redis availability failures. These findings demonstrate the reliability of the implemented integration mechanisms, although the diagnostic accuracy of live AI-generated recommendations has not yet been quantitatively established.
 
@@ -1896,13 +1959,36 @@ The experimental evaluation produced several measurable findings. The automated 
 
 Additional experiments evaluated the reliability of the Redis-backed inference budget and the application's behavior during supporting-service failure. Under 20 simultaneous reservation attempts, the shared Redis mechanism accepted 10 requests and rejected 10, maintaining the configured inference limit. In a separate experiment, stopping Redis did not prevent the application from responding to health checks or returning rule-based diagnoses for detected incidents. Redis connectivity was subsequently restored and verified. These findings demonstrate the ability of the implemented architecture to enforce shared inference limits under the tested concurrent workload while retaining core monitoring and troubleshooting functionality during a Redis outage.
 
-The project also demonstrated successful local containerized deployment and operational verification of the primary application and monitoring services on the Jetstream2 research cloud. These experiments provide evidence of the platform's functional integration and operational behavior across the evaluated environments.
+The project also demonstrated successful local containerized deployment and a complete five-service deployment on the Indiana University Jetstream2 research cloud. On December 7, 2026, all five services passed the deployment smoke test. Prometheus successfully discovered the Flask and cAdvisor monitoring targets, loaded the configured alert rules, and exposed container CPU metrics. Grafana health and remote dashboard access through SSH port forwarding were also verified. These results provide evidence of the platform's operational integration in both local and remote deployment environments.
 
 The findings should nevertheless be interpreted within the scope of the completed evaluation. HTTP performance measurements were obtained using a lightweight health endpoint and the Flask development server. Remote deployment validation was conducted on Jetstream2, and equivalent operational validation on AWS and Chameleon Cloud remains outstanding. Furthermore, comprehensive live-inference experiments evaluating AI-generated diagnostic accuracy against independently verified incident causes have not been completed.
 
 Future work can extend the platform through deployment validation on additional cloud providers, performance evaluation using production-grade application servers, broader infrastructure monitoring experiments, and systematic assessment of AI-generated troubleshooting recommendations. Additional investigation could also examine the effectiveness of diagnostic assistance in reducing incident investigation time and improving operational decision-making.
 
 In conclusion, this project demonstrates the successful implementation and experimental evaluation of an integrated cloud monitoring and troubleshooting platform. By combining conventional monitoring infrastructure, deterministic diagnosis, and optional AI-assisted analysis, it establishes a practical technical foundation for further research and development into AI-enhanced cloud operations.
+
+# Acknowledgements
+
+I would like to express my sincere appreciation to Professor Gregor von
+Laszewski, the course instructor, for his guidance and support throughout
+the development of this project.
+
+I also acknowledge the computational resources provided through Indiana
+University's Jetstream2 research cloud, which supported the remote
+deployment and verification experiments.
+
+AI-assisted development tools were used as supplementary implementation
+and learning aids during the project. OpenAI GPT-6 was used to assist
+with technical reasoning, code review, debugging, and documentation.
+Gemma 4, accessed through the Jetstream environment, was also used for
+implementation assistance, including code-related problem solving and
+development support.
+
+These tools supported the development process but did not replace the
+author's responsibility for the system design, implementation decisions,
+experimental procedures, verification of results, and final interpretation
+of the findings. Experimental results reported in this document are based
+on the project's recorded tests and deployment evidence.
 
 # References
 
