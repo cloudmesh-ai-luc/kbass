@@ -75,11 +75,11 @@ These measurements reflect the tested experimental environments and should not b
 |---|---|
 | Local Docker Compose (macOS) | Verified |
 | Linux AMD64 image build and health checks | Verified |
-| Jetstream2 remote deployment | Core application, Prometheus, and Grafana verified |
+| Jetstream2 remote deployment | All five services verified; smoke tests passed (5/5) |
 | AWS EC2 | Validation pending |
 | Chameleon Cloud | Validation pending |
 
-The complete five-service Docker Compose environment has been verified locally. The Jetstream2 experiment was a limited remote deployment rather than a full deployment of all local services.
+The complete five-service Docker Compose environment was verified locally and remotely on Jetstream2 on December 7, 2026. All five remote smoke tests passed. Prometheus target discovery, alert-rule loading, container CPU metrics, Grafana health, and remote browser access through SSH port forwarding were verified.
 
 ## Quick Start
 
@@ -88,9 +88,8 @@ The complete five-service Docker Compose environment has been verified locally. 
 Clone the repository and start the application:
 
 ```bash
-git clone https://github.com/kbass-maker/kbass.git
+git clone https://github.com/cloudmesh-ai-luc/kbass.git
 cd kbass
-git checkout project-implementation
 
 make check
 make setup
@@ -124,7 +123,7 @@ make down
 
 ## Source Code
 
-[GitHub Repository](https://github.com/kbass-maker/kbass)
+[GitHub Repository](https://github.com/cloudmesh-ai-luc/kbass)
 
 ---
 

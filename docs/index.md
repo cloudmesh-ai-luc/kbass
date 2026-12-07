@@ -82,7 +82,7 @@ These results represent the tested experimental environments, not production-sca
 
 The complete five-service Docker Compose environment was verified locally.
 
-A separate remote deployment experiment was conducted on an Indiana University Jetstream2 virtual machine. The Flask application, Prometheus, and Grafana were successfully verified.
+A complete five-service remote deployment was verified on an Indiana University Jetstream2 virtual machine on December 7, 2026. Flask, Prometheus, Grafana, cAdvisor, and Redis all passed the deployment smoke tests (5/5). Prometheus target discovery, alert rules, container CPU metrics, and Grafana health were also verified.
 
 AWS EC2 and Chameleon Cloud deployment validation remains outstanding.
 
@@ -94,7 +94,7 @@ AWS EC2 and Chameleon Cloud deployment validation remains outstanding.
 
 ## Source Code
 
-[GitHub Repository](https://github.com/kbass-maker/kbass)
+[GitHub Repository](https://github.com/cloudmesh-ai-luc/kbass)
 
 [Published Documentation](https://cloudmesh-ai-luc.github.io/kbass/)
 
