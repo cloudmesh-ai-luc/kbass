@@ -90,6 +90,7 @@ AWS EC2 and Chameleon Cloud deployment validation remains outstanding.
 
 - [Academic Project Report](project/project.md) — Research background, architecture, implementation, experiments, and conclusions.
 - [Deployment Guide](deployment.md) — Installation, configuration, and deployment verification.
+- [Final Project Presentation](project/presentation/final/presentation.md) — Complete presentation covering architecture, implementation, demonstrations, and experimental results.
 - [Midterm Report](project/midterm.md) — Earlier project development and progress.
 
 ## Source Code
