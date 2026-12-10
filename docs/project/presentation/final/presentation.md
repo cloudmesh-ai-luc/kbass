@@ -133,26 +133,6 @@ flowchart TB
 
 ---
 
-# Presentation Roadmap
-
-The following sections will be developed as we finalize the presentation:
-
-5. Technology Stack and DevOps Implementation\
-6. Docker Compose and Makefile\
-7. Prometheus Metrics and Service Discovery\
-8. Alerting and Incident Detection\
-9. Hybrid Troubleshooting Architecture\
-10. AI Provider Integration\
-11. AI Budgeting and Diagnosis Caching\
-12. Security and Reliability\
-13. Grafana Dashboard\
-14. Controlled Incident Demonstrations\
-15. Testing and Performance Evaluation (to be added)\
-16. Limitations and Future Improvements (to be added)\
-17. Conclusion and Questions (to be added)
-
----
-
 # 5. Technology Stack
 
 ## Technologies and their roles
@@ -169,8 +149,8 @@ Our project combines application development, infrastructure monitoring, contain
 | Grafana | Monitoring dashboards and visualization |
 | cAdvisor | Container resource monitoring |
 | Redis | Shared AI inference budget storage |
-| OpenAI API | Cloud-based AI troubleshooting |
-| Ollama | Alternative locally hosted AI provider |
+| OpenAI-compatible API | External language-model inference |
+| Ollama | Local model runtime; Qwen3:4B (`qwen3:4b`) |
 | Pytest | Automated testing |
 | Make | Simplified development and deployment commands |
 
@@ -780,6 +760,37 @@ The provider implementations apply several safeguards:
 ### Key takeaway
 
 **The provider abstraction separates AI integration from incident troubleshooting, making the system easier to extend and maintain.**
+
+---
+
+### 10.7 Model Configuration and Development Assistance
+
+#### Local Ollama Model
+
+The local Ollama environment contains **Qwen3:4B** (`qwen3:4b`), a language model with an approximate size of 2.5 GB.
+
+The project's example configuration specifies:
+
+```text
+CLOUDOPS_AI_PROVIDER=ollama
+CLOUDOPS_AI_MODEL=qwen3:4b
+```
+
+The application reads the model name through `CLOUDOPS_AI_MODEL`. This allows the Ollama model to be configured independently of the core troubleshooting implementation.
+
+The Ollama provider sends selected incident information to the configured local Ollama server and requests structured diagnostic guidance, including explanations, possible causes, and recommended actions.
+
+The model listing confirms that Qwen3:4B is installed in the local environment. The example configuration documents the intended model selection; neither alone establishes that this model handled every inference request in the remote deployment.
+
+#### Development-Assistance Model
+
+**Gemma 4 31B IT** (`gemma-4-31b-it`), accessed through the Jetstream environment, was also used as a supplementary development-assistance model for implementation support and code-related problem solving.
+
+This development use is distinct from the application's local Ollama inference configuration. Gemma 4 should not be interpreted as the model used for the documented local Ollama integration.
+
+#### Important distinction
+
+The project demonstrates a configurable multi-provider architecture. However, comprehensive quantitative comparisons of diagnostic accuracy across language models were not conducted.
 
 ---
 
