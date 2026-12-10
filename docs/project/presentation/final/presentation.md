@@ -133,26 +133,6 @@ flowchart TB
 
 ---
 
-# Presentation Roadmap
-
-The following sections will be developed as we finalize the presentation:
-
-5. Technology Stack and DevOps Implementation\
-6. Docker Compose and Makefile\
-7. Prometheus Metrics and Service Discovery\
-8. Alerting and Incident Detection\
-9. Hybrid Troubleshooting Architecture\
-10. AI Provider Integration\
-11. AI Budgeting and Diagnosis Caching\
-12. Security and Reliability\
-13. Grafana Dashboard\
-14. Controlled Incident Demonstrations\
-15. Testing and Performance Evaluation (to be added)\
-16. Limitations and Future Improvements (to be added)\
-17. Conclusion and Questions (to be added)
-
----
-
 # 5. Technology Stack
 
 ## Technologies and their roles
