@@ -400,6 +400,43 @@ The REST API architecture also provides a potential integration point for additi
 
 The monitoring architecture combines Prometheus, Grafana, and cAdvisor to provide application-level and container-level operational visibility.
 
+
+The monitoring architecture separates metric sources from the services
+responsible for collecting, evaluating, and visualizing operational data.
+Figure 3.2 illustrates the principal monitoring data flows.
+
+```mermaid
+flowchart TB
+    subgraph SOURCES["Metric Sources"]
+        FLASK["Flask Application<br/>HTTP Request Metrics"]
+        CAD["cAdvisor<br/>Container CPU and Memory"]
+        EXT["Registered Applications<br/>Optional Dynamic Targets"]
+    end
+
+    PROM["Prometheus<br/>Scraping and Metric Storage"]
+
+    subgraph CONSUMERS["Monitoring Consumers"]
+        ALERT["Alert Rules"]
+        GRAF["Grafana Dashboard"]
+        API["Flask Incident API"]
+    end
+
+    FLASK -->|"HTTP /metrics"| PROM
+    CAD -->|"Container metrics"| PROM
+    EXT -->|"File-based discovery"| PROM
+    PROM --> ALERT
+    PROM -->|"PromQL queries"| GRAF
+    PROM -->|"/api/v1/alerts"| API
+```
+
+**Figure 3.2.** Monitoring and metrics collection architecture.
+
+The diagram illustrates how application and container metrics are collected
+by Prometheus. Prometheus evaluates alerting rules and makes monitoring
+information available to Grafana and the Flask incident interface.
+Registered applications can also be discovered through the configured
+file-based service discovery mechanism.
+
 ### 3.4.1 Application Metrics Collection
 
 The Flask application exposes metrics through an HTTP endpoint.
@@ -415,6 +452,9 @@ The Prometheus configuration uses the `flask-app` job to collect metrics from:
 The local configuration uses a five-second scrape interval.
 
 This integration provides the monitoring data required for application health assessment and alert evaluation.
+
+
+
 
 ### 3.4.2 Alert Evaluation
 
@@ -434,6 +474,30 @@ The configured alert duration is 15 seconds, while the scrape and evaluation int
 The HighErrorRate rule evaluates the proportion of HTTP 5xx responses over a one-minute rate window and requires the condition to remain satisfied for 30 seconds.
 
 The alerting architecture therefore separates metric collection from incident interpretation. Prometheus identifies operational conditions, while the backend troubleshooting component provides additional diagnostic information.
+
+
+
+The alerting process uses state transitions to distinguish a temporary
+metric condition from a sustained incident. Figure 3.3 illustrates this
+lifecycle.
+
+```mermaid
+flowchart TD
+    A["Metric condition evaluated"] --> B{"Condition satisfied?"}
+    B -->|"No"| C["Inactive"]
+    B -->|"Yes"| D["Pending"]
+    D --> E{"Condition persists for<br/>configured duration?"}
+    E -->|"No"| C
+    E -->|"Yes"| F["Firing"]
+```
+
+**Figure 3.3.** Prometheus alert lifecycle showing the transition from inactive to pending and firing states.
+
+When an alert condition becomes true, Prometheus initially marks the alert
+as pending. If the condition remains true for its configured duration, the
+alert transitions to firing. If the condition clears before that duration
+expires, the alert returns to the inactive state. This mechanism helps
+reduce alerts caused by brief or transient metric fluctuations.
 
 ### 3.4.3 Container Resource Monitoring
 
@@ -458,6 +522,27 @@ This separation allows Prometheus to focus on metrics collection and alert evalu
 The troubleshooting architecture combines deterministic diagnostic rules with optional large language model integrations.
 
 Its purpose is to extend conventional incident detection with explanations of potential causes and recommendations for investigating detected operational problems.
+
+Figure 3.4 illustrates how a detected monitoring condition progresses
+through the application before diagnostic recommendations are generated.
+
+```mermaid
+flowchart TD
+    A["Prometheus Metrics"] --> B["Alert Rule Evaluation"]
+    B --> C["Pending / Firing Alert"]
+    C --> D["Prometheus Alerts API"]
+    D --> E["Flask Incident API"]
+    E --> F["Hybrid Troubleshooting"]
+    F --> G["Diagnostic Recommendations"]
+```
+
+**Figure 3.4.** Incident processing workflow from Prometheus alert evaluation to diagnostic recommendations.
+
+Prometheus evaluates collected metrics and exposes alert information
+through its alerts API. The Flask incident API retrieves the relevant
+information and passes it to the hybrid troubleshooting component,
+which generates diagnostic recommendations for administrator review.
+
 
 ### 3.5.1 Rule-Based Analysis
 
@@ -484,6 +569,39 @@ Both implementations submit selected incident information and request structured
 
 AI-assisted analysis is disabled by default and requires explicit configuration. Provider integrations are covered by automated tests using mocked responses to validate request construction, configuration, timeout handling, and response processing. These tests do not establish successful live inference or diagnostic accuracy.
 
+Figure 3.5 illustrates the provider abstraction used to separate the
+troubleshooting logic from the underlying inference implementation.
+
+```mermaid
+flowchart TD
+    A["Hybrid Troubleshooting"]
+    B["AI Client"]
+    C["Provider Factory"]
+    D["Common Provider Interface"]
+    E["OpenAI-Compatible Provider"]
+    F["Ollama Provider"]
+    G["Cloud AI API"]
+    H["Local Ollama Server"]
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    D --> F
+    E --> G
+    F --> H
+```
+
+**Figure 3.5.** AI provider architecture showing provider selection through a common interface.
+
+The provider factory selects the configured implementation through a shared
+interface. The OpenAI-compatible implementation communicates with compatible
+cloud inference endpoints, while the Ollama implementation communicates
+with a locally configured Ollama server. This abstraction allows the
+troubleshooting component to use different inference environments without
+requiring changes to its core diagnostic logic.
+
+
 ### 3.5.3 Hybrid Analysis and Fallback
 
 The hybrid troubleshooting mechanism combines deterministic rule-based diagnosis with optional AI-assisted analysis.
@@ -500,11 +618,43 @@ The processing sequence is as follows:
 8. Cache a valid AI-assisted diagnosis and return it through the backend interface.
 9. Return the original rule-based diagnosis if inference is unavailable, the budget is exhausted, the response is invalid, or an inference error occurs.
 
+Figure 3.6 provides a more detailed view of the caching and inference
+budget controls used during AI-assisted diagnosis.
+
+```mermaid
+flowchart TD
+    A["Incident received"] --> B["Generate cache key"]
+    B --> C{"Diagnosis cached?"}
+    C -->|"Yes"| D["Return cached diagnosis"]
+    C -->|"No"| E["Acquire per-incident lock"]
+    E --> F["Check cache again"]
+    F -->|"Found"| D
+    F -->|"Not found"| G["Check Redis inference budget"]
+    G -->|"Allowed"| H["Request AI analysis"]
+    G -->|"Exhausted / Unavailable"| I["Rule-based fallback"]
+    H --> J{"Response valid?"}
+    J -->|"Yes"| K["Store diagnosis in cache"]
+    J -->|"No / Failure"| I
+    K --> L["Return diagnosis"]
+    I --> L
+```
+
+**Figure 3.6.** AI diagnosis caching and inference-budget workflow.
+
+The workflow first checks whether a diagnosis is already available in
+the cache. When no cached result exists, a per-incident lock and a second
+cache lookup help prevent unnecessary duplicate inference requests.
+Redis is then used to check the shared inference budget before an AI
+request is submitted. If the budget is exhausted, unavailable, or the
+AI response is invalid, the system retains its deterministic
+rule-based diagnosis as a fallback.
+
+
 Structured response validation ensures that AI-generated information conforms to the expected output format. Deterministic troubleshooting remains an independent fallback, reducing the platform's dependence on external inference services.
 
 AI-generated recommendations are informational and do not directly execute infrastructure operations. The current implementation retains administrator oversight and does not provide autonomous incident remediation.
 
-**Figure 3.2.** Hybrid AI-assisted troubleshooting workflow
+**Figure 3.7.** Hybrid AI-assisted troubleshooting workflow
 illustrating deterministic incident diagnosis, configurable
 language-model inference, response validation, caching,
 inference budgeting, and rule-based fallback.
@@ -663,6 +813,31 @@ The principal implementation components are:
 - **Container monitoring:** Uses cAdvisor to collect container resource measurements.
 - **AI troubleshooting:** Combines deterministic diagnostic rules with optional external or local language models.
 - **Supporting infrastructure:** Uses SQLite for application registration and Redis for shared rate limiting and AI inference budgeting.
+
+The deployment and operational workflow uses Makefile targets to
+standardize environment preparation, service startup, validation,
+testing, and shutdown. Figure 4.1 summarizes this workflow.
+
+```mermaid
+flowchart TD
+    A["make check"] --> B["make setup"]
+    B --> C["make up"]
+    C --> D["make status"]
+    D --> E["make smoke"]
+    E --> F["make test"]
+    F --> G["make logs / make view"]
+    G --> H["make down"]
+```
+
+**Figure 4.1.** DevOps deployment and validation workflow.
+
+The workflow begins with prerequisite verification and environment
+preparation. Docker Compose is then used to start the application
+services. Service status and deployment smoke tests provide operational
+validation, followed by automated testing. The logs and viewing targets
+support inspection of the running environment, while the shutdown target
+stops the deployment when testing or operation is complete.
+
 
 ## 4.2 Development Environment and Technology Stack
 
@@ -1042,6 +1217,31 @@ The dashboard contains seven principal panels covering HTTP request counts, succ
 ## 4.9 Security and Reliability Mechanisms
 
 Security and reliability considerations were incorporated into the application and its supporting infrastructure.
+
+Figure 4.2 summarizes the principal security controls and reliability
+mechanisms governing administrator access and AI-assisted troubleshooting.
+
+```mermaid
+flowchart TD
+    U["Administrator"] --> AUTH["Authentication"]
+    AUTH --> CSRF["Session and CSRF Validation"]
+    AUTH --> TOKEN["Management Token Validation"]
+
+    CSRF --> API["Flask Management API"]
+    TOKEN --> API
+
+    API --> AI["AI Troubleshooting"]
+    AI --> VALIDATE["Response Validation"]
+    VALIDATE --> RESULT["Diagnostic Guidance"]
+
+    AI --> BUDGET["Redis Inference Budget"]
+    BUDGET -->|"Unavailable / Exhausted"| FALLBACK["Rule-Based Fallback"]
+    VALIDATE -->|"Invalid Response"| FALLBACK
+    AI -->|"Provider Failure"| FALLBACK
+```
+
+**Figure 4.2.** Security and reliability architecture showing administrator authentication, protected management APIs, AI response validation, inference budgeting, and deterministic fallback.
+
 
 The principal mechanisms include:
 
