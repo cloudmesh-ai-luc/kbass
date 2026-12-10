@@ -661,6 +661,28 @@ inference budgeting, and rule-based fallback.
 
 ![Hybrid AI-assisted troubleshooting workflow](images/hybrid-troubleshooting-workflow.png)
 
+### 3.5.4 Model Configuration and Development Assistance
+
+The local inference environment uses Ollama to host and execute language models locally. During project verification, the local Ollama installation contained **Qwen3:4B** (`qwen3:4b`), with an approximate model size of 2.5 GB.
+
+The project example configuration specifies the following settings:
+
+```text
+CLOUDOPS_AI_PROVIDER=ollama
+CLOUDOPS_AI_MODEL=qwen3:4b
+```
+
+The model is selected through the `CLOUDOPS_AI_MODEL` environment variable, while `CLOUDOPS_AI_PROVIDER` determines which provider implementation is used. This configuration separates model selection from the core troubleshooting implementation.
+
+The Ollama provider submits selected incident information to the configured local Ollama server and processes the returned response into the platform's structured diagnostic format. The expected output includes an explanation, possible causes, and recommended actions.
+
+The implementation incorporates diagnosis caching, inference budgeting, response validation, and deterministic rule-based fallback. These mechanisms are designed to reduce unnecessary inference requests and maintain diagnostic availability when AI assistance cannot be used.
+
+In addition to the application's local inference integration, **Gemma 4 31B IT** (`gemma-4-31b-it`), accessed through the Jetstream environment, was used as a supplementary development-assistance model for implementation support and code-related problem solving. This use is distinct from the Qwen3:4B local Ollama configuration and should not be interpreted as evidence that Gemma 4 was used for application incident inference.
+
+The local model listing and example configuration establish model availability and configuration, but do not independently establish which model handled every recorded inference request. Comprehensive quantitative evaluation of diagnostic accuracy across different language models was outside the scope of the completed experiments.
+
+
 ## 3.6 Data Storage and Supporting Infrastructure
 
 The platform uses SQLite and Redis for different operational requirements.
