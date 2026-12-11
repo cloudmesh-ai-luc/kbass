@@ -1,0 +1,16 @@
+/* Presentation screenshot styling */
+.incident-screenshot {
+    display: block;
+    width: 100%;
+    max-width: 960px;
+    height: auto;
+    margin: 1.5rem auto 0.5rem;
+}
+
+.incident-caption {
+    max-width: 960px;
+    margin: 0 auto 2rem;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--md-default-fg-color--light);
+}

@@ -1,0 +1,2136 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Academic project on cloud monitoring, DevOps, and AI-assisted troubleshooting">
+      
+      
+        <meta name="author" content="Khalidou Bass">
+      
+      
+      
+        <link rel="prev" href="../project/presentation/final/presentation/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Deployment Guide - CloudOps AI</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cloudops-ai-deployment-guide" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="CloudOps AI" class="md-header__button md-logo" aria-label="CloudOps AI" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            CloudOps AI
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Deployment Guide
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../project/project/" class="md-tabs__link">
+          
+  
+  
+  Project
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="./" class="md-tabs__link">
+          
+  
+  
+  Operations
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="CloudOps AI" class="md-nav__button md-logo" aria-label="CloudOps AI" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    CloudOps AI
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Project
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../project/project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Final Project Report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../project/midterm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Midterm Report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../project/presentation/final/presentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Final Project Presentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment Guide
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#deployment-environments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deployment Environments
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Prerequisites
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-local-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Local Installation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-start-cloudops-ai-locally" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Start CloudOps AI Locally
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-access-the-local-services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Access the Local Services
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-verify-the-local-deployment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Verify the Local Deployment
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-stop-the-local-application" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Stop the Local Application
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-cloud-deployment-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Cloud Deployment Configuration
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Cloud Deployment Configuration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-cloud-environment-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Cloud Environment File
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-validate-cloud-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 Validate Cloud Configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-verified-remote-deployment-jetstream2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Verified Remote Deployment — Jetstream2
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Verified Remote Deployment — Jetstream2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-deployment-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 Deployment Environment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-application-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 Application Architecture
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-reproducing-the-remote-deployment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3 Reproducing the Remote Deployment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#84-prometheus-target-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4 Prometheus Target Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#85-alert-rule-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.5 Alert-Rule Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#86-live-infrastructure-metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.6 Live Infrastructure Metrics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#87-grafana-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.7 Grafana Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#88-remote-browser-access-through-ssh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.8 Remote Browser Access Through SSH
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#89-deployment-verification-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.9 Deployment Verification Summary
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-presentation-and-vm-lifecycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Presentation and VM Lifecycle
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Presentation and VM Lifecycle">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-recover-the-vm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1 Recover the VM
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-verify-the-deployment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2 Verify the Deployment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93-demonstrate-the-application" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3 Demonstrate the Application
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#94-shelve-the-vm-after-the-demonstration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.4 Shelve the VM After the Demonstration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-aws-ec2-and-chameleon-cloud" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. AWS EC2 and Chameleon Cloud
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-security-considerations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Security Considerations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-deployment-validation-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Deployment Validation Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#deployment-environments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deployment Environments
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Prerequisites
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-local-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Local Installation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-start-cloudops-ai-locally" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Start CloudOps AI Locally
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-access-the-local-services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Access the Local Services
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-verify-the-local-deployment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Verify the Local Deployment
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-stop-the-local-application" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Stop the Local Application
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-cloud-deployment-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Cloud Deployment Configuration
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Cloud Deployment Configuration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-cloud-environment-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Cloud Environment File
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-validate-cloud-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 Validate Cloud Configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-verified-remote-deployment-jetstream2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Verified Remote Deployment — Jetstream2
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Verified Remote Deployment — Jetstream2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-deployment-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 Deployment Environment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-application-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 Application Architecture
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-reproducing-the-remote-deployment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3 Reproducing the Remote Deployment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#84-prometheus-target-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4 Prometheus Target Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#85-alert-rule-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.5 Alert-Rule Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#86-live-infrastructure-metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.6 Live Infrastructure Metrics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#87-grafana-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.7 Grafana Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#88-remote-browser-access-through-ssh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.8 Remote Browser Access Through SSH
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#89-deployment-verification-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.9 Deployment Verification Summary
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-presentation-and-vm-lifecycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Presentation and VM Lifecycle
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Presentation and VM Lifecycle">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-recover-the-vm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1 Recover the VM
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-verify-the-deployment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2 Verify the Deployment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93-demonstrate-the-application" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3 Demonstrate the Application
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#94-shelve-the-vm-after-the-demonstration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.4 Shelve the VM After the Demonstration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-aws-ec2-and-chameleon-cloud" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. AWS EC2 and Chameleon Cloud
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-security-considerations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Security Considerations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-deployment-validation-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Deployment Validation Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="cloudops-ai-deployment-guide">CloudOps AI — Deployment Guide<a class="headerlink" href="#cloudops-ai-deployment-guide" title="Permanent link">&para;</a></h1>
+<p>CloudOps AI is an AI-assisted cloud monitoring and troubleshooting dashboard built with Flask, Prometheus, Grafana, cAdvisor, Redis, and Docker Compose.</p>
+<p>This guide documents local deployment, remote Jetstream2 deployment, configuration, verification, and the remaining cloud deployment work.</p>
+<h2 id="deployment-environments">Deployment Environments<a class="headerlink" href="#deployment-environments" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Environment</th>
+<th>Validation Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Local Docker Compose (macOS)</td>
+<td>Verified</td>
+</tr>
+<tr>
+<td>Linux AMD64 Docker image</td>
+<td>Build and health checks verified</td>
+</tr>
+<tr>
+<td>Indiana University Jetstream2</td>
+<td>Full remote deployment verified</td>
+</tr>
+<tr>
+<td>Jetstream2 five-service smoke test</td>
+<td>Passed (5/5)</td>
+</tr>
+<tr>
+<td>Remote Prometheus and cAdvisor metrics</td>
+<td>Verified</td>
+</tr>
+<tr>
+<td>Remote Grafana dashboard access</td>
+<td>Verified through SSH tunnel</td>
+</tr>
+<tr>
+<td>AWS EC2</td>
+<td>Validation pending</td>
+</tr>
+<tr>
+<td>Chameleon Cloud</td>
+<td>Validation pending</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Deployment evidence:</strong> On December 7, 2026, CloudOps AI was successfully deployed on a dedicated Ubuntu 24.04.5 LTS virtual machine on Indiana University Jetstream2. All five services passed the deployment smoke test. Prometheus target discovery, alert-rule loading, live infrastructure metrics, Grafana health, and remote browser access through SSH port forwarding were verified. The VM is retained for reuse through OpenStack shelving rather than being deleted.</p>
+<hr />
+<h2 id="1-prerequisites">1. Prerequisites<a class="headerlink" href="#1-prerequisites" title="Permanent link">&para;</a></h2>
+<p>The following tools are required:</p>
+<ul>
+<li>Git</li>
+<li>Python 3</li>
+<li>Docker Engine or Docker Desktop</li>
+<li>Docker Compose v2</li>
+<li>Make</li>
+</ul>
+<p>For remote Linux deployments, an Ubuntu virtual machine with sufficient disk space, memory, and CPU resources is required.</p>
+<p>Docker must be running before starting the application.</p>
+<h2 id="2-local-installation">2. Local Installation<a class="headerlink" href="#2-local-installation" title="Permanent link">&para;</a></h2>
+<p>Clone the repository and select the implementation branch:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/kbass-maker/kbass.git
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">cd</span><span class="w"> </span>kbass
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>git<span class="w"> </span>checkout<span class="w"> </span>project-implementation
+</code></pre></div>
+<p>Verify prerequisites:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>make<span class="w"> </span>check
+</code></pre></div>
+<p>Initialize the configuration:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>make<span class="w"> </span>setup
+</code></pre></div>
+<p>The setup command creates <code>.env.cloudops</code> with generated administrator credentials and initializes the required directories. Existing configuration is preserved.</p>
+<h2 id="3-start-cloudops-ai-locally">3. Start CloudOps AI Locally<a class="headerlink" href="#3-start-cloudops-ai-locally" title="Permanent link">&para;</a></h2>
+<p>Build and start the Docker Compose services:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>make<span class="w"> </span>up
+</code></pre></div>
+<p>Check container status:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>make<span class="w"> </span>status
+</code></pre></div>
+<p>Wait until all five services report healthy before running the smoke tests.</p>
+<h2 id="4-access-the-local-services">4. Access the Local Services<a class="headerlink" href="#4-access-the-local-services" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Local URL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flask application</td>
+<td>http://localhost:8000</td>
+</tr>
+<tr>
+<td>Flask health endpoint</td>
+<td>http://localhost:8000/health</td>
+</tr>
+<tr>
+<td>Prometheus</td>
+<td>http://localhost:9090</td>
+</tr>
+<tr>
+<td>Grafana</td>
+<td>http://localhost:3000</td>
+</tr>
+<tr>
+<td>cAdvisor</td>
+<td>http://localhost:8081</td>
+</tr>
+</tbody>
+</table>
+<p>Services are bound to localhost by default. Redis is accessible internally through the Docker Compose network.</p>
+<h2 id="5-verify-the-local-deployment">5. Verify the Local Deployment<a class="headerlink" href="#5-verify-the-local-deployment" title="Permanent link">&para;</a></h2>
+<p>Run the deployment smoke tests:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>make<span class="w"> </span>smoke
+</code></pre></div>
+<p>The existing smoke-test script verifies:</p>
+<ol>
+<li>Flask health endpoint.</li>
+<li>Prometheus readiness endpoint.</li>
+<li>Grafana health API.</li>
+<li>cAdvisor health endpoint.</li>
+<li>Redis connectivity using <code>redis-cli ping</code>.</li>
+</ol>
+<p>A successful execution reports:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>Results: 5/5 checks passed
+</code></pre></div>
+<p>Run automated Python tests:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>make<span class="w"> </span><span class="nb">test</span>
+</code></pre></div>
+<p>The automated tests verify application functionality, authentication, monitoring integration, troubleshooting, caching, inference budgeting, and failure handling.</p>
+<h2 id="6-stop-the-local-application">6. Stop the Local Application<a class="headerlink" href="#6-stop-the-local-application" title="Permanent link">&para;</a></h2>
+<p>Stop the services:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>make<span class="w"> </span>down
+</code></pre></div>
+<p>To remove orphan containers:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>make<span class="w"> </span>clean
+</code></pre></div>
+<p>These commands do not intentionally remove persistent application data.</p>
+<hr />
+<h2 id="7-cloud-deployment-configuration">7. Cloud Deployment Configuration<a class="headerlink" href="#7-cloud-deployment-configuration" title="Permanent link">&para;</a></h2>
+<p>The project includes two Compose configuration files:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>compose.yaml</code></td>
+<td>Defines the five application and monitoring services</td>
+</tr>
+<tr>
+<td><code>compose.cloud.yaml</code></td>
+<td>Adds cloud-specific environment configuration and persistent Grafana storage</td>
+</tr>
+</tbody>
+</table>
+<p>The cloud override retains all five services:</p>
+<ul>
+<li>Flask application.</li>
+<li>Prometheus.</li>
+<li>cAdvisor.</li>
+<li>Grafana.</li>
+<li>Redis.</li>
+</ul>
+<p>It also replaces the Flask environment file with <code>.env.cloud</code> and introduces a persistent Grafana Docker volume.</p>
+<h3 id="71-cloud-environment-file">7.1 Cloud Environment File<a class="headerlink" href="#71-cloud-environment-file" title="Permanent link">&para;</a></h3>
+<p>The cloud deployment uses <code>.env.cloud</code>, not <code>.env.cloudops</code>.</p>
+<p>Create a cloud environment file from the template:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>cp<span class="w"> </span>.env.example<span class="w"> </span>.env.cloud
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>chmod<span class="w"> </span><span class="m">600</span><span class="w"> </span>.env.cloud
+</code></pre></div>
+<p>Edit the file:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>nano<span class="w"> </span>.env.cloud
+</code></pre></div>
+<p>Configure the following values:</p>
+<ul>
+<li><code>CLOUDOPS_ADMIN_TOKEN</code></li>
+<li><code>CLOUDOPS_SESSION_SECRET</code></li>
+<li><code>CLOUDOPS_AI_ENABLED</code></li>
+<li><code>CLOUDOPS_AI_PROVIDER</code></li>
+<li><code>CLOUDOPS_AI_MODEL</code></li>
+<li>AI provider endpoint and credentials, if hosted inference is enabled.</li>
+</ul>
+<p>Replace both administrator credential placeholders with independently generated strong secrets.</p>
+<p>AI inference should remain disabled unless the selected provider is reachable and its credentials have been configured.</p>
+<p>For Ollama, ensure that the configured URL is reachable from the application container. Do not assume that a macOS-specific hostname such as <code>host.docker.internal</code> is automatically valid in a remote Linux deployment.</p>
+<p>Redis and Prometheus internal service URLs should retain their Docker network configuration.</p>
+<p>Never commit <code>.env.cloud</code> or actual credentials to Git.</p>
+<h3 id="72-validate-cloud-configuration">7.2 Validate Cloud Configuration<a class="headerlink" href="#72-validate-cloud-configuration" title="Permanent link">&para;</a></h3>
+<p>Before deployment, validate the combined Compose configuration:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>compose.yaml<span class="w"> </span>-f<span class="w"> </span>compose.cloud.yaml<span class="w"> </span>config<span class="w"> </span>--quiet
+</code></pre></div>
+<p>Check the Compose version:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>version
+</code></pre></div>
+<p>A successful configuration check confirms that Docker Compose can parse the configuration. It does not establish that the services have been deployed successfully.</p>
+<hr />
+<h2 id="8-verified-remote-deployment-jetstream2">8. Verified Remote Deployment — Jetstream2<a class="headerlink" href="#8-verified-remote-deployment-jetstream2" title="Permanent link">&para;</a></h2>
+<h3 id="81-deployment-environment">8.1 Deployment Environment<a class="headerlink" href="#81-deployment-environment" title="Permanent link">&para;</a></h3>
+<p>On December 7, 2026, CloudOps AI was successfully deployed on a virtual machine hosted by Indiana University Jetstream2.</p>
+<p>The verified environment had the following specifications:</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cloud platform</td>
+<td>Indiana University Jetstream2</td>
+</tr>
+<tr>
+<td>Instance flavor</td>
+<td>m3.quad</td>
+</tr>
+<tr>
+<td>vCPUs</td>
+<td>4</td>
+</tr>
+<tr>
+<td>RAM</td>
+<td>15 GiB</td>
+</tr>
+<tr>
+<td>Root disk</td>
+<td>20 GB</td>
+</tr>
+<tr>
+<td>Operating system</td>
+<td>Ubuntu 24.04.5 LTS</td>
+</tr>
+<tr>
+<td>Architecture</td>
+<td>AMD64</td>
+</tr>
+<tr>
+<td>Deployment method</td>
+<td>Docker Compose</td>
+</tr>
+<tr>
+<td>Project branch</td>
+<td>project-implementation</td>
+</tr>
+</tbody>
+</table>
+<p>The deployment used the project's implementation branch:</p>
+<p>https://github.com/kbass-maker/kbass</p>
+<p>The upstream project repository is:</p>
+<p>https://github.com/cloudmesh-ai-luc/kbass</p>
+<h3 id="82-application-architecture">8.2 Application Architecture<a class="headerlink" href="#82-application-architecture" title="Permanent link">&para;</a></h3>
+<p>The remote deployment consists of five containerized services:</p>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flask</td>
+<td>Monitoring application and API</td>
+</tr>
+<tr>
+<td>Prometheus</td>
+<td>Metrics collection and alert evaluation</td>
+</tr>
+<tr>
+<td>Grafana</td>
+<td>Monitoring visualization</td>
+</tr>
+<tr>
+<td>cAdvisor</td>
+<td>Container resource monitoring</td>
+</tr>
+<tr>
+<td>Redis</td>
+<td>Shared request limiting and AI inference budgeting</td>
+</tr>
+</tbody>
+</table>
+<p>The deployment uses:</p>
+<ul>
+<li><code>compose.yaml</code> for the application and monitoring services.</li>
+<li><code>compose.cloud.yaml</code> for cloud-specific configuration and persistent Grafana storage.</li>
+<li><code>.env.cloud</code> for private deployment configuration.</li>
+</ul>
+<p>The cloud environment file contains independently generated administrator and session secrets. It is excluded from Git and must never be published.</p>
+<h3 id="83-reproducing-the-remote-deployment">8.3 Reproducing the Remote Deployment<a class="headerlink" href="#83-reproducing-the-remote-deployment" title="Permanent link">&para;</a></h3>
+<p>The following procedure describes how to reproduce the Jetstream2 deployment.</p>
+<p><strong>Step 1 — Provision an Ubuntu virtual machine</strong></p>
+<p>Create an Ubuntu 24.04 virtual machine on Jetstream2.</p>
+<p>The verified deployment used an <code>m3.quad</code> instance with four vCPUs, 15 GiB RAM, and a 20 GB root disk.</p>
+<p>Configure SSH access through the cloud security group and record the assigned public IP address.</p>
+<p><strong>Step 2 — Connect to the virtual machine</strong></p>
+<p>From the development machine:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>ssh<span class="w"> </span>ubuntu@JETSTREAM2_PUBLIC_IP
+</code></pre></div>
+<p><strong>Step 3 — Install prerequisites</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>sudo<span class="w"> </span>apt-get<span class="w"> </span>update
+</code></pre></div>
+<p>Install Git, Python, and other required utilities.</p>
+<p>Install Docker Engine and the Compose plugin using the official Ubuntu instructions:</p>
+<p>https://docs.docker.com/engine/install/ubuntu/</p>
+<p>Verify:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>docker<span class="w"> </span>--version
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>docker<span class="w"> </span>compose<span class="w"> </span>version
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>git<span class="w"> </span>--version
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>python3<span class="w"> </span>--version
+</code></pre></div>
+<p>Enable Docker:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>--now<span class="w"> </span>docker
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>sudo<span class="w"> </span>docker<span class="w"> </span>info
+</code></pre></div>
+<p><strong>Step 4 — Clone the project</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/kbass-maker/kbass.git
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="nb">cd</span><span class="w"> </span>kbass
+</code></pre></div>
+<p>Add the upstream repository:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>git<span class="w"> </span>remote<span class="w"> </span>add<span class="w"> </span>upstream<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="w">  </span>https://github.com/cloudmesh-ai-luc/kbass.git
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>git<span class="w"> </span>fetch<span class="w"> </span>upstream
+</code></pre></div>
+<p>Select the implementation branch:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>project-implementation<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="w">  </span>--track<span class="w"> </span>origin/project-implementation
+</code></pre></div>
+<p>Verify:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>git<span class="w"> </span>status
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>git<span class="w"> </span>branch<span class="w"> </span>--show-current
+</code></pre></div>
+<p><strong>Step 5 — Configure the cloud environment</strong></p>
+<p>Generate independent administrator and session secrets:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="nb">umask</span><span class="w"> </span><span class="m">077</span>
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="nv">ADMIN_TOKEN</span><span class="o">=</span><span class="k">$(</span>openssl<span class="w"> </span>rand<span class="w"> </span>-hex<span class="w"> </span><span class="m">32</span><span class="k">)</span>
+<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="nv">SESSION_SECRET</span><span class="o">=</span><span class="k">$(</span>openssl<span class="w"> </span>rand<span class="w"> </span>-hex<span class="w"> </span><span class="m">32</span><span class="k">)</span>
+</code></pre></div>
+<p>Create the private cloud environment file:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>cat<span class="w"> </span>&gt;<span class="w"> </span>.env.cloud<span class="w"> </span><span class="s">&lt;&lt;EOF</span>
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="s">CLOUDOPS_ADMIN_TOKEN=${ADMIN_TOKEN}</span>
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="s">CLOUDOPS_SESSION_SECRET=${SESSION_SECRET}</span>
+<a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>
+<a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a><span class="s">CLOUDOPS_HTTPS_ENABLED=false</span>
+<a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a>
+<a id="__codelineno-23-7" name="__codelineno-23-7" href="#__codelineno-23-7"></a><span class="s">CLOUDOPS_AI_ENABLED=false</span>
+<a id="__codelineno-23-8" name="__codelineno-23-8" href="#__codelineno-23-8"></a><span class="s">CLOUDOPS_AI_PROVIDER=ollama</span>
+<a id="__codelineno-23-9" name="__codelineno-23-9" href="#__codelineno-23-9"></a><span class="s">CLOUDOPS_AI_MODEL=qwen3:4b</span>
+<a id="__codelineno-23-10" name="__codelineno-23-10" href="#__codelineno-23-10"></a><span class="s">CLOUDOPS_OLLAMA_URL=http://localhost:11434</span>
+<a id="__codelineno-23-11" name="__codelineno-23-11" href="#__codelineno-23-11"></a>
+<a id="__codelineno-23-12" name="__codelineno-23-12" href="#__codelineno-23-12"></a><span class="s">CLOUDOPS_RATE_LIMIT_STORAGE_URI=redis://redis:6379/0</span>
+<a id="__codelineno-23-13" name="__codelineno-23-13" href="#__codelineno-23-13"></a><span class="s">CLOUDOPS_AI_BUDGET_REDIS_URL=redis://redis:6379/0</span>
+<a id="__codelineno-23-14" name="__codelineno-23-14" href="#__codelineno-23-14"></a>
+<a id="__codelineno-23-15" name="__codelineno-23-15" href="#__codelineno-23-15"></a><span class="s">PROMETHEUS_URL=http://prometheus:9090</span>
+<a id="__codelineno-23-16" name="__codelineno-23-16" href="#__codelineno-23-16"></a>
+<a id="__codelineno-23-17" name="__codelineno-23-17" href="#__codelineno-23-17"></a><span class="s">ENABLE_ERROR_SIMULATION=false</span>
+<a id="__codelineno-23-18" name="__codelineno-23-18" href="#__codelineno-23-18"></a><span class="s">EOF</span>
+<a id="__codelineno-23-19" name="__codelineno-23-19" href="#__codelineno-23-19"></a>
+<a id="__codelineno-23-20" name="__codelineno-23-20" href="#__codelineno-23-20"></a>chmod<span class="w"> </span><span class="m">600</span><span class="w"> </span>.env.cloud
+</code></pre></div>
+<p>Initialize the required directories:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>data<span class="w"> </span>prometheus/targets
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>
+<a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="nb">printf</span><span class="w"> </span><span class="s1">'[]\n'</span><span class="w"> </span>&gt;<span class="w"> </span>prometheus/targets/registered-apps.json
+</code></pre></div>
+<p>AI inference remains disabled unless an authorized and reachable provider has been configured.</p>
+<p>Never publish <code>.env.cloud</code> or its contents.</p>
+<p><strong>Step 6 — Validate the Compose configuration</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>docker<span class="w"> </span>compose<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="w">  </span>-f<span class="w"> </span>compose.yaml<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="w">  </span>-f<span class="w"> </span>compose.cloud.yaml<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a><span class="w">  </span>config<span class="w"> </span>--quiet
+</code></pre></div>
+<p><strong>Step 7 — Build and start the deployment</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>docker<span class="w"> </span>compose<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="w">  </span>-f<span class="w"> </span>compose.yaml<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a><span class="w">  </span>-f<span class="w"> </span>compose.cloud.yaml<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a><span class="w">  </span>up<span class="w"> </span>-d<span class="w"> </span>--build
+</code></pre></div>
+<p><strong>Step 8 — Check service status</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>docker<span class="w"> </span>compose<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="w">  </span>-f<span class="w"> </span>compose.yaml<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a><span class="w">  </span>-f<span class="w"> </span>compose.cloud.yaml<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a><span class="w">  </span>ps
+</code></pre></div>
+<p>Wait until all five services report healthy status.</p>
+<p>Inspect logs if necessary:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>docker<span class="w"> </span>compose<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="w">  </span>-f<span class="w"> </span>compose.yaml<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="w">  </span>-f<span class="w"> </span>compose.cloud.yaml<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a><span class="w">  </span>logs<span class="w"> </span>--tail<span class="o">=</span><span class="m">100</span>
+</code></pre></div>
+<p><strong>Step 9 — Execute the deployment smoke test</strong></p>
+<p>Run from the project directory:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="nv">COMPOSE_FILE</span><span class="o">=</span>compose.yaml:compose.cloud.yaml<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a>python3<span class="w"> </span>scripts/smoke.py
+</code></pre></div>
+<p>The successful December 7 deployment produced:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>CloudOps AI — Deployment Smoke Test
+<a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a>-----------------------------------
+<a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a>PASS: Flask
+<a id="__codelineno-30-4" name="__codelineno-30-4" href="#__codelineno-30-4"></a>PASS: Prometheus
+<a id="__codelineno-30-5" name="__codelineno-30-5" href="#__codelineno-30-5"></a>PASS: Grafana
+<a id="__codelineno-30-6" name="__codelineno-30-6" href="#__codelineno-30-6"></a>PASS: cAdvisor
+<a id="__codelineno-30-7" name="__codelineno-30-7" href="#__codelineno-30-7"></a>PASS: Redis
+<a id="__codelineno-30-8" name="__codelineno-30-8" href="#__codelineno-30-8"></a>
+<a id="__codelineno-30-9" name="__codelineno-30-9" href="#__codelineno-30-9"></a>Results: 5/5 checks passed
+</code></pre></div>
+<p>All five service health checks passed under the tested deployment configuration.</p>
+<h3 id="84-prometheus-target-verification">8.4 Prometheus Target Verification<a class="headerlink" href="#84-prometheus-target-verification" title="Permanent link">&para;</a></h3>
+<p>Prometheus successfully discovered two monitoring targets:</p>
+<table>
+<thead>
+<tr>
+<th>Target</th>
+<th>Endpoint</th>
+<th>Health</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flask application</td>
+<td>app:8000</td>
+<td>UP</td>
+</tr>
+<tr>
+<td>cAdvisor</td>
+<td>cadvisor:8080</td>
+<td>UP</td>
+</tr>
+</tbody>
+</table>
+<p>Inspect the targets API:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>curl<span class="w"> </span>-s<span class="w"> </span>http://localhost:9090/api/v1/targets<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="w">  </span><span class="p">|</span><span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </span>json.tool
+</code></pre></div>
+<p>The successful deployment returned healthy target states, empty scrape errors, and five-second scrape intervals.</p>
+<p>No dropped targets were reported.</p>
+<h3 id="85-alert-rule-verification">8.5 Alert-Rule Verification<a class="headerlink" href="#85-alert-rule-verification" title="Permanent link">&para;</a></h3>
+<p>Inspect the Prometheus rules API:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>curl<span class="w"> </span>-s<span class="w"> </span>http://localhost:9090/api/v1/rules<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a><span class="w">  </span><span class="p">|</span><span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </span>json.tool
+</code></pre></div>
+<p>All four configured alert rules were successfully loaded.</p>
+<table>
+<thead>
+<tr>
+<th>Alert</th>
+<th>Condition</th>
+<th style="text-align: right;">Duration</th>
+<th>Severity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ApplicationDown</td>
+<td>Application scrape unavailable</td>
+<td style="text-align: right;">15 seconds</td>
+<td>Critical</td>
+</tr>
+<tr>
+<td>HighErrorRate</td>
+<td>HTTP 5xx ratio above 5%</td>
+<td style="text-align: right;">30 seconds</td>
+<td>Warning</td>
+</tr>
+<tr>
+<td>HighCPUUsage</td>
+<td>CPU usage above 80%</td>
+<td style="text-align: right;">60 seconds</td>
+<td>Warning</td>
+</tr>
+<tr>
+<td>HighMemoryUsage</td>
+<td>Memory usage above 512 MiB</td>
+<td style="text-align: right;">60 seconds</td>
+<td>Warning</td>
+</tr>
+</tbody>
+</table>
+<p>All four rules reported healthy evaluation status.</p>
+<p>They were inactive during deployment verification because no incidents were being simulated.</p>
+<p>This confirms successful rule loading and evaluation, not remote reproduction of every incident simulation.</p>
+<h3 id="86-live-infrastructure-metrics">8.6 Live Infrastructure Metrics<a class="headerlink" href="#86-live-infrastructure-metrics" title="Permanent link">&para;</a></h3>
+<p>Prometheus was queried to verify metrics collection.</p>
+<p>The following query was executed:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="nv">up</span>
+</code></pre></div>
+<p>The result was:</p>
+<table>
+<thead>
+<tr>
+<th>Target</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>flask-app</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>cadvisor</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<p>A second query was executed:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="k">count</span><span class="o">(</span><span class="nv">container_cpu_usage_seconds_total</span><span class="o">)</span>
+</code></pre></div>
+<p>The initial deployment returned:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>48
+</code></pre></div>
+<p>This confirmed that cAdvisor was exposing container CPU metric series to Prometheus.</p>
+<p>The observed count is specific to the tested deployment and is not a fixed expected value.</p>
+<h3 id="87-grafana-verification">8.7 Grafana Verification<a class="headerlink" href="#87-grafana-verification" title="Permanent link">&para;</a></h3>
+<p>Grafana health was verified using:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a>curl<span class="w"> </span>-s<span class="w"> </span>http://localhost:3000/api/health<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-36-2" name="__codelineno-36-2" href="#__codelineno-36-2"></a><span class="w">  </span><span class="p">|</span><span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </span>json.tool
+</code></pre></div>
+<p>The remote deployment returned:</p>
+<ul>
+<li>Database status: <code>ok</code></li>
+<li>Grafana version: <code>13.2.3</code></li>
+</ul>
+<p>The Grafana web interface was also successfully accessed remotely through SSH port forwarding.</p>
+<h3 id="88-remote-browser-access-through-ssh">8.8 Remote Browser Access Through SSH<a class="headerlink" href="#88-remote-browser-access-through-ssh" title="Permanent link">&para;</a></h3>
+<p>The application and monitoring interfaces are bound to localhost on the remote VM.</p>
+<p>SSH port forwarding provides access without directly exposing the administrative interfaces to the public internet.</p>
+<p>From the development machine, execute:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a>ssh<span class="w"> </span>-N<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a><span class="w">  </span>-L<span class="w"> </span><span class="m">8000</span>:127.0.0.1:8000<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-37-3" name="__codelineno-37-3" href="#__codelineno-37-3"></a><span class="w">  </span>-L<span class="w"> </span><span class="m">9090</span>:127.0.0.1:9090<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-37-4" name="__codelineno-37-4" href="#__codelineno-37-4"></a><span class="w">  </span>-L<span class="w"> </span><span class="m">3000</span>:127.0.0.1:3000<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-37-5" name="__codelineno-37-5" href="#__codelineno-37-5"></a><span class="w">  </span>ubuntu@JETSTREAM2_PUBLIC_IP
+</code></pre></div>
+<p>Keep the SSH connection open while using the browser.</p>
+<p>The following addresses provide access to the remote services:</p>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Browser address</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CloudOps AI</td>
+<td>http://localhost:8000</td>
+</tr>
+<tr>
+<td>Prometheus</td>
+<td>http://localhost:9090</td>
+</tr>
+<tr>
+<td>Grafana</td>
+<td>http://localhost:3000</td>
+</tr>
+</tbody>
+</table>
+<p>The browser runs locally, but the application and monitoring services execute on the remote Jetstream2 virtual machine.</p>
+<p>This provides a practical demonstration of the deployed cloud application without publicly exposing administrative interfaces.</p>
+<h3 id="89-deployment-verification-summary">8.9 Deployment Verification Summary<a class="headerlink" href="#89-deployment-verification-summary" title="Permanent link">&para;</a></h3>
+<p>The December 7, 2026 deployment successfully demonstrated:</p>
+<ul>
+<li>Deployment of five Docker Compose services.</li>
+<li>Healthy status for all five services.</li>
+<li>Successful five-service smoke test (5/5).</li>
+<li>Prometheus discovery of Flask and cAdvisor.</li>
+<li>Successful loading of four Prometheus alert rules.</li>
+<li>Collection of live container CPU metrics.</li>
+<li>Healthy Grafana database status.</li>
+<li>Remote browser access through SSH port forwarding.</li>
+</ul>
+<p>These results demonstrate successful remote deployment and monitoring under the tested conditions.</p>
+<p>They do not establish production-scale performance or quantitative AI diagnostic accuracy.</p>
+<hr />
+<h2 id="9-presentation-and-vm-lifecycle">9. Presentation and VM Lifecycle<a class="headerlink" href="#9-presentation-and-vm-lifecycle" title="Permanent link">&para;</a></h2>
+<p>The Jetstream2 deployment can be retained between demonstrations by shelving and subsequently recovering the virtual machine.</p>
+<p>This avoids deleting the instance and recreating the deployment for every presentation.</p>
+<h3 id="91-recover-the-vm">9.1 Recover the VM<a class="headerlink" href="#91-recover-the-vm" title="Permanent link">&para;</a></h3>
+<p>Activate the CloudMesh virtual environment on the development machine:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a><span class="nb">source</span><span class="w"> </span>~/.venvs/cloudmesh-ai-vm/bin/activate
+</code></pre></div>
+<p>Set the instance name using the name assigned during provisioning:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">VM_NAME</span><span class="o">=</span><span class="s2">"YOUR_VM_NAME"</span>
+</code></pre></div>
+<p>Check the instance:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a>openstack<span class="w"> </span>--os-cloud<span class="w"> </span>jetstream<span class="w"> </span>server<span class="w"> </span>show<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$VM_NAME</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-40-3" name="__codelineno-40-3" href="#__codelineno-40-3"></a><span class="w">  </span>-c<span class="w"> </span>status<span class="w"> </span>-c<span class="w"> </span>addresses
+</code></pre></div>
+<p>If the instance is shelved, recover it:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a>openstack<span class="w"> </span>--os-cloud<span class="w"> </span>jetstream<span class="w"> </span>server<span class="w"> </span>unshelve<span class="w"> </span><span class="s2">"</span><span class="nv">$VM_NAME</span><span class="s2">"</span>
+</code></pre></div>
+<p>Wait until its status becomes <code>ACTIVE</code>.</p>
+<p>Verify its current floating IP before connecting.</p>
+<h3 id="92-verify-the-deployment">9.2 Verify the Deployment<a class="headerlink" href="#92-verify-the-deployment" title="Permanent link">&para;</a></h3>
+<p>Connect to the VM:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a>ssh<span class="w"> </span>ubuntu@JETSTREAM2_PUBLIC_IP
+</code></pre></div>
+<p>Navigate to the repository:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a><span class="nb">cd</span><span class="w"> </span>~/kbass
+</code></pre></div>
+<p>Check the services:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a>docker<span class="w"> </span>compose<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-44-2" name="__codelineno-44-2" href="#__codelineno-44-2"></a><span class="w">  </span>-f<span class="w"> </span>compose.yaml<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-44-3" name="__codelineno-44-3" href="#__codelineno-44-3"></a><span class="w">  </span>-f<span class="w"> </span>compose.cloud.yaml<span class="w"> </span>ps
+</code></pre></div>
+<p>Run the smoke test again:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a><span class="nv">COMPOSE_FILE</span><span class="o">=</span>compose.yaml:compose.cloud.yaml<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-45-2" name="__codelineno-45-2" href="#__codelineno-45-2"></a>python3<span class="w"> </span>scripts/smoke.py
+</code></pre></div>
+<p>Confirm that the services are healthy before presenting.</p>
+<h3 id="93-demonstrate-the-application">9.3 Demonstrate the Application<a class="headerlink" href="#93-demonstrate-the-application" title="Permanent link">&para;</a></h3>
+<p>From the development machine, establish the SSH tunnel:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a>ssh<span class="w"> </span>-N<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-46-2" name="__codelineno-46-2" href="#__codelineno-46-2"></a><span class="w">  </span>-L<span class="w"> </span><span class="m">8000</span>:127.0.0.1:8000<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-46-3" name="__codelineno-46-3" href="#__codelineno-46-3"></a><span class="w">  </span>-L<span class="w"> </span><span class="m">9090</span>:127.0.0.1:9090<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-46-4" name="__codelineno-46-4" href="#__codelineno-46-4"></a><span class="w">  </span>-L<span class="w"> </span><span class="m">3000</span>:127.0.0.1:3000<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-46-5" name="__codelineno-46-5" href="#__codelineno-46-5"></a><span class="w">  </span>ubuntu@JETSTREAM2_PUBLIC_IP
+</code></pre></div>
+<p>Open the Flask application, Prometheus, and Grafana in the browser.</p>
+<p>Demonstrate the monitoring interface, application metrics, container resource metrics, and alert configuration.</p>
+<h3 id="94-shelve-the-vm-after-the-demonstration">9.4 Shelve the VM After the Demonstration<a class="headerlink" href="#94-shelve-the-vm-after-the-demonstration" title="Permanent link">&para;</a></h3>
+<p>Terminate the SSH tunnel using <code>Ctrl+C</code>.</p>
+<p>Shelve the instance from the development machine:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-47-1" name="__codelineno-47-1" href="#__codelineno-47-1"></a>openstack<span class="w"> </span>--os-cloud<span class="w"> </span>jetstream<span class="w"> </span>server<span class="w"> </span>shelve<span class="w"> </span><span class="s2">"</span><span class="nv">$VM_NAME</span><span class="s2">"</span>
+</code></pre></div>
+<p>Verify the resulting state:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-48-1" name="__codelineno-48-1" href="#__codelineno-48-1"></a>openstack<span class="w"> </span>--os-cloud<span class="w"> </span>jetstream<span class="w"> </span>server<span class="w"> </span>show<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-48-2" name="__codelineno-48-2" href="#__codelineno-48-2"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$VM_NAME</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-48-3" name="__codelineno-48-3" href="#__codelineno-48-3"></a><span class="w">  </span>-c<span class="w"> </span>status
+</code></pre></div>
+<p>The expected state after offloading is:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-49-1" name="__codelineno-49-1" href="#__codelineno-49-1"></a>SHELVED_OFFLOADED
+</code></pre></div>
+<p>Shelving preserves the instance for subsequent reuse. Actual resource allocation and billing treatment should be checked against Jetstream2 policies.</p>
+<hr />
+<h2 id="10-aws-ec2-and-chameleon-cloud">10. AWS EC2 and Chameleon Cloud<a class="headerlink" href="#10-aws-ec2-and-chameleon-cloud" title="Permanent link">&para;</a></h2>
+<p>AWS EC2 and Chameleon Cloud remain future deployment evaluation targets.</p>
+<p>The successful Jetstream2 deployment establishes a verified remote Linux deployment, but does not establish successful deployment on AWS or Chameleon Cloud.</p>
+<p>Before either environment can be marked as verified, the following steps are required:</p>
+<ol>
+<li>Provision the remote environment.</li>
+<li>Install Docker Engine and Docker Compose.</li>
+<li>Configure the cloud environment file.</li>
+<li>Deploy all required services.</li>
+<li>Execute the smoke tests.</li>
+<li>Verify Prometheus target discovery and Grafana operation.</li>
+<li>Record the deployment results.</li>
+</ol>
+<p>No successful end-to-end AWS or Chameleon deployment is claimed in this report.</p>
+<hr />
+<h2 id="11-security-considerations">11. Security Considerations<a class="headerlink" href="#11-security-considerations" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Never commit <code>.env.cloudops</code>, <code>.env.cloud</code>, API keys, administrator tokens, or session secrets.</li>
+<li>Use independent administrator and session secrets.</li>
+<li>Restrict SSH access using cloud firewall or security-group rules.</li>
+<li>Keep administrative dashboards inaccessible from the public internet unless protected by appropriate authentication and TLS.</li>
+<li>Enable hosted AI inference only with authorized provider credentials.</li>
+<li>Review incident information before sending it to external AI providers.</li>
+<li>Maintain backups of persistent application data and configuration.</li>
+<li>Avoid exposing Redis directly to external networks.</li>
+<li>Use SSH tunneling for administrative access during initial cloud deployment.</li>
+<li>Use placeholders for public IP addresses and instance names in shared documentation.</li>
+</ul>
+<hr />
+<h2 id="12-deployment-validation-summary">12. Deployment Validation Summary<a class="headerlink" href="#12-deployment-validation-summary" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Environment</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Local Docker Compose (macOS)</td>
+<td>Verified</td>
+</tr>
+<tr>
+<td>Linux AMD64 Docker image build and health checks</td>
+<td>Verified</td>
+</tr>
+<tr>
+<td>Jetstream2 remote deployment</td>
+<td>Verified</td>
+</tr>
+<tr>
+<td>Jetstream2 five-service smoke test</td>
+<td>Passed (5/5)</td>
+</tr>
+<tr>
+<td>Prometheus target discovery</td>
+<td>Verified</td>
+</tr>
+<tr>
+<td>Four Prometheus alert rules</td>
+<td>Loaded and healthy</td>
+</tr>
+<tr>
+<td>Live cAdvisor CPU metrics</td>
+<td>Verified</td>
+</tr>
+<tr>
+<td>Grafana health</td>
+<td>Verified</td>
+</tr>
+<tr>
+<td>Remote browser access through SSH</td>
+<td>Verified</td>
+</tr>
+<tr>
+<td>AWS EC2</td>
+<td>Validation pending</td>
+</tr>
+<tr>
+<td>Chameleon Cloud</td>
+<td>Validation pending</td>
+</tr>
+</tbody>
+</table>
+<p>The Jetstream2 deployment demonstrates that CloudOps AI can operate as a complete five-service monitoring stack on a remote cloud virtual machine.</p>
+<p>The successful smoke test, Prometheus target discovery, alert-rule loading, live infrastructure metrics, and remote dashboard access provide evidence of the deployment's operational readiness under the tested configuration.</p>
+<p>The previously conducted local incident simulations provide complementary evidence of monitoring and alerting behavior.</p>
+<p>The findings should be interpreted within the scope of the tested environments and configurations. They do not establish production-scale performance, multi-cloud deployment readiness, or quantitative AI diagnostic accuracy.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../project/presentation/final/presentation/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Final Project Presentation">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Final Project Presentation
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
+      
+        <script src="../javascripts/mermaid-init.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,2573 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Academic project on cloud monitoring, DevOps, and AI-assisted troubleshooting">
+      
+      
+        <meta name="author" content="Khalidou Bass">
+      
+      
+      
+        <link rel="prev" href="../../../midterm/">
+      
+      
+        <link rel="next" href="../../../../deployment/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Final Project Presentation - CloudOps AI</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#ai-assisted-cloud-monitoring-troubleshooting-dashboard" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../.." title="CloudOps AI" class="md-header__button md-logo" aria-label="CloudOps AI" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            CloudOps AI
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Final Project Presentation
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../../project/" class="md-tabs__link">
+          
+  
+  
+  Project
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../../deployment/" class="md-tabs__link">
+          
+  
+  
+  Operations
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="CloudOps AI" class="md-nav__button md-logo" aria-label="CloudOps AI" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    CloudOps AI
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Project
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Final Project Report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../midterm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Midterm Report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Final Project Presentation
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Final Project Presentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#comp-488-individual-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        COMP 488 — Individual Project
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#comp-488-individual-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        COMP 488 — Individual Project
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="ai-assisted-cloud-monitoring-troubleshooting-dashboard">AI-Assisted Cloud Monitoring &amp; Troubleshooting Dashboard<a class="headerlink" href="#ai-assisted-cloud-monitoring-troubleshooting-dashboard" title="Permanent link">&para;</a></h1>
+<h3 id="comp-488-individual-project">COMP 488 — Individual Project<a class="headerlink" href="#comp-488-individual-project" title="Permanent link">&para;</a></h3>
+<p><strong>Presented by:</strong> Khalidou Bass\
+<strong>Institution:</strong> Loyola University Chicago\
+<strong>Date:</strong> December 2026</p>
+<hr />
+<h1 id="1-project-overview">1. Project Overview<a class="headerlink" href="#1-project-overview" title="Permanent link">&para;</a></h1>
+<h2 id="what-did-we-build">What did we build?<a class="headerlink" href="#what-did-we-build" title="Permanent link">&para;</a></h2>
+<p>We developed an AI-assisted cloud monitoring and troubleshooting dashboard that brings together application monitoring, infrastructure metrics, alerting, and intelligent diagnostic recommendations.</p>
+<p>The system combines traditional monitoring tools with AI-assisted troubleshooting to help developers and administrators understand potential operational problems.</p>
+<h3 id="main-capabilities">Main capabilities<a class="headerlink" href="#main-capabilities" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Monitor application availability and HTTP performance.</li>
+<li>Collect infrastructure and container resource metrics.</li>
+<li>Detect operational problems through automated alerts.</li>
+<li>Provide rule-based and AI-assisted troubleshooting recommendations.</li>
+<li>Visualize monitoring information through Grafana.</li>
+<li>Control AI inference usage through budgeting and caching mechanisms.</li>
+</ul>
+<hr />
+<h1 id="2-problem-motivation">2. Problem &amp; Motivation<a class="headerlink" href="#2-problem-motivation" title="Permanent link">&para;</a></h1>
+<h2 id="why-is-this-project-important">Why is this project important?<a class="headerlink" href="#why-is-this-project-important" title="Permanent link">&para;</a></h2>
+<p>Modern applications depend on multiple interconnected services, containers, and infrastructure components.</p>
+<p>When something goes wrong, developers need to identify the problem, understand its possible causes, and determine appropriate corrective actions.</p>
+<p>Traditional monitoring systems are effective at collecting metrics and detecting predefined conditions. However, identifying the underlying problem and deciding what to investigate can still require significant manual effort.</p>
+<h3 id="the-challenges">The challenges<a class="headerlink" href="#the-challenges" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Limited visibility:</strong> Application and infrastructure information may be distributed across different monitoring tools.</li>
+<li><strong>Delayed detection:</strong> Problems may remain unnoticed until monitoring thresholds are reached.</li>
+<li><strong>Manual troubleshooting:</strong> Developers must interpret alerts, inspect logs, and investigate possible causes.</li>
+<li><strong>Operational efficiency:</strong> Repeated diagnostic requests can increase AI inference costs and resource consumption.</li>
+</ol>
+<h3 id="our-approach">Our approach<a class="headerlink" href="#our-approach" title="Permanent link">&para;</a></h3>
+<p>Combine established monitoring technologies with AI-assisted diagnostic guidance to provide a more integrated monitoring and troubleshooting experience.</p>
+<hr />
+<h1 id="3-project-objectives">3. Project Objectives<a class="headerlink" href="#3-project-objectives" title="Permanent link">&para;</a></h1>
+<p>The project was designed around five main objectives.</p>
+<table>
+<thead>
+<tr>
+<th>Objective</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Application monitoring</td>
+<td>Track application availability and HTTP activity.</td>
+</tr>
+<tr>
+<td>Infrastructure monitoring</td>
+<td>Observe container CPU and memory utilization.</td>
+</tr>
+<tr>
+<td>Automated alerting</td>
+<td>Detect predefined operational conditions using Prometheus.</td>
+</tr>
+<tr>
+<td>AI-assisted troubleshooting</td>
+<td>Generate explanations, possible causes, and recommended actions.</td>
+</tr>
+<tr>
+<td>Visualization</td>
+<td>Present monitoring information through an integrated Grafana dashboard.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="design-principle">Design principle<a class="headerlink" href="#design-principle" title="Permanent link">&para;</a></h3>
+<p><strong>AI assists human operators; it does not independently execute infrastructure remediation.</strong></p>
+<hr />
+<h1 id="4-system-architecture">4. System Architecture<a class="headerlink" href="#4-system-architecture" title="Permanent link">&para;</a></h1>
+<h2 id="how-the-components-work-together">How the components work together<a class="headerlink" href="#how-the-components-work-together" title="Permanent link">&para;</a></h2>
+<p>The system uses a containerized architecture in which individual services perform specialized responsibilities.</p>
+<pre class="mermaid"><code>flowchart TB
+    U["User / Administrator"]
+    subgraph STACK["Docker Compose Monitoring Stack"]
+        APP["Flask Application&lt;br/&gt;Dashboard and APIs"]
+        PROM["Prometheus&lt;br/&gt;Metrics and Alerting"]
+        CAD["cAdvisor&lt;br/&gt;Container Metrics"]
+        GRAF["Grafana&lt;br/&gt;Visualization"]
+        REDIS["Redis&lt;br/&gt;Shared AI Inference Budget"]
+
+        subgraph AI["AI-Assisted Troubleshooting"]
+            HYBRID["Hybrid Troubleshooting"]
+            RULES["Rule-Based Diagnosis"]
+            CACHE["Diagnosis Cache"]
+            PROVIDER["AI Provider Interface"]
+            OPENAI["OpenAI Provider"]
+            OLLAMA["Ollama Provider"]
+        end
+    end
+
+    U --&gt; APP
+    APP --&gt; PROM
+    PROM --&gt; APP
+    PROM --&gt; CAD
+    PROM --&gt; GRAF
+    APP --&gt; REDIS
+    APP --&gt; HYBRID
+    HYBRID --&gt; RULES
+    HYBRID --&gt; CACHE
+    HYBRID --&gt; PROVIDER
+    PROVIDER --&gt; OPENAI
+    PROVIDER --&gt; OLLAMA</code></pre>
+<h3 id="component-responsibilities">Component responsibilities<a class="headerlink" href="#component-responsibilities" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flask</td>
+<td>Application APIs, dashboard, incident processing and application metrics.</td>
+</tr>
+<tr>
+<td>Prometheus</td>
+<td>Metrics collection, querying and alert evaluation.</td>
+</tr>
+<tr>
+<td>cAdvisor</td>
+<td>Container resource monitoring.</td>
+</tr>
+<tr>
+<td>Grafana</td>
+<td>Monitoring dashboards and visualization.</td>
+</tr>
+<tr>
+<td>Redis</td>
+<td>Shared AI inference budget across application workers.</td>
+</tr>
+<tr>
+<td>Diagnosis Cache</td>
+<td>Reuse recent diagnostic results.</td>
+</tr>
+<tr>
+<td>AI Providers</td>
+<td>Generate structured troubleshooting recommendations.</td>
+</tr>
+<tr>
+<td>Docker Compose</td>
+<td>Define and orchestrate the application services.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="monitoring-flow">Monitoring flow<a class="headerlink" href="#monitoring-flow" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Flask exposes application metrics.</li>
+<li>cAdvisor exposes container metrics.</li>
+<li>Prometheus periodically collects these metrics.</li>
+<li>Prometheus evaluates configured alert rules.</li>
+<li>Flask retrieves active and pending alerts.</li>
+<li>The hybrid troubleshooting component generates diagnostic guidance.</li>
+<li>Grafana visualizes the monitoring information.</li>
+</ol>
+<hr />
+<h1 id="5-technology-stack">5. Technology Stack<a class="headerlink" href="#5-technology-stack" title="Permanent link">&para;</a></h1>
+<h2 id="technologies-and-their-roles">Technologies and their roles<a class="headerlink" href="#technologies-and-their-roles" title="Permanent link">&para;</a></h2>
+<p>Our project combines application development, infrastructure monitoring, container orchestration, and AI integration.</p>
+<table>
+<thead>
+<tr>
+<th>Technology</th>
+<th>Role in the project</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python</td>
+<td>Main programming language</td>
+</tr>
+<tr>
+<td>Flask</td>
+<td>Backend application and REST APIs</td>
+</tr>
+<tr>
+<td>Docker</td>
+<td>Application containerization</td>
+</tr>
+<tr>
+<td>Docker Compose</td>
+<td>Multi-container orchestration</td>
+</tr>
+<tr>
+<td>Prometheus</td>
+<td>Metrics collection and alert evaluation</td>
+</tr>
+<tr>
+<td>Grafana</td>
+<td>Monitoring dashboards and visualization</td>
+</tr>
+<tr>
+<td>cAdvisor</td>
+<td>Container resource monitoring</td>
+</tr>
+<tr>
+<td>Redis</td>
+<td>Shared AI inference budget storage</td>
+</tr>
+<tr>
+<td>OpenAI-compatible API</td>
+<td>External language-model inference</td>
+</tr>
+<tr>
+<td>Ollama</td>
+<td>Local model runtime; Qwen3:4B (<code>qwen3:4b</code>)</td>
+</tr>
+<tr>
+<td>Pytest</td>
+<td>Automated testing</td>
+</tr>
+<tr>
+<td>Make</td>
+<td>Simplified development and deployment commands</td>
+</tr>
+</tbody>
+</table>
+<h3 id="architectural-approach">Architectural approach<a class="headerlink" href="#architectural-approach" title="Permanent link">&para;</a></h3>
+<p>Each technology has a specific responsibility. Rather than implementing all monitoring functionality inside one application, we integrate specialized services into a unified system.</p>
+<hr />
+<h1 id="6-devops-implementation">6. DevOps Implementation<a class="headerlink" href="#6-devops-implementation" title="Permanent link">&para;</a></h1>
+<h2 id="containerization-and-orchestration">Containerization and orchestration<a class="headerlink" href="#containerization-and-orchestration" title="Permanent link">&para;</a></h2>
+<p>We use Docker and Docker Compose to package and coordinate the different services.</p>
+<p>Instead of installing and managing every component independently, Docker Compose defines the services, their configurations, dependencies, health checks, networks, and persistent storage.</p>
+<h3 id="our-docker-compose-services">Our Docker Compose services<a class="headerlink" href="#our-docker-compose-services" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>app</td>
+<td>Runs the Flask monitoring application</td>
+</tr>
+<tr>
+<td>prometheus</td>
+<td>Collects metrics and evaluates alert rules</td>
+</tr>
+<tr>
+<td>cadvisor</td>
+<td>Collects container resource metrics</td>
+</tr>
+<tr>
+<td>grafana</td>
+<td>Displays monitoring dashboards</td>
+</tr>
+<tr>
+<td>redis</td>
+<td>Supports shared AI inference budgeting</td>
+</tr>
+</tbody>
+</table>
+<h3 id="service-architecture">Service architecture<a class="headerlink" href="#service-architecture" title="Permanent link">&para;</a></h3>
+<pre class="mermaid"><code>flowchart TB
+    APP["Flask Application"]
+    REDIS["Redis"]
+    PROM["Prometheus"]
+    CAD["cAdvisor"]
+    GRAF["Grafana"]
+
+    APP --&gt; REDIS
+    PROM --&gt; APP
+    PROM --&gt; CAD
+    GRAF --&gt; PROM</code></pre>
+<h3 id="health-checks-and-service-dependencies">Health checks and service dependencies<a class="headerlink" href="#health-checks-and-service-dependencies" title="Permanent link">&para;</a></h3>
+<p>Our Docker Compose configuration includes health checks for the main services.</p>
+<p>These checks help determine whether a container is operational rather than simply running.</p>
+<p>For example:</p>
+<ul>
+<li>Flask is checked through its <code>/health</code> endpoint.</li>
+<li>Prometheus is checked through its readiness endpoint.</li>
+<li>Grafana is checked through its health API.</li>
+<li>cAdvisor is checked through its health endpoint.</li>
+<li>Redis is checked using <code>redis-cli ping</code>.</li>
+</ul>
+<p>The Flask application also waits for Redis to become healthy before starting.</p>
+<p>This improves startup reliability and helps avoid starting the application before its required shared storage service is available.</p>
+<h3 id="development-and-cloud-configuration">Development and cloud configuration<a class="headerlink" href="#development-and-cloud-configuration" title="Permanent link">&para;</a></h3>
+<p>We maintain two Compose configuration files:</p>
+<ul>
+<li><code>compose.yaml</code>: Main application and monitoring stack configuration.</li>
+<li><code>compose.cloud.yaml</code>: Cloud-specific configuration overrides, including cloud environment settings and persistent Grafana storage.</li>
+</ul>
+<p>This allows us to adapt deployment configuration without duplicating the entire service definition.</p>
+<hr />
+<h2 id="61-the-makefile-simplifying-devops-workflows">6.1 The Makefile: Simplifying DevOps Workflows<a class="headerlink" href="#61-the-makefile-simplifying-devops-workflows" title="Permanent link">&para;</a></h2>
+<p>We use a Makefile to provide convenient commands for common development, testing, and deployment operations.</p>
+<p>Instead of remembering long Docker commands, developers can use short, consistent commands.</p>
+<h3 id="important-makefile-commands">Important Makefile commands<a class="headerlink" href="#important-makefile-commands" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>make check</code></td>
+<td>Verify required development tools</td>
+</tr>
+<tr>
+<td><code>make setup</code></td>
+<td>Initialize project configuration</td>
+</tr>
+<tr>
+<td><code>make up</code></td>
+<td>Build and start the Docker stack</td>
+</tr>
+<tr>
+<td><code>make status</code></td>
+<td>Display running services</td>
+</tr>
+<tr>
+<td><code>make smoke</code></td>
+<td>Execute deployment health checks</td>
+</tr>
+<tr>
+<td><code>make test</code></td>
+<td>Run automated tests</td>
+</tr>
+<tr>
+<td><code>make logs</code></td>
+<td>Follow service logs</td>
+</tr>
+<tr>
+<td><code>make view</code></td>
+<td>Display service URLs</td>
+</tr>
+<tr>
+<td><code>make down</code></td>
+<td>Stop Docker services</td>
+</tr>
+<tr>
+<td><code>make clean</code></td>
+<td>Stop services and remove orphan containers</td>
+</tr>
+</tbody>
+</table>
+<h3 id="typical-development-workflow">Typical development workflow<a class="headerlink" href="#typical-development-workflow" title="Permanent link">&para;</a></h3>
+<pre class="mermaid"><code>flowchart TD
+    A["make check"] --&gt; B["make setup"]
+    B --&gt; C["make up"]
+    C --&gt; D["make status"]
+    D --&gt; E["make smoke"]
+    E --&gt; F["make test"]
+    F --&gt; G["make logs / make view"]
+    G --&gt; H["make down"]</code></pre>
+<h3 id="why-is-this-important">Why is this important?<a class="headerlink" href="#why-is-this-important" title="Permanent link">&para;</a></h3>
+<p>The Makefile improves developer productivity and makes common operations easier to reproduce.</p>
+<p>It also provides a consistent interface for interacting with the project, whether we are setting up the environment, running tests, or managing the monitoring stack.</p>
+<h3 id="example-commands">Example commands<a class="headerlink" href="#example-commands" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># Verify prerequisites</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>make<span class="w"> </span>check
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1"># Initialize configuration</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>make<span class="w"> </span>setup
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="c1"># Build and start all services</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>make<span class="w"> </span>up
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="c1"># Check service status</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>make<span class="w"> </span>status
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="c1"># Run deployment health checks</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>make<span class="w"> </span>smoke
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="c1"># Execute automated tests</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>make<span class="w"> </span><span class="nb">test</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="c1"># Display service URLs</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>make<span class="w"> </span>view
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="c1"># Stop the stack</span>
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>make<span class="w"> </span>down
+</code></pre></div>
+<hr />
+<h1 id="7-monitoring-and-metrics-collection">7. Monitoring and Metrics Collection<a class="headerlink" href="#7-monitoring-and-metrics-collection" title="Permanent link">&para;</a></h1>
+<h2 id="how-does-the-system-monitor-applications-and-infrastructure">How does the system monitor applications and infrastructure?<a class="headerlink" href="#how-does-the-system-monitor-applications-and-infrastructure" title="Permanent link">&para;</a></h2>
+<p>Monitoring is one of the core functions of our system.</p>
+<p>We use Prometheus to collect metrics from the Flask application and cAdvisor, which provides container-level resource information.</p>
+<h3 id="71-application-metrics">7.1 Application Metrics<a class="headerlink" href="#71-application-metrics" title="Permanent link">&para;</a></h3>
+<p>Our Flask application exposes a <code>/metrics</code> endpoint using the Prometheus Python client.</p>
+<p>We collect HTTP request metrics using a counter:</p>
+<p><code>app_http_requests_total</code></p>
+<p>Each request is recorded using three labels:</p>
+<ul>
+<li><code>method</code>: HTTP method (GET, POST, etc.).</li>
+<li><code>endpoint</code>: Requested application endpoint.</li>
+<li><code>status</code>: HTTP response status code.</li>
+</ul>
+<h3 id="example-metrics">Example metrics<a class="headerlink" href="#example-metrics" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>app_http_requests_total{
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    endpoint="/api/incidents",
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    method="GET",
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    status="200"
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>} 7773
+</code></pre></div>
+<p>This allows us to examine application activity and distinguish successful requests from failed requests.</p>
+<h3 id="72-infrastructure-metrics-with-cadvisor">7.2 Infrastructure Metrics with cAdvisor<a class="headerlink" href="#72-infrastructure-metrics-with-cadvisor" title="Permanent link">&para;</a></h3>
+<p>Application-level metrics alone do not provide a complete picture of system health.</p>
+<p>We therefore use cAdvisor to collect container-level resource metrics.</p>
+<p>The main resources monitored include:</p>
+<ul>
+<li>CPU utilization.</li>
+<li>Memory consumption.</li>
+<li>Container resource activity.</li>
+</ul>
+<p>These metrics help identify infrastructure-related problems, such as excessive CPU usage or high memory consumption.</p>
+<h3 id="73-prometheus-metrics-collection">7.3 Prometheus Metrics Collection<a class="headerlink" href="#73-prometheus-metrics-collection" title="Permanent link">&para;</a></h3>
+<p>Prometheus periodically retrieves metrics from configured targets.</p>
+<p>Our current configuration uses:</p>
+<table>
+<thead>
+<tr>
+<th>Configuration</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scrape interval</td>
+<td>5 seconds</td>
+</tr>
+<tr>
+<td>Evaluation interval</td>
+<td>5 seconds</td>
+</tr>
+<tr>
+<td>Flask target</td>
+<td><code>app:8000</code></td>
+</tr>
+<tr>
+<td>cAdvisor target</td>
+<td><code>cadvisor:8080</code></td>
+</tr>
+<tr>
+<td>Registered applications</td>
+<td>File-based service discovery</td>
+</tr>
+</tbody>
+</table>
+<p>A scrape interval of five seconds means Prometheus attempts to collect metrics from each configured target every five seconds.</p>
+<p>The evaluation interval determines how frequently Prometheus evaluates its configured alerting rules.</p>
+<h3 id="74-service-discovery">7.4 Service Discovery<a class="headerlink" href="#74-service-discovery" title="Permanent link">&para;</a></h3>
+<p>Our system also supports monitoring registered applications through Prometheus file-based service discovery.</p>
+<p>The configuration uses:</p>
+<p><code>prometheus/targets/*.json</code></p>
+<p>Prometheus periodically checks these JSON files for monitoring targets.</p>
+<p>This allows registered application endpoints to be added to the monitoring configuration without manually defining every target in the main Prometheus configuration file.</p>
+<p><strong>Current deployment status:</strong> The registered-apps target file is currently empty. The Flask and cAdvisor targets are successfully discovered and healthy.</p>
+<h3 id="75-monitoring-architecture">7.5 Monitoring Architecture<a class="headerlink" href="#75-monitoring-architecture" title="Permanent link">&para;</a></h3>
+<pre class="mermaid"><code>flowchart TB
+    subgraph SOURCES["Metric Sources"]
+        FLASK["Flask Application&lt;br/&gt;HTTP Request Metrics"]
+        CAD["cAdvisor&lt;br/&gt;Container CPU and Memory"]
+        EXT["Registered Applications&lt;br/&gt;Optional Dynamic Targets"]
+    end
+
+    PROM["Prometheus&lt;br/&gt;Scraping and Metric Storage"]
+
+    subgraph CONSUMERS["Monitoring Consumers"]
+        ALERT["Alert Rules"]
+        GRAF["Grafana Dashboard"]
+        API["Flask Incident API"]
+    end
+
+    FLASK --&gt;|"HTTP /metrics"| PROM
+    CAD --&gt;|"Container metrics"| PROM
+    EXT --&gt;|"File-based discovery"| PROM
+    PROM --&gt; ALERT
+    PROM --&gt;|"PromQL queries"| GRAF
+    PROM --&gt;|"/api/v1/alerts"| API</code></pre>
+<h3 id="76-why-is-this-architecture-useful">7.6 Why is this architecture useful?<a class="headerlink" href="#76-why-is-this-architecture-useful" title="Permanent link">&para;</a></h3>
+<p>Separating metric collection from visualization and application logic provides several advantages:</p>
+<ol>
+<li><strong>Centralized monitoring:</strong> Metrics from different sources are collected by Prometheus.</li>
+<li><strong>Infrastructure visibility:</strong> cAdvisor provides information beyond application-level HTTP metrics.</li>
+<li><strong>Flexible discovery:</strong> New monitoring targets can be introduced through file-based discovery.</li>
+<li><strong>Historical analysis:</strong> Prometheus stores time-series metrics that can be queried over time.</li>
+<li><strong>Visualization:</strong> Grafana transforms collected metrics into understandable dashboards.</li>
+</ol>
+<h3 id="key-takeaway">Key takeaway<a class="headerlink" href="#key-takeaway" title="Permanent link">&para;</a></h3>
+<p><strong>Prometheus collects and evaluates metrics, cAdvisor provides container-level visibility, and Grafana makes the collected information understandable.</strong></p>
+<hr />
+<h1 id="8-alerting-and-incident-detection">8. Alerting and Incident Detection<a class="headerlink" href="#8-alerting-and-incident-detection" title="Permanent link">&para;</a></h1>
+<h2 id="from-metrics-to-operational-alerts">From metrics to operational alerts<a class="headerlink" href="#from-metrics-to-operational-alerts" title="Permanent link">&para;</a></h2>
+<p>Collecting metrics is only part of monitoring. Our system also needs to identify abnormal conditions and notify the application when potential problems occur.</p>
+<p>We use Prometheus alerting rules to evaluate collected metrics continuously.</p>
+<p>Our implementation defines four main alert rules.</p>
+<h3 id="81-applicationdown">8.1 ApplicationDown<a class="headerlink" href="#81-applicationdown" title="Permanent link">&para;</a></h3>
+<p><strong>Purpose:</strong> Detect when a monitored application becomes unavailable.</p>
+<ul>
+<li>Metric: <code>up</code></li>
+<li>Condition: <code>up == 0</code></li>
+<li>Evaluation duration: 15 seconds</li>
+<li>Severity: Critical</li>
+</ul>
+<p>Prometheus assigns a value of 1 when a target is successfully scraped and 0 when the scrape fails.</p>
+<p>If a monitored Flask or registered application target remains unavailable for at least 15 seconds, Prometheus fires this alert.</p>
+<h3 id="82-higherrorrate">8.2 HighErrorRate<a class="headerlink" href="#82-higherrorrate" title="Permanent link">&para;</a></h3>
+<p><strong>Purpose:</strong> Detect an unusually high proportion of HTTP server errors.</p>
+<ul>
+<li>Metric: <code>app_http_requests_total</code></li>
+<li>Condition: HTTP 5xx error rate exceeds 5%.</li>
+<li>Evaluation duration: 30 seconds.</li>
+<li>Severity: Warning.</li>
+</ul>
+<p>The rule calculates the proportion of HTTP requests returning server errors (5xx) relative to total requests over a one-minute window.</p>
+<p>This helps identify situations where an application is experiencing an unusual number of server-side failures.</p>
+<h3 id="83-highcpuusage">8.3 HighCPUUsage<a class="headerlink" href="#83-highcpuusage" title="Permanent link">&para;</a></h3>
+<p><strong>Purpose:</strong> Detect excessive CPU consumption by monitored containers.</p>
+<ul>
+<li>Metric: <code>container_cpu_usage_seconds_total</code></li>
+<li>Condition: CPU usage exceeds 80% of one CPU core.</li>
+<li>Evaluation duration: 1 minute.</li>
+<li>Severity: Warning.</li>
+</ul>
+<p>Prometheus calculates CPU consumption using the rate of increase in cumulative CPU usage over a two-minute window.</p>
+<p>This helps identify containers consuming unusually high CPU resources.</p>
+<h3 id="84-highmemoryusage">8.4 HighMemoryUsage<a class="headerlink" href="#84-highmemoryusage" title="Permanent link">&para;</a></h3>
+<p><strong>Purpose:</strong> Detect excessive container memory consumption.</p>
+<ul>
+<li>Metric: <code>container_memory_working_set_bytes</code></li>
+<li>Condition: Memory usage exceeds 512 MiB.</li>
+<li>Evaluation duration: 1 minute.</li>
+<li>Severity: Warning.</li>
+</ul>
+<p>The rule converts memory usage from bytes into mebibytes (MiB) before evaluating the threshold.</p>
+<p>This helps identify containers consuming more memory than the configured limit.</p>
+<hr />
+<h2 id="85-alert-evaluation-and-lifecycle">8.5 Alert Evaluation and Lifecycle<a class="headerlink" href="#85-alert-evaluation-and-lifecycle" title="Permanent link">&para;</a></h2>
+<p>Our Prometheus configuration evaluates alert rules every five seconds.</p>
+<p>An alert generally progresses through these states:</p>
+<pre class="mermaid"><code>flowchart TD
+    A["Metric condition evaluated"] --&gt; B{"Condition satisfied?"}
+    B --&gt;|"No"| C["Inactive"]
+    B --&gt;|"Yes"| D["Pending"]
+    D --&gt; E{"Condition persists for&lt;br/&gt;configured duration?"}
+    E --&gt;|"No"| C
+    E --&gt;|"Yes"| F["Firing"]</code></pre>
+<ul>
+<li><strong>Inactive:</strong> The alert condition is not currently satisfied.</li>
+<li><strong>Pending:</strong> The condition is satisfied, but its required duration has not yet elapsed.</li>
+<li><strong>Firing:</strong> The condition has remained satisfied for the configured duration.</li>
+</ul>
+<p>This approach reduces unnecessary alerts caused by short-lived fluctuations.</p>
+<hr />
+<h2 id="86-how-alerts-reach-our-application">8.6 How Alerts Reach Our Application<a class="headerlink" href="#86-how-alerts-reach-our-application" title="Permanent link">&para;</a></h2>
+<p>Prometheus exposes alert information through its HTTP API.</p>
+<p>Our Flask application retrieves this information using:</p>
+<p><code>GET /api/v1/alerts</code></p>
+<p>The application then exposes a normalized incident response through:</p>
+<p><code>GET /api/incidents</code></p>
+<p>The incident API extracts relevant information, including:</p>
+<ul>
+<li>Alert name.</li>
+<li>Severity.</li>
+<li>Alert state.</li>
+<li>Summary.</li>
+<li>Description.</li>
+<li>Activation time.</li>
+</ul>
+<p>The incident is then passed to the hybrid troubleshooting component for diagnostic analysis.</p>
+<h3 id="alert-processing-flow">Alert processing flow<a class="headerlink" href="#alert-processing-flow" title="Permanent link">&para;</a></h3>
+<pre class="mermaid"><code>flowchart TD
+    A["Prometheus Metrics"] --&gt; B["Alert Rule Evaluation"]
+    B --&gt; C["Pending / Firing Alert"]
+    C --&gt; D["Prometheus Alerts API"]
+    D --&gt; E["Flask Incident API"]
+    E --&gt; F["Hybrid Troubleshooting"]
+    F --&gt; G["Diagnostic Recommendations"]</code></pre>
+<h3 id="why-is-this-important_1">Why is this important?<a class="headerlink" href="#why-is-this-important_1" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Early detection:</strong> Problems can be identified automatically.</li>
+<li><strong>Consistent thresholds:</strong> Operational conditions are evaluated using predefined rules.</li>
+<li><strong>Severity classification:</strong> Critical and warning conditions can be distinguished.</li>
+<li><strong>Integration:</strong> Alerts become structured incidents that our troubleshooting engine can analyze.</li>
+<li><strong>Reduced manual effort:</strong> Developers do not need to continuously inspect every metric manually.</li>
+</ol>
+<h3 id="key-takeaway_1">Key takeaway<a class="headerlink" href="#key-takeaway_1" title="Permanent link">&para;</a></h3>
+<p><strong>Prometheus identifies potential operational problems; Flask converts alerts into structured incidents that can be investigated using rule-based and AI-assisted troubleshooting.</strong></p>
+<hr />
+<h1 id="9-hybrid-ai-assisted-troubleshooting">9. Hybrid AI-Assisted Troubleshooting<a class="headerlink" href="#9-hybrid-ai-assisted-troubleshooting" title="Permanent link">&para;</a></h1>
+<h2 id="combining-rule-based-diagnosis-with-ai">Combining rule-based diagnosis with AI<a class="headerlink" href="#combining-rule-based-diagnosis-with-ai" title="Permanent link">&para;</a></h2>
+<p>One of the central features of our project is its hybrid troubleshooting architecture.</p>
+<p>Instead of relying exclusively on an AI model, we combine predefined diagnostic rules with AI-generated recommendations.</p>
+<p>This provides a fallback mechanism when AI analysis is disabled, unavailable, or produces an invalid response.</p>
+<h3 id="91-rule-based-troubleshooting">9.1 Rule-Based Troubleshooting<a class="headerlink" href="#91-rule-based-troubleshooting" title="Permanent link">&para;</a></h3>
+<p>Our rule-based engine is implemented in:</p>
+<p><code>src/kbass_monitoring/troubleshooting.py</code></p>
+<p>It recognizes four predefined alert types:</p>
+<table>
+<thead>
+<tr>
+<th>Alert</th>
+<th>Diagnostic focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ApplicationDown</td>
+<td>Application availability, container status, network connectivity and logs.</td>
+</tr>
+<tr>
+<td>HighErrorRate</td>
+<td>HTTP server errors, application exceptions and service dependencies.</td>
+</tr>
+<tr>
+<td>HighCPUUsage</td>
+<td>Container CPU consumption and workload.</td>
+</tr>
+<tr>
+<td>HighMemoryUsage</td>
+<td>Container memory consumption and possible memory leaks.</td>
+</tr>
+</tbody>
+</table>
+<p>For each recognized alert, the engine returns:</p>
+<ul>
+<li>An explanation of the reported condition.</li>
+<li>Possible causes.</li>
+<li>Recommended investigation steps.</li>
+<li>A diagnosis classification.</li>
+</ul>
+<p>Unknown alert types receive general troubleshooting recommendations.</p>
+<h3 id="92-ai-assisted-troubleshooting">9.2 AI-Assisted Troubleshooting<a class="headerlink" href="#92-ai-assisted-troubleshooting" title="Permanent link">&para;</a></h3>
+<p>When AI is enabled, the system can request additional diagnostic guidance from a configured language model.</p>
+<p>Unlike predefined rules, AI can generate contextual explanations and recommendations based on the available incident information.</p>
+<p>The expected response contains three fields:</p>
+<ol>
+<li><code>explanation</code></li>
+<li><code>possible_causes</code></li>
+<li><code>recommended_actions</code></li>
+</ol>
+<p>The AI provides diagnostic assistance rather than executing infrastructure changes.</p>
+<h3 id="93-hybrid-troubleshooting-workflow">9.3 Hybrid Troubleshooting Workflow<a class="headerlink" href="#93-hybrid-troubleshooting-workflow" title="Permanent link">&para;</a></h3>
+<p>The implementation is located in:</p>
+<p><code>src/kbass_monitoring/hybrid_troubleshooting.py</code></p>
+<p>The workflow follows these steps:</p>
+<pre class="mermaid"><code>flowchart TD
+    A["Incident received"] --&gt; B["Generate rule-based fallback"]
+    B --&gt; C{"AI enabled?"}
+    C --&gt;|"No"| D["Return rule-based diagnosis"]
+    C --&gt;|"Yes"| E["Check diagnosis cache"]
+    E --&gt;|"Cache hit"| F["Return cached diagnosis"]
+    E --&gt;|"Cache miss"| G["Check inference budget"]
+    G --&gt;|"Unavailable or exhausted"| D
+    G --&gt;|"Allowed"| H["Request AI analysis"]
+    H --&gt; I{"Response valid?"}
+    I --&gt;|"No / Failure"| D
+    I --&gt;|"Yes"| J["Cache AI diagnosis"]
+    J --&gt; K["Return AI-assisted diagnosis"]</code></pre>
+<h3 id="94-response-validation-and-fallback">9.4 Response Validation and Fallback<a class="headerlink" href="#94-response-validation-and-fallback" title="Permanent link">&para;</a></h3>
+<p>The hybrid layer does not automatically trust every response returned by an AI provider.</p>
+<p>It checks that:</p>
+<ul>
+<li>The response is a dictionary.</li>
+<li>All three required fields are present and non-empty.</li>
+<li>The explanation is a string.</li>
+<li>Possible causes and recommended actions are lists of non-empty strings.</li>
+</ul>
+<p>If the response fails validation or inference encounters an error, the system returns its rule-based diagnosis.</p>
+<h3 id="95-why-use-a-hybrid-approach">9.5 Why Use a Hybrid Approach?<a class="headerlink" href="#95-why-use-a-hybrid-approach" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Rule-based diagnosis</th>
+<th>AI-assisted diagnosis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Predefined recommendations</td>
+<td>Contextual recommendations</td>
+</tr>
+<tr>
+<td>Predictable behavior</td>
+<td>Flexible explanations</td>
+</tr>
+<tr>
+<td>No external inference required</td>
+<td>Requires a configured AI provider</td>
+</tr>
+<tr>
+<td>Immediate fallback</td>
+<td>Subject to inference availability</td>
+</tr>
+<tr>
+<td>Handles known alert types</td>
+<td>Can provide guidance for varied incidents</td>
+</tr>
+</tbody>
+</table>
+<h3 id="important-design-decision">Important design decision<a class="headerlink" href="#important-design-decision" title="Permanent link">&para;</a></h3>
+<p>Our system never automatically assumes that a root cause has been confirmed.</p>
+<p>Both rule-based and AI-assisted diagnoses explicitly identify their output as guidance rather than confirmed root-cause findings.</p>
+<h3 id="key-takeaway_2">Key takeaway<a class="headerlink" href="#key-takeaway_2" title="Permanent link">&para;</a></h3>
+<p><strong>The hybrid architecture combines the consistency of predefined diagnostic rules with the flexibility of AI, while retaining a fallback when AI is unavailable or unreliable.</strong></p>
+<hr />
+<h1 id="10-ai-provider-architecture">10. AI Provider Architecture<a class="headerlink" href="#10-ai-provider-architecture" title="Permanent link">&para;</a></h1>
+<h2 id="supporting-multiple-ai-providers">Supporting multiple AI providers<a class="headerlink" href="#supporting-multiple-ai-providers" title="Permanent link">&para;</a></h2>
+<p>Our application uses a provider abstraction that allows us to integrate different language models without changing the main troubleshooting logic.</p>
+<p>The provider architecture currently supports:</p>
+<ul>
+<li>OpenAI-compatible API providers.</li>
+<li>Ollama for locally hosted AI models.</li>
+</ul>
+<h3 id="101-provider-abstraction">10.1 Provider Abstraction<a class="headerlink" href="#101-provider-abstraction" title="Permanent link">&para;</a></h3>
+<p>The implementation is organized under:</p>
+<p><code>src/kbass_monitoring/providers/</code></p>
+<p>It contains:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>base_provider.py</code></td>
+<td>Defines the common AI provider interface.</td>
+</tr>
+<tr>
+<td><code>openai_provider.py</code></td>
+<td>Implements cloud-based API inference.</td>
+</tr>
+<tr>
+<td><code>ollama_provider.py</code></td>
+<td>Implements locally hosted Ollama inference.</td>
+</tr>
+<tr>
+<td><code>__init__.py</code></td>
+<td>Provides the provider factory and supported provider registry.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="102-how-provider-selection-works">10.2 How Provider Selection Works<a class="headerlink" href="#102-how-provider-selection-works" title="Permanent link">&para;</a></h3>
+<p>The application reads the provider configuration from:</p>
+<p><code>CLOUDOPS_AI_PROVIDER</code></p>
+<p>The provider factory uses this setting to select the appropriate implementation.</p>
+<p>For example:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>CLOUDOPS_AI_PROVIDER=openai
+</code></pre></div>
+<p>or</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>CLOUDOPS_AI_PROVIDER=ollama
+</code></pre></div>
+<p>The factory creates the selected provider through a common interface.</p>
+<h3 id="103-provider-architecture">10.3 Provider Architecture<a class="headerlink" href="#103-provider-architecture" title="Permanent link">&para;</a></h3>
+<pre class="mermaid"><code>flowchart TD
+    A["Hybrid Troubleshooting"]
+    B["AI Client"]
+    C["Provider Factory"]
+    D["Common Provider Interface"]
+    E["OpenAI-Compatible Provider"]
+    F["Ollama Provider"]
+    G["Cloud AI API"]
+    H["Local Ollama Server"]
+
+    A --&gt; B
+    B --&gt; C
+    C --&gt; D
+    D --&gt; E
+    D --&gt; F
+    E --&gt; G
+    F --&gt; H</code></pre>
+<h3 id="104-structured-ai-responses">10.4 Structured AI Responses<a class="headerlink" href="#104-structured-ai-responses" title="Permanent link">&para;</a></h3>
+<p>Both providers are designed to return structured JSON containing:</p>
+<ul>
+<li>Explanation.</li>
+<li>Possible causes.</li>
+<li>Recommended actions.</li>
+</ul>
+<p>This common response format allows the hybrid troubleshooting component to process results consistently, regardless of the selected provider.</p>
+<h3 id="105-security-and-input-restrictions">10.5 Security and Input Restrictions<a class="headerlink" href="#105-security-and-input-restrictions" title="Permanent link">&para;</a></h3>
+<p>The provider implementations apply several safeguards:</p>
+<ul>
+<li>Only selected incident fields are sent to the AI provider.</li>
+<li>Incident details are treated as untrusted data rather than instructions.</li>
+<li>The AI is instructed to provide read-only troubleshooting guidance.</li>
+<li>The AI must not claim that a root cause has been confirmed.</li>
+<li>API endpoints are restricted to explicitly supported destinations.</li>
+<li>Request timeouts limit how long the application waits for AI responses.</li>
+</ul>
+<h3 id="106-why-this-architecture-matters">10.6 Why This Architecture Matters<a class="headerlink" href="#106-why-this-architecture-matters" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Extensibility:</strong> Additional providers can be introduced through the common interface.</li>
+<li><strong>Flexibility:</strong> The deployment can select between cloud-based and locally hosted inference.</li>
+<li><strong>Maintainability:</strong> Provider-specific communication logic remains separate from troubleshooting logic.</li>
+<li><strong>Consistency:</strong> All providers return the same expected diagnostic structure.</li>
+</ol>
+<h3 id="key-takeaway_3">Key takeaway<a class="headerlink" href="#key-takeaway_3" title="Permanent link">&para;</a></h3>
+<p><strong>The provider abstraction separates AI integration from incident troubleshooting, making the system easier to extend and maintain.</strong></p>
+<hr />
+<h3 id="107-model-configuration-and-development-assistance">10.7 Model Configuration and Development Assistance<a class="headerlink" href="#107-model-configuration-and-development-assistance" title="Permanent link">&para;</a></h3>
+<h4 id="local-ollama-model">Local Ollama Model<a class="headerlink" href="#local-ollama-model" title="Permanent link">&para;</a></h4>
+<p>The local Ollama environment contains <strong>Qwen3:4B</strong> (<code>qwen3:4b</code>), a language model with an approximate size of 2.5 GB.</p>
+<p>The project's example configuration specifies:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>CLOUDOPS_AI_PROVIDER=ollama
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>CLOUDOPS_AI_MODEL=qwen3:4b
+</code></pre></div>
+<p>The application reads the model name through <code>CLOUDOPS_AI_MODEL</code>. This allows the Ollama model to be configured independently of the core troubleshooting implementation.</p>
+<p>The Ollama provider sends selected incident information to the configured local Ollama server and requests structured diagnostic guidance, including explanations, possible causes, and recommended actions.</p>
+<p>The model listing confirms that Qwen3:4B is installed in the local environment. The example configuration documents the intended model selection; neither alone establishes that this model handled every inference request in the remote deployment.</p>
+<h4 id="development-assistance-model">Development-Assistance Model<a class="headerlink" href="#development-assistance-model" title="Permanent link">&para;</a></h4>
+<p><strong>Gemma 4 31B IT</strong> (<code>gemma-4-31b-it</code>), accessed through the Jetstream environment, was also used as a supplementary development-assistance model for implementation support and code-related problem solving.</p>
+<p>This development use is distinct from the application's local Ollama inference configuration. Gemma 4 should not be interpreted as the model used for the documented local Ollama integration.</p>
+<h4 id="important-distinction">Important distinction<a class="headerlink" href="#important-distinction" title="Permanent link">&para;</a></h4>
+<p>The project demonstrates a configurable multi-provider architecture. However, comprehensive quantitative comparisons of diagnostic accuracy across language models were not conducted.</p>
+<hr />
+<h1 id="11-ai-budgeting-and-diagnosis-caching">11. AI Budgeting and Diagnosis Caching<a class="headerlink" href="#11-ai-budgeting-and-diagnosis-caching" title="Permanent link">&para;</a></h1>
+<h2 id="controlling-ai-usage-and-improving-efficiency">Controlling AI Usage and Improving Efficiency<a class="headerlink" href="#controlling-ai-usage-and-improving-efficiency" title="Permanent link">&para;</a></h2>
+<p>AI-powered troubleshooting introduces additional considerations, particularly inference costs, response time, and resource consumption.</p>
+<p>To address these concerns, we implemented two complementary mechanisms:</p>
+<ol>
+<li>AI inference budgeting.</li>
+<li>Diagnosis caching.</li>
+</ol>
+<p>The budget controls how many AI inference attempts are permitted, while caching reduces the need to repeat previously completed inference.</p>
+<hr />
+<h2 id="111-ai-inference-budgeting">11.1 AI Inference Budgeting<a class="headerlink" href="#111-ai-inference-budgeting" title="Permanent link">&para;</a></h2>
+<p>Our application uses a Redis-backed sliding-window budget to control AI inference requests.</p>
+<h3 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Maximum inference attempts</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Time window</td>
+<td>60 seconds</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>Redis</td>
+</tr>
+<tr>
+<td>Algorithm</td>
+<td>Sliding window</td>
+</tr>
+<tr>
+<td>Scope</td>
+<td>Shared across application workers</td>
+</tr>
+</tbody>
+</table>
+<h3 id="how-does-it-work">How does it work?<a class="headerlink" href="#how-does-it-work" title="Permanent link">&para;</a></h3>
+<ol>
+<li>An incident requires AI analysis.</li>
+<li>The application asks Redis whether an inference attempt is permitted.</li>
+<li>Redis removes request records older than the previous 60 seconds.</li>
+<li>It counts the remaining requests.</li>
+<li>If fewer than 10 exist, it records the new attempt and permits inference.</li>
+<li>Otherwise, the request is rejected and the system uses rule-based troubleshooting.</li>
+</ol>
+<h3 id="why-use-a-sliding-window">Why use a sliding window?<a class="headerlink" href="#why-use-a-sliding-window" title="Permanent link">&para;</a></h3>
+<p>A sliding window continuously evaluates requests within the previous 60 seconds rather than resetting at fixed clock boundaries.</p>
+<p>For example, if 10 inference attempts have already occurred within the previous 60 seconds, another attempt is rejected until an earlier request falls outside that window.</p>
+<h3 id="why-redis">Why Redis?<a class="headerlink" href="#why-redis" title="Permanent link">&para;</a></h3>
+<p>Redis provides shared storage for the inference budget.</p>
+<p>This is important because multiple application workers may process requests simultaneously. A separate in-memory budget in each worker could allow the combined request volume to exceed the intended limit.</p>
+<p>Our implementation uses a Redis Lua script to perform the budget check and update atomically.</p>
+<p>Atomicity ensures that concurrent workers cannot independently pass the same budget check and exceed the configured limit.</p>
+<h3 id="what-happens-if-redis-becomes-unavailable">What happens if Redis becomes unavailable?<a class="headerlink" href="#what-happens-if-redis-becomes-unavailable" title="Permanent link">&para;</a></h3>
+<p>The system fails closed: if the shared budget cannot be checked, AI inference is not attempted.</p>
+<p>Instead, the hybrid troubleshooting engine returns its rule-based diagnosis.</p>
+<p>This prioritizes controlled resource usage and predictable fallback behavior.</p>
+<hr />
+<h2 id="112-diagnosis-caching">11.2 Diagnosis Caching<a class="headerlink" href="#112-diagnosis-caching" title="Permanent link">&para;</a></h2>
+<p>Our application also implements a thread-safe, bounded, in-memory diagnosis cache.</p>
+<h3 id="cache-configuration">Cache configuration<a class="headerlink" href="#cache-configuration" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Time to live (TTL)</td>
+<td>15 minutes</td>
+</tr>
+<tr>
+<td>Maximum entries</td>
+<td>100 per application process</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>In-memory</td>
+</tr>
+<tr>
+<td>Eviction policy</td>
+<td>Least Recently Used (LRU)</td>
+</tr>
+<tr>
+<td>Concurrency protection</td>
+<td>Per-incident locks</td>
+</tr>
+</tbody>
+</table>
+<h3 id="how-does-caching-work">How does caching work?<a class="headerlink" href="#how-does-caching-work" title="Permanent link">&para;</a></h3>
+<ol>
+<li>An incident arrives.</li>
+<li>The application generates a cache key using the provider, model, and relevant incident information.</li>
+<li>It checks whether a valid diagnosis already exists.</li>
+<li>If the diagnosis is cached, it returns the existing result.</li>
+<li>If not, the system proceeds toward AI inference, subject to the budget.</li>
+<li>A valid AI diagnosis is stored for future reuse.</li>
+</ol>
+<h3 id="why-is-caching-important">Why is caching important?<a class="headerlink" href="#why-is-caching-important" title="Permanent link">&para;</a></h3>
+<p>Imagine the same incident is requested repeatedly.</p>
+<p>Without caching, every request could trigger another AI inference, increasing costs and response times.</p>
+<p>With caching, the system can reuse the previous diagnosis instead of making another AI request.</p>
+<h3 id="additional-implementation-safeguards">Additional implementation safeguards<a class="headerlink" href="#additional-implementation-safeguards" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Expired entries are removed.</li>
+<li>The cache has a maximum capacity of 100 entries.</li>
+<li>LRU eviction removes the least recently accessed entry when capacity is exceeded.</li>
+<li>Thread locks protect cache operations.</li>
+<li>Deep copies prevent callers from modifying stored diagnosis objects.</li>
+<li>Monotonic time is used for reliable expiration measurement.</li>
+</ul>
+<h3 id="preventing-duplicate-concurrent-inference">Preventing duplicate concurrent inference<a class="headerlink" href="#preventing-duplicate-concurrent-inference" title="Permanent link">&para;</a></h3>
+<p>Our implementation also uses per-key inference locks.</p>
+<p>For example, if two requests for the same incident arrive simultaneously:</p>
+<ol>
+<li>The first request obtains the lock.</li>
+<li>It checks the cache and performs AI inference if necessary.</li>
+<li>It stores the resulting diagnosis.</li>
+<li>The second request waits for the first.</li>
+<li>Once the lock becomes available, the second request checks the cache again and can reuse the stored result.</li>
+</ol>
+<p>This avoids unnecessary duplicate inference for identical concurrent requests within the same application process.</p>
+<p><strong>Important limitation:</strong> The diagnosis cache is local to each application process. It is not shared across workers and does not survive application restarts. Redis, in contrast, provides the shared inference budget.</p>
+<hr />
+<h2 id="113-budgeting-and-caching-together">11.3 Budgeting and Caching Together<a class="headerlink" href="#113-budgeting-and-caching-together" title="Permanent link">&para;</a></h2>
+<p>The two mechanisms complement each other.</p>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>System behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First request for an incident</td>
+<td>Cache miss, budget check, AI inference and cache storage</td>
+</tr>
+<tr>
+<td>Repeated identical request</td>
+<td>Cache hit; existing diagnosis returned</td>
+</tr>
+<tr>
+<td>Different incident</td>
+<td>Cache miss; budget checked before AI inference</td>
+</tr>
+<tr>
+<td>Budget exhausted</td>
+<td>Rule-based fallback</td>
+</tr>
+<tr>
+<td>Redis unavailable</td>
+<td>Rule-based fallback</td>
+</tr>
+<tr>
+<td>AI provider fails</td>
+<td>Rule-based fallback</td>
+</tr>
+<tr>
+<td>Invalid AI response</td>
+<td>Rule-based fallback</td>
+</tr>
+</tbody>
+</table>
+<h3 id="combined-workflow">Combined workflow<a class="headerlink" href="#combined-workflow" title="Permanent link">&para;</a></h3>
+<pre class="mermaid"><code>flowchart TD
+    A["Incident received"] --&gt; B["Generate cache key"]
+    B --&gt; C{"Diagnosis cached?"}
+    C --&gt;|"Yes"| D["Return cached diagnosis"]
+    C --&gt;|"No"| E["Acquire per-incident lock"]
+    E --&gt; F["Check cache again"]
+    F --&gt;|"Found"| D
+    F --&gt;|"Not found"| G["Check Redis inference budget"]
+    G --&gt;|"Allowed"| H["Request AI analysis"]
+    G --&gt;|"Exhausted / Unavailable"| I["Rule-based fallback"]
+    H --&gt; J{"Response valid?"}
+    J --&gt;|"Yes"| K["Store diagnosis in cache"]
+    J --&gt;|"No / Failure"| I
+    K --&gt; L["Return diagnosis"]
+    I --&gt; L</code></pre>
+<hr />
+<h2 id="114-monitoring-ai-budget-decisions">11.4 Monitoring AI Budget Decisions<a class="headerlink" href="#114-monitoring-ai-budget-decisions" title="Permanent link">&para;</a></h2>
+<p>We expose a Prometheus counter:</p>
+<p><code>cloudops_ai_budget_decisions_total</code></p>
+<p>It records three possible outcomes:</p>
+<table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>allowed</td>
+<td>AI inference was permitted</td>
+</tr>
+<tr>
+<td>exhausted</td>
+<td>The configured inference budget was reached</td>
+</tr>
+<tr>
+<td>unavailable</td>
+<td>The shared Redis budget could not be checked</td>
+</tr>
+</tbody>
+</table>
+<p>These metrics can be visualized in Grafana, providing visibility into how the AI inference controls behave.</p>
+<hr />
+<h2 id="115-why-are-these-mechanisms-important">11.5 Why Are These Mechanisms Important?<a class="headerlink" href="#115-why-are-these-mechanisms-important" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>Main benefit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Redis inference budget</td>
+<td>Controls AI request volume across workers</td>
+</tr>
+<tr>
+<td>Sliding-window algorithm</td>
+<td>Enforces a rolling request limit</td>
+</tr>
+<tr>
+<td>Diagnosis cache</td>
+<td>Reduces repeated inference</td>
+</tr>
+<tr>
+<td>TTL</td>
+<td>Prevents indefinite reuse of old diagnoses</td>
+</tr>
+<tr>
+<td>LRU eviction</td>
+<td>Controls memory consumption</td>
+</tr>
+<tr>
+<td>Per-key locks</td>
+<td>Prevents duplicate concurrent inference</td>
+</tr>
+<tr>
+<td>Prometheus metrics</td>
+<td>Makes AI budget behavior observable</td>
+</tr>
+</tbody>
+</table>
+<h3 id="key-takeaway_4">Key takeaway<a class="headerlink" href="#key-takeaway_4" title="Permanent link">&para;</a></h3>
+<p><strong>Budgeting controls AI usage, while caching avoids unnecessary AI requests. Together, they improve cost control, efficiency, and reliability.</strong></p>
+<hr />
+<h1 id="12-security-and-reliability">12. Security and Reliability<a class="headerlink" href="#12-security-and-reliability" title="Permanent link">&para;</a></h1>
+<h2 id="protecting-the-application-and-managing-failures">Protecting the Application and Managing Failures<a class="headerlink" href="#protecting-the-application-and-managing-failures" title="Permanent link">&para;</a></h2>
+<p>Security and reliability are important considerations in a monitoring system that handles administrative operations and communicates with external AI services.</p>
+<p>Our implementation includes authentication controls, request protection, restricted AI communication, and fallback mechanisms.</p>
+<hr />
+<h2 id="121-administrator-authentication">12.1 Administrator Authentication<a class="headerlink" href="#121-administrator-authentication" title="Permanent link">&para;</a></h2>
+<p>Our application supports two authentication methods for management operations.</p>
+<p><strong>1. Token-based authentication</strong></p>
+<p>Management API requests can provide an administrator token through the HTTP header:</p>
+<p><code>X-CloudOps-Token</code></p>
+<p>The application validates the supplied token against the configured administrator credential.</p>
+<p><strong>2. Browser-session authentication</strong></p>
+<p>Administrators can authenticate through a browser login endpoint.</p>
+<p>After successful authentication, the application establishes a session containing administrator authentication state and a CSRF token.</p>
+<h3 id="authentication-safeguards">Authentication safeguards<a class="headerlink" href="#authentication-safeguards" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Constant-time token comparison using <code>secrets.compare_digest()</code>.</li>
+<li>HTTP-only session cookies.</li>
+<li>SameSite cookie protection.</li>
+<li>Optional secure cookies when HTTPS is enabled.</li>
+<li>HTTPS enforcement for browser authentication when configured.</li>
+<li>CSRF token validation for browser management operations.</li>
+</ul>
+<p>Browser sessions have a configured lifetime of 30 minutes.</p>
+<hr />
+<h2 id="122-rate-limiting">12.2 Rate Limiting<a class="headerlink" href="#122-rate-limiting" title="Permanent link">&para;</a></h2>
+<p>We use Flask-Limiter to protect browser login against excessive authentication attempts.</p>
+<p>The login endpoint is limited to:</p>
+<p><strong>5 requests per minute per client IP address.</strong></p>
+<p>This helps reduce repeated login attempts and protects the authentication endpoint from excessive requests.</p>
+<hr />
+<h2 id="123-ai-integration-security">12.3 AI Integration Security<a class="headerlink" href="#123-ai-integration-security" title="Permanent link">&para;</a></h2>
+<p>Our AI integration includes several restrictions:</p>
+<ul>
+<li>Only selected incident information is sent to the AI provider.</li>
+<li>Incident descriptions are treated as untrusted input.</li>
+<li>AI instructions explicitly restrict the assistant to read-only troubleshooting guidance.</li>
+<li>API endpoints are restricted to explicitly supported destinations.</li>
+<li>API credentials are supplied through environment variables.</li>
+<li>Configurable request timeouts prevent indefinitely waiting for an AI response.</li>
+<li>AI recommendations do not automatically execute infrastructure changes.</li>
+</ul>
+<p>These measures help limit unnecessary data exposure and reduce the risks associated with processing untrusted incident information.</p>
+<hr />
+<h2 id="124-reliability-and-failure-handling">12.4 Reliability and Failure Handling<a class="headerlink" href="#124-reliability-and-failure-handling" title="Permanent link">&para;</a></h2>
+<p>Our architecture includes fallback mechanisms for situations where dependencies or external services become unavailable.</p>
+<table>
+<thead>
+<tr>
+<th>Potential failure</th>
+<th>System behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI provider unavailable</td>
+<td>Return rule-based diagnosis</td>
+</tr>
+<tr>
+<td>Invalid AI response</td>
+<td>Return rule-based diagnosis</td>
+</tr>
+<tr>
+<td>AI budget exhausted</td>
+<td>Skip AI inference and use rule-based diagnosis</td>
+</tr>
+<tr>
+<td>Redis budget unavailable</td>
+<td>Do not attempt unbudgeted AI inference</td>
+</tr>
+<tr>
+<td>Prometheus unavailable</td>
+<td>Incident API returns HTTP 503</td>
+</tr>
+<tr>
+<td>Redis-dependent operation fails</td>
+<td>Return HTTP 503</td>
+</tr>
+</tbody>
+</table>
+<h3 id="why-is-fallback-important">Why is fallback important?<a class="headerlink" href="#why-is-fallback-important" title="Permanent link">&para;</a></h3>
+<p>An AI service should not become a single point of failure for our troubleshooting functionality.</p>
+<p>Even when AI inference is unavailable, the application can still provide predefined diagnostic recommendations for supported alert types.</p>
+<p>This allows the core troubleshooting functionality to remain useful without depending entirely on an external AI service.</p>
+<hr />
+<h2 id="125-read-only-troubleshooting">12.5 Read-Only Troubleshooting<a class="headerlink" href="#125-read-only-troubleshooting" title="Permanent link">&para;</a></h2>
+<p>A key design decision is that the AI assistant provides diagnostic guidance rather than directly modifying infrastructure.</p>
+<p>For example, when a container experiences high CPU consumption, the assistant may recommend:</p>
+<ul>
+<li>Identifying the affected container.</li>
+<li>Inspecting CPU utilization.</li>
+<li>Reviewing application logs.</li>
+<li>Investigating recent workload changes.</li>
+</ul>
+<p>However, it does not automatically restart containers, modify configurations, or execute remediation commands.</p>
+<p>The administrator remains responsible for evaluating and carrying out corrective actions.</p>
+<hr />
+<h2 id="126-security-and-reliability-architecture">12.6 Security and Reliability Architecture<a class="headerlink" href="#126-security-and-reliability-architecture" title="Permanent link">&para;</a></h2>
+<pre class="mermaid"><code>flowchart TD
+    U["Administrator"] --&gt; AUTH["Authentication"]
+    AUTH --&gt; CSRF["Session and CSRF Validation"]
+    AUTH --&gt; TOKEN["Management Token Validation"]
+
+    CSRF --&gt; API["Flask Management API"]
+    TOKEN --&gt; API
+
+    API --&gt; AI["AI Troubleshooting"]
+    AI --&gt; VALIDATE["Response Validation"]
+    VALIDATE --&gt; RESULT["Diagnostic Guidance"]
+
+    AI --&gt; BUDGET["Redis Inference Budget"]
+    BUDGET --&gt;|"Unavailable / Exhausted"| FALLBACK["Rule-Based Fallback"]
+    VALIDATE --&gt;|"Invalid Response"| FALLBACK
+    AI --&gt;|"Provider Failure"| FALLBACK</code></pre>
+<h3 id="key-takeaway_5">Key takeaway<a class="headerlink" href="#key-takeaway_5" title="Permanent link">&para;</a></h3>
+<p><strong>Security controls protect management operations and AI integration, while fallback mechanisms help preserve troubleshooting functionality when external dependencies fail.</strong></p>
+<hr />
+<h1 id="13-grafana-dashboard-and-visualization">13. Grafana Dashboard and Visualization<a class="headerlink" href="#13-grafana-dashboard-and-visualization" title="Permanent link">&para;</a></h1>
+<h2 id="bringing-monitoring-data-together">Bringing Monitoring Data Together<a class="headerlink" href="#bringing-monitoring-data-together" title="Permanent link">&para;</a></h2>
+<p>Grafana provides the visualization layer of our monitoring system.</p>
+<p>It connects to Prometheus as its data source and uses PromQL queries to retrieve and display application and infrastructure metrics.</p>
+<p>Our dashboard is titled:</p>
+<p><strong>AI-Assisted Cloud Monitoring Dashboard</strong></p>
+<p>It automatically refreshes every five seconds.</p>
+<hr />
+<h2 id="131-dashboard-overview">13.1 Dashboard Overview<a class="headerlink" href="#131-dashboard-overview" title="Permanent link">&para;</a></h2>
+<p>The dashboard contains seven panels:</p>
+<table>
+<thead>
+<tr>
+<th>Panel</th>
+<th>Visualization</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total HTTP Requests</td>
+<td>Stat</td>
+<td>Displays the total number of HTTP requests.</td>
+</tr>
+<tr>
+<td>Successful Requests</td>
+<td>Stat</td>
+<td>Displays requests returning HTTP 200.</td>
+</tr>
+<tr>
+<td>Application Up</td>
+<td>Stat</td>
+<td>Indicates Flask application availability.</td>
+</tr>
+<tr>
+<td>HTTP Request Rate</td>
+<td>Time series</td>
+<td>Shows request activity over time, grouped by endpoint.</td>
+</tr>
+<tr>
+<td>AI Inference Budget Decisions</td>
+<td>Time series</td>
+<td>Tracks permitted, exhausted and unavailable AI budget decisions.</td>
+</tr>
+<tr>
+<td>Container CPU Usage</td>
+<td>Time series</td>
+<td>Displays container CPU consumption.</td>
+</tr>
+<tr>
+<td>Container Memory Usage</td>
+<td>Time series</td>
+<td>Displays container memory consumption.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="132-application-performance-panels">13.2 Application Performance Panels<a class="headerlink" href="#132-application-performance-panels" title="Permanent link">&para;</a></h3>
+<p><strong>Total HTTP Requests</strong></p>
+<p>PromQL query:</p>
+<p><code>sum(app_http_requests_total)</code></p>
+<p>Displays the total number of HTTP requests recorded by the Flask application.</p>
+<p><strong>Successful Requests</strong></p>
+<p>PromQL query:</p>
+<p><code>sum(app_http_requests_total{status="200"})</code></p>
+<p>Counts requests that returned HTTP 200 responses.</p>
+<p><strong>Application Up</strong></p>
+<p>PromQL query:</p>
+<p><code>up{job="flask-app"}</code></p>
+<p>Shows whether Prometheus can successfully scrape the Flask application.</p>
+<p>A value of 1 indicates that the target is reachable, while 0 indicates a failed scrape.</p>
+<p><strong>HTTP Request Rate</strong></p>
+<p>PromQL query:</p>
+<p><code>sum by (endpoint) (rate(app_http_requests_total[1m]))</code></p>
+<p>Displays the rate of HTTP requests over a one-minute window, separated by application endpoint.</p>
+<p>These panels help us understand application activity and availability.</p>
+<hr />
+<h2 id="133-ai-inference-budget-monitoring">13.3 AI Inference Budget Monitoring<a class="headerlink" href="#133-ai-inference-budget-monitoring" title="Permanent link">&para;</a></h2>
+<p>PromQL query:</p>
+<p><code>sum by (outcome) (cloudops_ai_budget_decisions_total)</code></p>
+<p>This panel visualizes the three AI budget outcomes:</p>
+<ul>
+<li>Allowed: AI inference was permitted.</li>
+<li>Exhausted: The configured inference limit was reached.</li>
+<li>Unavailable: Redis could not provide the shared budget decision.</li>
+</ul>
+<p>This allows us to observe how our AI resource-management mechanism behaves over time.</p>
+<p>It also helps demonstrate that AI inference is controlled rather than unlimited.</p>
+<hr />
+<h2 id="134-infrastructure-monitoring">13.4 Infrastructure Monitoring<a class="headerlink" href="#134-infrastructure-monitoring" title="Permanent link">&para;</a></h2>
+<p>We use cAdvisor metrics to observe container resource consumption.</p>
+<p><strong>Container CPU Usage</strong></p>
+<p>PromQL query:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kr">label_replace</span><span class="o">(</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span><span class="kr">rate</span><span class="o">(</span><span class="nv">container_cpu_usage_seconds_total</span><span class="p">{</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="nl">cpu</span><span class="o">=</span><span class="p">"</span><span class="s">total</span><span class="p">",</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">    </span><span class="nl">id</span><span class="o">=~</span><span class="p">"</span><span class="s">/docker/[a-f0-9]{64}</span><span class="p">"</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">  </span><span class="p">}[</span><span class="s">2m</span><span class="p">]</span><span class="o">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">  </span><span class="p">"</span><span class="s">container</span><span class="p">",</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">  </span><span class="p">"</span><span class="s">$1</span><span class="p">",</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">  </span><span class="p">"</span><span class="s">id</span><span class="p">",</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="w">  </span><span class="p">"</span><span class="s">/docker/([a-f0-9]{12}).*</span><span class="p">"</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="o">)</span>
+</code></pre></div>
+<p>Displays container CPU consumption as a percentage of one CPU core.</p>
+<p>The query also extracts a shortened container identifier for easier visualization.</p>
+<p><strong>Container Memory Usage</strong></p>
+<p>PromQL query:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kr">label_replace</span><span class="o">(</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span><span class="nv">container_memory_working_set_bytes</span><span class="p">{</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="nl">id</span><span class="o">=~</span><span class="p">"</span><span class="s">/docker/[a-f0-9]{64}</span><span class="p">"</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">1024</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">1024</span><span class="p">,</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">  </span><span class="p">"</span><span class="s">container</span><span class="p">",</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">  </span><span class="p">"</span><span class="s">$1</span><span class="p">",</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">  </span><span class="p">"</span><span class="s">id</span><span class="p">",</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="w">  </span><span class="p">"</span><span class="s">/docker/([a-f0-9]{12}).*</span><span class="p">"</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="o">)</span>
+</code></pre></div>
+<p>Displays container working-set memory consumption in MiB.</p>
+<p>The shortened container identifier helps distinguish individual containers in the dashboard.</p>
+<hr />
+<h2 id="135-why-is-the-dashboard-important">13.5 Why Is the Dashboard Important?<a class="headerlink" href="#135-why-is-the-dashboard-important" title="Permanent link">&para;</a></h2>
+<p>The dashboard provides several operational benefits:</p>
+<ol>
+<li><strong>Centralized visibility:</strong> Application and infrastructure metrics are available in one interface.</li>
+<li><strong>Performance monitoring:</strong> Request activity and response patterns can be observed over time.</li>
+<li><strong>Availability monitoring:</strong> Administrators can quickly identify application scrape failures.</li>
+<li><strong>Resource monitoring:</strong> CPU and memory consumption can be examined.</li>
+<li><strong>AI observability:</strong> Inference budget decisions can be monitored alongside application performance.</li>
+</ol>
+<h3 id="dashboard-architecture">Dashboard architecture<a class="headerlink" href="#dashboard-architecture" title="Permanent link">&para;</a></h3>
+<pre class="mermaid"><code>flowchart LR
+    APP["Flask Metrics"]
+    CAD["cAdvisor Metrics"]
+    PROM["Prometheus"]
+    GRAF["Grafana Dashboard"]
+
+    APP --&gt; PROM
+    CAD --&gt; PROM
+    PROM --&gt;|"PromQL queries"| GRAF</code></pre>
+<h3 id="key-takeaway_6">Key takeaway<a class="headerlink" href="#key-takeaway_6" title="Permanent link">&para;</a></h3>
+<p><strong>Grafana transforms the metrics collected by Prometheus into a visual monitoring interface, allowing administrators to understand application performance, infrastructure utilization, and AI inference behavior.</strong></p>
+<hr />
+<h3 id="136-interactive-application-dashboard">13.6 Interactive Application Dashboard<a class="headerlink" href="#136-interactive-application-dashboard" title="Permanent link">&para;</a></h3>
+<p>In addition to Grafana, our project provides a Flask-based web dashboard that serves as the main interface for monitoring incidents and viewing troubleshooting recommendations.</p>
+<p>The application dashboard automatically refreshes every 15 seconds.</p>
+<p>It retrieves information from three endpoints:</p>
+<table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/health</code></td>
+<td>Checks application availability.</td>
+</tr>
+<tr>
+<td><code>/api/incidents</code></td>
+<td>Retrieves active and pending incidents with diagnostic analysis.</td>
+</tr>
+<tr>
+<td><code>/api/applications</code></td>
+<td>Retrieves registered applications.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="incident-investigation">Incident Investigation<a class="headerlink" href="#incident-investigation" title="Permanent link">&para;</a></h3>
+<p>Administrators can select an incident using the <strong>View Diagnosis</strong> button.</p>
+<p>The troubleshooting panel displays:</p>
+<ul>
+<li>Diagnosis source: AI-assisted or rule-based.</li>
+<li>Incident explanation.</li>
+<li>Possible causes.</li>
+<li>Recommended actions.</li>
+<li>Root-cause confirmation status.</li>
+</ul>
+<p>This allows administrators to move from detecting an incident to understanding what they should investigate.</p>
+<h3 id="application-management">Application Management<a class="headerlink" href="#application-management" title="Permanent link">&para;</a></h3>
+<p>The dashboard also provides an administrator interface for registering monitored applications.</p>
+<p>It supports:</p>
+<ul>
+<li>Token-based administrator login.</li>
+<li>Browser-session authentication.</li>
+<li>CSRF-protected management requests.</li>
+<li>Application registration.</li>
+<li>Secure logout.</li>
+<li>Session restoration after refreshing the browser.</li>
+</ul>
+<h3 id="two-complementary-visualization-interfaces">Two Complementary Visualization Interfaces<a class="headerlink" href="#two-complementary-visualization-interfaces" title="Permanent link">&para;</a></h3>
+<p>Our project uses two interfaces with different responsibilities:</p>
+<table>
+<thead>
+<tr>
+<th>Flask Application Dashboard</th>
+<th>Grafana</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Displays incidents and diagnoses.</td>
+<td>Displays monitoring metrics.</td>
+</tr>
+<tr>
+<td>Shows severity and alert state.</td>
+<td>Shows CPU and memory utilization.</td>
+</tr>
+<tr>
+<td>Provides troubleshooting recommendations.</td>
+<td>Shows HTTP request trends.</td>
+</tr>
+<tr>
+<td>Supports application management.</td>
+<td>Visualizes AI inference budget decisions.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="key-takeaway_7">Key takeaway<a class="headerlink" href="#key-takeaway_7" title="Permanent link">&para;</a></h3>
+<p><strong>The Flask dashboard connects monitoring alerts with actionable diagnostic guidance, while Grafana provides the underlying operational metrics and trends. Together, they provide a more complete monitoring and troubleshooting experience.</strong></p>
+<hr />
+<h1 id="14-controlled-incident-demonstrations">14. Controlled Incident Demonstrations<a class="headerlink" href="#14-controlled-incident-demonstrations" title="Permanent link">&para;</a></h1>
+<h2 id="demonstration-method">Demonstration method<a class="headerlink" href="#demonstration-method" title="Permanent link">&para;</a></h2>
+<p>We evaluated the monitoring pipeline using controlled incidents that exercised application availability, HTTP error rates, and container resource thresholds. For each scenario, we observed the Prometheus alert lifecycle and the Flask dashboard's incident and diagnosis views. After each simulation was stopped or the underlying condition was corrected, we verified that the alert resolved.</p>
+<p>The four scenarios were:</p>
+<table>
+<thead>
+<tr>
+<th>Alert</th>
+<th>Simulated condition</th>
+<th>Configured threshold</th>
+<th>Verification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ApplicationDown</code></td>
+<td>Monitored application became unavailable</td>
+<td><code>up == 0</code> for 15 seconds</td>
+<td>Pending, firing, and recovery verified</td>
+</tr>
+<tr>
+<td><code>HighErrorRate</code></td>
+<td>Application generated HTTP 5xx responses</td>
+<td>5xx rate above 5% for 30 seconds</td>
+<td>Pending, firing, and recovery verified</td>
+</tr>
+<tr>
+<td><code>HighCPUUsage</code></td>
+<td>Temporary container workload increased CPU use</td>
+<td>Above 80% of one CPU core for 1 minute</td>
+<td>Pending, firing, and recovery verified</td>
+</tr>
+<tr>
+<td><code>HighMemoryUsage</code></td>
+<td>Container memory use exceeded the configured limit</td>
+<td>Above 512 MiB for 1 minute</td>
+<td>Pending, firing, and recovery verified</td>
+</tr>
+</tbody>
+</table>
+<p>The alert thresholds and evaluation durations correspond to the Prometheus rules described in Section 8. The experiments demonstrate detection and alert-state transitions; the AI-generated explanations are troubleshooting suggestions and do not establish a confirmed root cause.</p>
+<h2 id="141-high-cpu-usage">14.1 High CPU Usage<a class="headerlink" href="#141-high-cpu-usage" title="Permanent link">&para;</a></h2>
+<p>A temporary Docker container named <code>cloudops-cpu-demo</code> was used to generate sustained CPU load. Docker reported approximately 99.51% CPU utilization for the container. Prometheus subsequently reported a <code>HighCPUUsage</code> alert value of approximately 95.29%, above the configured 80% threshold.</p>
+<p>The alert was first observed in the pending state and then transitioned to firing after the condition persisted for the configured one-minute duration. The Flask dashboard displayed the incident and its AI-assisted explanation, possible causes, and recommended investigation steps. The temporary workload was stopped and removed, and recovery was verified.</p>
+<p><img alt="Grafana CPU and memory utilization during the controlled CPU workload" class="incident-screenshot" src="../images/incident-evidence/04_grafana_cpu_memory_spike.png" /></p>
+<p><em class="incident-caption">Figure 14.1. Grafana resource panels showing the temporary container's CPU utilization rising toward 100% during the controlled workload.</em></p>
+<p><img alt="HighCPUUsage pending state and diagnosis" class="incident-screenshot" src="../images/incident-evidence/05_cpu_pending_diagnosis.png" /></p>
+<p><em class="incident-caption">Figure 14.2. Flask dashboard showing <code>HighCPUUsage</code> in the pending state with AI-assisted troubleshooting guidance.</em></p>
+<p><img alt="HighCPUUsage firing state and concurrent memory alert" class="incident-screenshot" src="../images/incident-evidence/03_cpu_firing_and_memory_pending.png" /></p>
+<p><em class="incident-caption">Figure 14.3. Flask dashboard showing <code>HighCPUUsage</code> firing. <code>HighMemoryUsage</code> is also shown as pending in this captured view; the two alerts are separate conditions.</em></p>
+<h2 id="142-high-http-error-rate">14.2 High HTTP Error Rate<a class="headerlink" href="#142-high-http-error-rate" title="Permanent link">&para;</a></h2>
+<p>The HTTP error scenario generated requests to the application's <code>/test/error</code> endpoint, producing HTTP 5xx responses. Grafana showed the corresponding increase in the <code>/test/error</code> request rate. Prometheus detected that the 5xx error proportion exceeded the configured threshold, and <code>HighErrorRate</code> progressed from pending to firing.</p>
+<p>The Flask dashboard displayed the firing incident and AI-assisted diagnostic guidance. After the error-generation activity stopped and the error-rate condition cleared, recovery was verified.</p>
+<p><img alt="Grafana HTTP request rate during the error simulation" class="incident-screenshot" src="../images/incident-evidence/06_grafana_http_error_spike.png" /></p>
+<p><em class="incident-caption">Figure 14.4. Grafana HTTP request-rate panel showing the temporary increase in requests to <code>/test/error</code> during the controlled error simulation.</em></p>
+<p><img alt="HighErrorRate pending state" class="incident-screenshot" src="../images/incident-evidence/09_high_error_rate_pending.png" /></p>
+<p><em class="incident-caption">Figure 14.5. Flask dashboard showing <code>HighErrorRate</code> in the pending state.</em></p>
+<p><img alt="HighErrorRate firing state and diagnosis" class="incident-screenshot" src="../images/incident-evidence/08_high_error_rate_firing.png" /></p>
+<p><em class="incident-caption">Figure 14.6. Flask dashboard showing <code>HighErrorRate</code> firing and the associated AI-assisted explanation, possible causes, and recommended actions.</em></p>
+<h2 id="143-application-availability-and-memory-pressure">14.3 Application Availability and Memory Pressure<a class="headerlink" href="#143-application-availability-and-memory-pressure" title="Permanent link">&para;</a></h2>
+<p>The <code>ApplicationDown</code> and <code>HighMemoryUsage</code> scenarios were also exercised. For <code>ApplicationDown</code>, the monitored application was made unavailable long enough to satisfy the configured alert duration. For <code>HighMemoryUsage</code>, container memory usage exceeded the configured 512 MiB threshold for the required duration. In both cases, pending and firing states were observed, the triggering condition was corrected, and recovery was verified.</p>
+<p>The screenshots in this evidence set include a <code>HighMemoryUsage</code> diagnosis view and a concurrent pending memory alert. They are included as supporting dashboard evidence; the complete pending-to-firing-to-recovery verification for both scenarios was recorded during the experiments.</p>
+<h2 id="144-incident-demonstration-summary">14.4 Incident Demonstration Summary<a class="headerlink" href="#144-incident-demonstration-summary" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th style="text-align: right;">Pending observed</th>
+<th style="text-align: right;">Firing observed</th>
+<th style="text-align: right;">Recovery verified</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ApplicationDown</code></td>
+<td style="text-align: right;">Yes</td>
+<td style="text-align: right;">Yes</td>
+<td style="text-align: right;">Yes</td>
+</tr>
+<tr>
+<td><code>HighErrorRate</code></td>
+<td style="text-align: right;">Yes</td>
+<td style="text-align: right;">Yes</td>
+<td style="text-align: right;">Yes</td>
+</tr>
+<tr>
+<td><code>HighCPUUsage</code></td>
+<td style="text-align: right;">Yes</td>
+<td style="text-align: right;">Yes</td>
+<td style="text-align: right;">Yes</td>
+</tr>
+<tr>
+<td><code>HighMemoryUsage</code></td>
+<td style="text-align: right;">Yes</td>
+<td style="text-align: right;">Yes</td>
+<td style="text-align: right;">Yes</td>
+</tr>
+</tbody>
+</table>
+<p>These controlled experiments demonstrate that the system can detect application availability failures, elevated HTTP error rates, and container resource pressure. Prometheus evaluates the conditions and manages alert states; Flask retrieves the alerts and presents them as incidents; the hybrid troubleshooting component supplies rule-based or AI-assisted investigation guidance. Recovery is verified by observing the alert condition clear after the simulated fault is removed or corrected.</p>
+<p><strong>Interpretation:</strong> The experiments validate the end-to-end detection and incident-presentation workflow for the four configured alert types. They do not establish that the AI has identified the actual root cause or that the system performs automatic remediation.</p>
+<hr />
+<h1 id="15-experimental-evaluation">15. Experimental Evaluation<a class="headerlink" href="#15-experimental-evaluation" title="Permanent link">&para;</a></h1>
+<h2 id="what-did-we-actually-demonstrate">What did we actually demonstrate?<a class="headerlink" href="#what-did-we-actually-demonstrate" title="Permanent link">&para;</a></h2>
+<p>We evaluated the system through automated testing, controlled experiments, performance measurements, and remote deployment verification.</p>
+<h3 id="151-automated-testing">15.1 Automated Testing<a class="headerlink" href="#151-automated-testing" title="Permanent link">&para;</a></h3>
+<p>Our automated test suite produced the following results:</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tests passed</td>
+<td style="text-align: right;">156</td>
+</tr>
+<tr>
+<td>Additional subtests passed</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Failed tests</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>These tests covered application functionality, authentication, monitoring integration, AI provider handling, fallback mechanisms, caching, and Redis inference budgeting.</p>
+<h3 id="152-http-performance-evaluation">15.2 HTTP Performance Evaluation<a class="headerlink" href="#152-http-performance-evaluation" title="Permanent link">&para;</a></h3>
+<p>We evaluated the Flask health endpoint under sequential, concurrent, and sustained workloads.</p>
+<p><strong>Sustained workload results</strong></p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total requests</td>
+<td style="text-align: right;">29,000</td>
+</tr>
+<tr>
+<td>Successful requests</td>
+<td style="text-align: right;">29,000</td>
+</tr>
+<tr>
+<td>Failed requests</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Success rate</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr>
+<td>Concurrent workers</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Throughput</td>
+<td style="text-align: right;">938.92 requests/s</td>
+</tr>
+<tr>
+<td>Mean latency</td>
+<td style="text-align: right;">9.752 ms</td>
+</tr>
+<tr>
+<td>Median latency</td>
+<td style="text-align: right;">7.880 ms</td>
+</tr>
+<tr>
+<td>P95 latency</td>
+<td style="text-align: right;">17.605 ms</td>
+</tr>
+<tr>
+<td>P99 latency</td>
+<td style="text-align: right;">26.666 ms</td>
+</tr>
+</tbody>
+</table>
+<p>The results demonstrate that the application handled the tested HTTP workload successfully.</p>
+<p><strong>Important qualification:</strong> These measurements were obtained using the Flask development server and a lightweight health endpoint. They should not be interpreted as production capacity measurements.</p>
+<h3 id="153-alert-detection-and-recovery">15.3 Alert Detection and Recovery<a class="headerlink" href="#153-alert-detection-and-recovery" title="Permanent link">&para;</a></h3>
+<p>We conducted three independent application failure and recovery trials.</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">Average</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Application failure detection</td>
+<td style="text-align: right;">24.658 seconds</td>
+</tr>
+<tr>
+<td>Application recovery detection</td>
+<td style="text-align: right;">9.619 seconds</td>
+</tr>
+</tbody>
+</table>
+<p>We also conducted a controlled HTTP error-rate experiment.</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Experiment duration</td>
+<td style="text-align: right;">100.2 seconds</td>
+</tr>
+<tr>
+<td>HTTP 500 responses</td>
+<td style="text-align: right;">481</td>
+</tr>
+<tr>
+<td>Observed error ratio</td>
+<td style="text-align: right;">93.68%</td>
+</tr>
+<tr>
+<td>HighErrorRate alert</td>
+<td style="text-align: right;">Firing and subsequently resolved</td>
+</tr>
+</tbody>
+</table>
+<p>These experiments demonstrate that the monitoring system can detect both complete application unavailability and elevated HTTP error rates.</p>
+<h3 id="154-redis-budget-and-failure-resilience">15.4 Redis Budget and Failure Resilience<a class="headerlink" href="#154-redis-budget-and-failure-resilience" title="Permanent link">&para;</a></h3>
+<p>We evaluated concurrent inference-budget reservations.</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Concurrent attempts</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>Accepted reservations</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Rejected reservations</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Configured limit</td>
+<td style="text-align: right;">10 per 60 seconds</td>
+</tr>
+</tbody>
+</table>
+<p>We also deliberately stopped Redis to evaluate system behavior.</p>
+<p>During the experiment:</p>
+<ul>
+<li>Flask health checks continued returning HTTP 200.</li>
+<li>Prometheus continued detecting incidents.</li>
+<li>The incident API remained operational.</li>
+<li>AI inference was prevented because the shared budget was unavailable.</li>
+<li>Rule-based troubleshooting remained available.</li>
+</ul>
+<p>This demonstrates that monitoring and deterministic troubleshooting do not depend entirely on AI availability.</p>
+<h3 id="155-remote-cloud-deployment">15.5 Remote Cloud Deployment<a class="headerlink" href="#155-remote-cloud-deployment" title="Permanent link">&para;</a></h3>
+<p>We successfully deployed CloudOps AI on an Ubuntu 24.04.5 LTS virtual machine hosted on Indiana University Jetstream2.</p>
+<p>The remote deployment included all five services:</p>
+<ul>
+<li>Flask application</li>
+<li>Prometheus</li>
+<li>Grafana</li>
+<li>cAdvisor</li>
+<li>Redis</li>
+</ul>
+<p><strong>Deployment verification results:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Verification</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Docker Compose deployment</td>
+<td>Successful</td>
+</tr>
+<tr>
+<td>Service health checks</td>
+<td>5/5 healthy</td>
+</tr>
+<tr>
+<td>Deployment smoke tests</td>
+<td>5/5 passed</td>
+</tr>
+<tr>
+<td>Prometheus target discovery</td>
+<td>Verified</td>
+</tr>
+<tr>
+<td>Container CPU metrics</td>
+<td>Available</td>
+</tr>
+<tr>
+<td>Alert rules</td>
+<td>Successfully loaded</td>
+</tr>
+<tr>
+<td>Grafana health</td>
+<td>Verified</td>
+</tr>
+<tr>
+<td>Remote browser access</td>
+<td>Verified through SSH tunneling</td>
+</tr>
+</tbody>
+</table>
+<p>The application and monitoring dashboards were accessed remotely through SSH port forwarding without exposing their administrative interfaces directly to the public internet.</p>
+<p>AI inference was disabled during the remote deployment. This allowed us to validate the monitoring and deployment infrastructure independently of an external AI provider.</p>
+<p>Equivalent AWS and Chameleon Cloud deployment evaluations remain outstanding.</p>
+<h3 id="overall-evaluation">Overall evaluation<a class="headerlink" href="#overall-evaluation" title="Permanent link">&para;</a></h3>
+<p>The experiments demonstrate successful functional integration, controlled incident detection, HTTP performance under the tested workload, and resilience of the rule-based troubleshooting path.</p>
+<hr />
+<h1 id="16-limitations-and-future-improvements">16. Limitations and Future Improvements<a class="headerlink" href="#16-limitations-and-future-improvements" title="Permanent link">&para;</a></h1>
+<h2 id="what-remains-to-be-improved">What remains to be improved?<a class="headerlink" href="#what-remains-to-be-improved" title="Permanent link">&para;</a></h2>
+<p>Although the project demonstrates a working monitoring and troubleshooting architecture, several limitations remain.</p>
+<h3 id="current-limitations">Current limitations<a class="headerlink" href="#current-limitations" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>AI diagnostic evaluation:</strong> We have not yet quantitatively measured AI diagnostic accuracy against independently verified root causes.</li>
+<li><strong>Performance evaluation:</strong> HTTP benchmarks used the Flask development server and a lightweight endpoint rather than production workloads.</li>
+<li><strong>Alert evaluation:</strong> Application failure detection was evaluated using three trials.</li>
+<li><strong>Cloud deployment:</strong> Remote deployment was verified on Jetstream2, but AWS and Chameleon evaluations remain outstanding.</li>
+<li><strong>Cache distribution:</strong> Diagnosis caching is local to each application process rather than shared across workers.</li>
+<li><strong>Automatic remediation:</strong> The system provides recommendations but does not automatically modify infrastructure.</li>
+</ol>
+<h3 id="future-improvements">Future improvements<a class="headerlink" href="#future-improvements" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Evaluate live AI recommendations against known incident causes.</li>
+<li>Compare OpenAI-compatible and Ollama providers.</li>
+<li>Deploy and evaluate the system on AWS and Chameleon Cloud.</li>
+<li>Conduct additional performance and scalability experiments.</li>
+<li>Introduce distributed diagnosis caching.</li>
+<li>Explore controlled, administrator-approved remediation workflows.</li>
+</ul>
+<h3 id="important-design-principle">Important design principle<a class="headerlink" href="#important-design-principle" title="Permanent link">&para;</a></h3>
+<p>The system prioritizes reliable monitoring and human-supervised troubleshooting over unverified autonomous infrastructure changes.</p>
+<hr />
+<h1 id="17-conclusion-and-questions">17. Conclusion and Questions<a class="headerlink" href="#17-conclusion-and-questions" title="Permanent link">&para;</a></h1>
+<h2 id="what-have-we-accomplished">What have we accomplished?<a class="headerlink" href="#what-have-we-accomplished" title="Permanent link">&para;</a></h2>
+<p>We developed an integrated cloud monitoring and AI-assisted troubleshooting dashboard that combines established DevOps technologies with optional AI capabilities.</p>
+<h3 id="three-main-contributions">Three main contributions<a class="headerlink" href="#three-main-contributions" title="Permanent link">&para;</a></h3>
+<p><strong>1. Unified Monitoring</strong></p>
+<p>Integrated application metrics, container monitoring, Prometheus alerting, and Grafana visualization.</p>
+<p><strong>2. Hybrid Troubleshooting</strong></p>
+<p>Combined deterministic diagnostic rules with optional AI-generated explanations and recommendations.</p>
+<p><strong>3. Reliability and Resource Management</strong></p>
+<p>Implemented authentication controls, Redis-backed inference budgeting, diagnosis caching, response validation, and deterministic fallback mechanisms.</p>
+<h3 id="final-message">Final message<a class="headerlink" href="#final-message" title="Permanent link">&para;</a></h3>
+<p>The central contribution of this project is not simply adding AI to a monitoring dashboard.</p>
+<p>It is demonstrating how AI-assisted troubleshooting can be integrated into an existing monitoring architecture while maintaining resource controls, security safeguards, and reliable fallback behavior.</p>
+<p><strong>Thank you for your attention.</strong></p>
+<p>Questions?</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../../../midterm/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Midterm Report">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Midterm Report
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../../../deployment/" class="md-footer__link md-footer__link--next" aria-label="Next: Deployment Guide">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Deployment Guide
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate"], "search": "../../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
+      
+        <script src="../../../../javascripts/mermaid-init.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

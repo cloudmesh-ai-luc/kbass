@@ -1,0 +1,2862 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Academic project on cloud monitoring, DevOps, and AI-assisted troubleshooting">
+      
+      
+        <meta name="author" content="Khalidou Bass">
+      
+      
+      
+        <link rel="prev" href="../..">
+      
+      
+        <link rel="next" href="../midterm/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Final Project Report - CloudOps AI</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#ai-assisted-cloud-monitoring-and-troubleshooting-dashboard" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="CloudOps AI" class="md-header__button md-logo" aria-label="CloudOps AI" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            CloudOps AI
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Final Project Report
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="./" class="md-tabs__link">
+          
+  
+  
+  Project
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../deployment/" class="md-tabs__link">
+          
+  
+  
+  Operations
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="CloudOps AI" class="md-nav__button md-logo" aria-label="CloudOps AI" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    CloudOps AI
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Project
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Final Project Report
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Final Project Report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#academic-project-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Academic Project Report
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../midterm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Midterm Report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../presentation/final/presentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Final Project Presentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#academic-project-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Academic Project Report
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="ai-assisted-cloud-monitoring-and-troubleshooting-dashboard">AI-Assisted Cloud Monitoring and Troubleshooting Dashboard<a class="headerlink" href="#ai-assisted-cloud-monitoring-and-troubleshooting-dashboard" title="Permanent link">&para;</a></h1>
+<h2 id="academic-project-report">Academic Project Report<a class="headerlink" href="#academic-project-report" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Academic Information</strong></th>
+<th style="text-align: left;"><strong>Details</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Student</td>
+<td style="text-align: left;">Khalidou Bass</td>
+</tr>
+<tr>
+<td style="text-align: left;">Course</td>
+<td style="text-align: left;">COMP 488 – Cloud Computing, DevOps, and AI</td>
+</tr>
+<tr>
+<td style="text-align: left;">Instructor</td>
+<td style="text-align: left;">Gregor von Laszewski</td>
+</tr>
+<tr>
+<td style="text-align: left;">Institution</td>
+<td style="text-align: left;">Loyola University Chicago</td>
+</tr>
+<tr>
+<td style="text-align: left;">Date</td>
+<td style="text-align: left;">December 2026</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="abstract">Abstract<a class="headerlink" href="#abstract" title="Permanent link">&para;</a></h1>
+<p>Cloud-based applications require continuous monitoring and effective incident management to maintain availability and operational reliability. Although conventional monitoring platforms provide mechanisms for collecting system metrics and detecting predefined failure conditions, interpreting incidents and identifying appropriate troubleshooting actions may still require substantial manual investigation. This project presents the design, implementation, and experimental evaluation of CloudOps AI, a containerized application monitoring and troubleshooting platform that integrates conventional monitoring technologies with rule-based and optional artificial intelligence (AI)-assisted incident analysis.</p>
+<p>The platform combines a Python Flask backend with Prometheus for metrics collection and alert evaluation, Grafana for monitoring visualization, and cAdvisor for container resource monitoring. SQLite provides persistent application registration, while Redis supports shared request limiting and AI inference budgeting. Its hybrid troubleshooting architecture combines deterministic diagnostic rules with configurable large language model integrations to generate structured incident explanations and troubleshooting recommendations. Reliability mechanisms include structured response validation, configurable inference timeouts, diagnosis caching, inference budgeting, and automatic fallback to rule-based analysis.</p>
+<p>The system was evaluated through automated functional testing, controlled application failure and recovery experiments, HTTP performance benchmarking, and remote deployment validation. The automated test suite completed with 156 passing tests and 10 passing subtests. Across three controlled application downtime trials, mean Prometheus alert detection and recovery latencies were approximately 24.66 seconds and 9.62 seconds, respectively. A separate controlled HTTP error-rate experiment generated 481 HTTP 500 responses over approximately 100.2 seconds, producing an observed error ratio of 93.68%. The HighErrorRate alert transitioned to the firing state and subsequently returned to its inactive state after normal operation was restored. HTTP performance benchmarking recorded 29,000 successful requests during an approximately 31-second sustained workload, achieving an overall measured throughput of 938.92 requests per second and a 95th-percentile response latency of 17.605 milliseconds. Additionally, CloudOps AI was successfully deployed on an Ubuntu 24.04.5 LTS virtual machine on the Indiana University Jetstream2 research cloud. All five services—Flask, Prometheus, Grafana, cAdvisor, and Redis—passed the deployment smoke test (5/5). Prometheus target discovery, alert-rule loading, container CPU metrics, Grafana health, and remote browser access through SSH port forwarding were also verified.</p>
+<p>The findings demonstrate the feasibility of integrating application monitoring, incident detection, and hybrid troubleshooting within a modular containerized platform. However, the evaluation is limited to the tested environments and workloads. Further investigation is required to evaluate live AI inference performance and diagnostic quality, as well as deployment behavior on additional cloud platforms, including AWS and Chameleon Cloud.</p>
+<p><strong>Keywords:</strong> Cloud Computing, Cloud Monitoring, DevOps, Prometheus, Grafana, Containerization, Incident Detection, Artificial Intelligence, Large Language Models, Automated Troubleshooting.</p>
+<hr />
+<h1 id="1-introduction">1. Introduction<a class="headerlink" href="#1-introduction" title="Permanent link">&para;</a></h1>
+<h2 id="11-background-and-motivation">1.1 Background and Motivation<a class="headerlink" href="#11-background-and-motivation" title="Permanent link">&para;</a></h2>
+<p>The increasing adoption of cloud computing, distributed applications, and containerized infrastructure has introduced new challenges in maintaining application availability, reliability, and operational performance. Modern applications frequently depend on multiple interconnected services, making continuous monitoring and timely incident detection essential components of effective infrastructure management.</p>
+<p>Monitoring and observability platforms such as Prometheus and Grafana provide mechanisms for collecting operational metrics, evaluating predefined conditions, and visualizing application and infrastructure health. These capabilities enable administrators to identify service disruptions, performance anomalies, and other operational issues. However, detecting an incident does not necessarily explain its underlying cause or provide sufficient guidance for resolving it. Administrators may therefore need to investigate monitoring data, application behavior, and service dependencies before determining an appropriate response.</p>
+<p>Recent developments in artificial intelligence, particularly large language models (LLMs), offer opportunities to extend conventional monitoring systems with automated incident interpretation and troubleshooting assistance. By analyzing relevant operational information, AI-based components can generate explanations of detected incidents, identify potential causes, and suggest possible corrective actions.</p>
+<p>Nevertheless, introducing AI into operational monitoring creates additional challenges, including inference latency, computational and financial costs, service availability, data privacy, and the reliability of generated recommendations. AI-generated explanations may also be incomplete or inaccurate, particularly when the available incident information is insufficient.</p>
+<p>Consequently, AI-assisted troubleshooting should complement established monitoring mechanisms and deterministic diagnostic procedures rather than replace them.</p>
+<p>Motivated by these considerations, this project investigates the design and implementation of an integrated application monitoring and troubleshooting platform that combines conventional monitoring technologies, rule-based incident analysis, and optional AI-assisted interpretation.</p>
+<h2 id="12-problem-statement">1.2 Problem Statement<a class="headerlink" href="#12-problem-statement" title="Permanent link">&para;</a></h2>
+<p>Conventional application monitoring systems provide valuable capabilities for collecting metrics, detecting predefined operational conditions, and generating alerts. However, the identification of an operational incident does not necessarily provide administrators with an explanation of why the incident occurred or how it should be investigated.</p>
+<p>This creates a gap between incident detection and incident interpretation. Although monitoring systems can identify conditions such as application unavailability and elevated HTTP error rates, administrators may still need to manually examine monitoring information, application behavior, and relevant operational context to identify possible causes and determine appropriate troubleshooting actions.</p>
+<p>Furthermore, relying exclusively on external AI services for incident interpretation introduces additional dependencies. An unavailable AI provider, excessive inference requests, invalid model responses, or connectivity problems may prevent the delivery of troubleshooting assistance.</p>
+<p>This project addresses these challenges through the development of an integrated monitoring and troubleshooting platform that combines application monitoring, rule-based incident diagnosis, and optional LLM-assisted analysis. The proposed approach retains deterministic troubleshooting capabilities as a fallback mechanism while providing an extensible architecture for AI-assisted incident interpretation.</p>
+<h2 id="13-project-aim">1.3 Project Aim<a class="headerlink" href="#13-project-aim" title="Permanent link">&para;</a></h2>
+<p>The primary aim of this project is to design, implement, and experimentally evaluate a containerized cloud monitoring and troubleshooting platform that integrates conventional monitoring mechanisms with hybrid rule-based and AI-assisted incident analysis.</p>
+<p>The platform is intended to provide administrators with a centralized interface for monitoring application health, visualizing operational metrics, identifying detected incidents, and obtaining explanations of potential problems and recommended troubleshooting actions.</p>
+<p>The project also investigates the operational behavior of the platform through controlled performance experiments, alert detection and recovery measurements, automated functional testing, and deployment validation in local and remote cloud environments.</p>
+<h2 id="14-research-and-evaluation-questions">1.4 Research and Evaluation Questions<a class="headerlink" href="#14-research-and-evaluation-questions" title="Permanent link">&para;</a></h2>
+<p>The project is guided by the following research and evaluation questions:</p>
+<ol>
+<li>How can application monitoring, incident detection, and AI-assisted troubleshooting be integrated into a unified containerized platform?</li>
+<li>How effectively can monitoring rules detect selected application failures and elevated HTTP error rates?</li>
+<li>What detection and recovery latencies can be observed under controlled application failure and recovery conditions?</li>
+<li>How can rule-based troubleshooting provide a reliable fallback when external AI services are unavailable, disabled, or return invalid responses?</li>
+<li>What performance and operational characteristics can be observed under sequential, concurrent, and sustained HTTP workloads?</li>
+<li>What deployment and operational considerations arise when implementing the monitoring platform in local and remote cloud environments?</li>
+</ol>
+<p>These questions guide the system design, implementation, and experimental evaluation presented in this report.</p>
+<h2 id="15-project-contributions">1.5 Project Contributions<a class="headerlink" href="#15-project-contributions" title="Permanent link">&para;</a></h2>
+<p>The principal contributions of this project are as follows:</p>
+<ul>
+<li><strong>Integrated monitoring platform:</strong> Design and implementation of a containerized application monitoring platform combining Flask, Prometheus, Grafana, and cAdvisor.</li>
+<li><strong>Application management and monitoring integration:</strong> Development of application registration, authentication, monitoring discovery, and incident management capabilities through backend REST APIs.</li>
+<li><strong>Hybrid troubleshooting architecture:</strong> Implementation of deterministic rule-based incident analysis alongside configurable LLM-assisted explanations and troubleshooting recommendations.</li>
+<li><strong>AI integration safeguards:</strong> Development of structured AI responses, configurable inference timeouts, caching, request budgeting, and automatic fallback to rule-based analysis.</li>
+<li><strong>Automated testing and deployment support:</strong> Development of automated tests, deployment validation scripts, health checks, and Docker Compose configurations.</li>
+<li><strong>Experimental evaluation:</strong> Measurement of application response latency and throughput, Prometheus alert detection and recovery latency, and application behavior under controlled workloads.</li>
+<li><strong>Remote deployment demonstration:</strong> Deployment and operational verification of the complete five-service application and monitoring stack on Indiana University Jetstream2.</li>
+</ul>
+<p>The project focuses on developing and evaluating a functional prototype that demonstrates the integration of cloud monitoring, DevOps practices, and AI-assisted troubleshooting. It does not attempt to establish production-scale performance or demonstrate fully autonomous incident remediation.</p>
+<h1 id="2-background-and-related-work">2. Background and Related Work<a class="headerlink" href="#2-background-and-related-work" title="Permanent link">&para;</a></h1>
+<h2 id="21-cloud-computing-devops-and-observability">2.1 Cloud Computing, DevOps, and Observability<a class="headerlink" href="#21-cloud-computing-devops-and-observability" title="Permanent link">&para;</a></h2>
+<p>Cloud computing enables organizations to provision and manage computing resources, storage, networking, and application services through flexible infrastructure environments. Modern cloud applications increasingly adopt distributed architectures and containerized services, allowing individual components to be deployed, scaled, and managed independently.</p>
+<p>However, distributed environments introduce operational complexity. A failure in one service may affect dependent components, while performance degradation can arise from resource constraints, network communication problems, configuration errors, or application-level defects.</p>
+<p>DevOps practices address these challenges by integrating software development and IT operations through automation, continuous integration, continuous delivery, infrastructure management, and continuous monitoring. Monitoring and observability are important components of these practices because they provide operational information that helps administrators understand application behavior and investigate failures.</p>
+<p>Observability refers to the ability to understand the internal state of a system through information emitted by that system. OpenTelemetry identifies several categories of telemetry signals, including metrics, logs, and traces [1].</p>
+<p>These signals provide complementary forms of operational information:</p>
+<ul>
+<li><strong>Metrics:</strong> Numerical measurements describing system and application behavior over time, such as request rates, response latency, error rates, and resource utilization.</li>
+<li><strong>Logs:</strong> Timestamped records of application events, errors, and operational activities.</li>
+<li><strong>Traces:</strong> Records of request execution across application components and distributed services.</li>
+</ul>
+<p>Metrics are particularly useful for identifying changes in system behavior, while logs and traces can provide additional context during incident investigation.</p>
+<p>The CloudOps AI platform primarily focuses on metrics-based monitoring and incident detection. Prometheus collects application metrics, while Grafana provides visualization. cAdvisor supplies container resource measurements in the local deployment.</p>
+<p>Comprehensive centralized log aggregation and distributed tracing are outside the current implementation scope. Consequently, the platform should be understood as a metrics-oriented monitoring and troubleshooting prototype rather than a complete observability solution.</p>
+<h2 id="22-application-and-infrastructure-monitoring">2.2 Application and Infrastructure Monitoring<a class="headerlink" href="#22-application-and-infrastructure-monitoring" title="Permanent link">&para;</a></h2>
+<p>Application monitoring involves observing the availability, performance, and operational behavior of software services. Common monitoring indicators include service availability, HTTP response status codes, request throughput, response latency, and resource utilization.</p>
+<p>Infrastructure monitoring complements application monitoring by examining the underlying resources on which applications execute. These resources include CPU, memory, storage, and container-level operational characteristics.</p>
+<p>Containerized applications introduce additional monitoring requirements because individual services execute within isolated environments managed by container runtimes. Monitoring only application-level health may therefore provide an incomplete picture of operational conditions. Container-level resource measurements can help identify resource constraints and distinguish application failures from infrastructure-related problems.</p>
+<p>In this project, monitoring is implemented through several complementary components:</p>
+<ul>
+<li>Flask exposes application health information and Prometheus-compatible metrics.</li>
+<li>Prometheus collects metrics and evaluates predefined alerting conditions.</li>
+<li>cAdvisor provides container resource measurements in the local deployment.</li>
+<li>Grafana visualizes monitoring information and operational metrics.</li>
+</ul>
+<p>This arrangement provides application-level and container-level monitoring within a unified deployment environment.</p>
+<h2 id="23-metrics-collection-and-alert-management">2.3 Metrics Collection and Alert Management<a class="headerlink" href="#23-metrics-collection-and-alert-management" title="Permanent link">&para;</a></h2>
+<h3 id="231-prometheus">2.3.1 Prometheus<a class="headerlink" href="#231-prometheus" title="Permanent link">&para;</a></h3>
+<p>Prometheus is an open-source monitoring system and time-series database designed to collect and query numerical measurements from monitored targets.</p>
+<p>Its monitoring model commonly uses periodic scraping, whereby the Prometheus server retrieves metrics from configured HTTP endpoints. Each collected measurement is stored as a time series identified by its metric name and associated labels.</p>
+<p>Prometheus provides PromQL, a query language for selecting, aggregating, and analyzing time-series data. It also supports recording and alerting rules that evaluate collected measurements and identify operational conditions requiring attention [2].</p>
+<p>An important feature of Prometheus alerting is the configurable pending period. An alert condition may need to remain continuously true for a specified duration before the alert transitions into the firing state. This mechanism helps prevent transient conditions from immediately generating alerts.</p>
+<p>The CloudOps AI implementation uses Prometheus to collect metrics from the Flask application and evaluate operational conditions. Two principal application-level alert scenarios are considered:</p>
+<ol>
+<li><strong>ApplicationDown:</strong> Detects application unavailability through the Prometheus target health metric.</li>
+<li><strong>HighErrorRate:</strong> Identifies an elevated proportion of HTTP server errors over a configured observation window.</li>
+</ol>
+<p>The ApplicationDown rule used in the controlled latency experiment is based on the following PromQL expression:</p>
+<p><code>up{job="flask-app"} == 0</code></p>
+<p>The alert is configured with a 15-second pending duration, while the Prometheus scrape and evaluation intervals are both configured to five seconds.</p>
+<p>These settings provide the basis for the controlled failure-detection and recovery experiments described in Chapter 5.</p>
+<h3 id="232-grafana">2.3.2 Grafana<a class="headerlink" href="#232-grafana" title="Permanent link">&para;</a></h3>
+<p>Grafana is an open-source visualization and observability platform that supports monitoring data from multiple sources. It provides dashboards, panels, queries, and visualization mechanisms for presenting operational information.</p>
+<p>Grafana integrates with Prometheus as a data source, allowing administrators to query and visualize collected time-series metrics using PromQL [3].</p>
+<p>In CloudOps AI, Grafana serves as the monitoring visualization layer. It provides a centralized interface for examining application and infrastructure metrics.</p>
+<p>Prometheus and Grafana perform complementary functions: Prometheus is responsible for metrics collection and time-series storage, whereas Grafana provides the visualization interface.</p>
+<h3 id="233-container-resource-monitoring">2.3.3 Container Resource Monitoring<a class="headerlink" href="#233-container-resource-monitoring" title="Permanent link">&para;</a></h3>
+<p>Container resource monitoring provides visibility into the operational characteristics of containerized workloads.</p>
+<p>cAdvisor, or Container Advisor, analyzes and exposes resource usage and performance information from running containers. Its metrics can be collected by Prometheus for subsequent querying and visualization [4].</p>
+<p>In the local CloudOps AI deployment, cAdvisor complements application-level monitoring by providing container resource measurements.</p>
+<p>This integration supports a broader monitoring perspective than application health checks alone. Nevertheless, resource monitoring does not automatically establish the root cause of an incident; additional diagnostic interpretation may still be required.</p>
+<h3 id="234-containerization-and-service-orchestration">2.3.4 Containerization and Service Orchestration<a class="headerlink" href="#234-containerization-and-service-orchestration" title="Permanent link">&para;</a></h3>
+<p>Containerization packages applications and their dependencies into isolated execution environments. This approach supports consistency between development and deployment environments and simplifies application distribution.</p>
+<p>Docker Compose provides a mechanism for defining and managing multi-container applications through a declarative YAML configuration. It allows services, networks, volumes, and configuration parameters to be managed as part of a single application environment [5].</p>
+<p>CloudOps AI uses Docker Compose to orchestrate its application and monitoring services. This includes Flask, Prometheus, Grafana, cAdvisor, and Redis.</p>
+<p>The use of Compose simplifies local development, testing, service startup, and deployment configuration. It also provides a common configuration model for evaluating the application in different environments, although successful configuration validation alone does not establish deployment compatibility across all cloud providers.</p>
+<h2 id="24-rule-based-incident-diagnosis">2.4 Rule-Based Incident Diagnosis<a class="headerlink" href="#24-rule-based-incident-diagnosis" title="Permanent link">&para;</a></h2>
+<p>Rule-based diagnosis uses predefined conditions and diagnostic logic to associate observed operational events with possible explanations and recommended actions.</p>
+<p>In conventional monitoring environments, alert rules identify conditions such as application unavailability, elevated error rates, or resource threshold violations. Additional diagnostic rules can interpret these conditions and provide administrators with structured troubleshooting guidance.</p>
+<p>Rule-based approaches have several advantages:</p>
+<ul>
+<li><strong>Deterministic behavior:</strong> Given the same inputs and configuration, the diagnostic logic produces predictable results.</li>
+<li><strong>Low inference overhead:</strong> Diagnosis does not require an external AI service.</li>
+<li><strong>Operational independence:</strong> Rule-based analysis can continue functioning when an external model provider is unavailable.</li>
+<li><strong>Transparency:</strong> Diagnostic conditions and associated recommendations can be explicitly inspected.</li>
+</ul>
+<p>However, predefined rules are limited by their coverage and the operational scenarios anticipated during development. Complex incidents involving multiple interacting components may not be adequately represented by a fixed set of rules.</p>
+<p>Within CloudOps AI, rule-based troubleshooting provides the foundational incident-analysis mechanism. It supports selected incident categories and produces explanations, possible causes, and recommended actions.</p>
+<p>The rule-based component also serves as a fallback mechanism for the optional AI-assisted troubleshooting layer.</p>
+<h2 id="25-artificial-intelligence-and-aiops">2.5 Artificial Intelligence and AIOps<a class="headerlink" href="#25-artificial-intelligence-and-aiops" title="Permanent link">&para;</a></h2>
+<p>Artificial Intelligence for IT Operations (AIOps) refers to the application of artificial intelligence and data-driven techniques to operational activities such as anomaly detection, incident analysis, failure prediction, root-cause identification, and remediation support.</p>
+<p>Traditional AIOps approaches have investigated techniques including statistical analysis, machine learning, clustering, and automated pattern recognition to identify abnormal operational behavior and support incident management [6].</p>
+<p>More recently, large language models have attracted research interest because of their ability to interpret natural-language information, summarize operational events, and generate contextual explanations.</p>
+<p>Zhang et al. [7] provide a survey of AIOps research in the era of large language models. Their study analyzes 183 research articles published between January 2020 and December 2024, examining how LLMs can contribute to different stages of IT operations workflows.</p>
+<p>The survey illustrates the expanding research interest in applying LLMs to operational tasks while identifying challenges and opportunities for further investigation.</p>
+<h3 id="251-llm-assisted-incident-analysis">2.5.1 LLM-Assisted Incident Analysis<a class="headerlink" href="#251-llm-assisted-incident-analysis" title="Permanent link">&para;</a></h3>
+<p>Large language models can process structured and unstructured information and generate natural-language explanations based on supplied context.</p>
+<p>In incident management, this capability can be used to interpret alert descriptions, summarize operational events, identify potential causes, and recommend troubleshooting procedures.</p>
+<p>Zhang et al. [8] investigate the use of in-context learning with GPT-4 for automated root-cause analysis of cloud incidents. Their study evaluates different language models using a dataset containing more than 100,000 production incidents. The authors investigate whether providing relevant incident context can improve root-cause identification without requiring model fine-tuning.</p>
+<p>Similarly, Chen et al. [9] introduce RCACopilot, an LLM-assisted incident diagnosis system presented at EuroSys 2024. The system associates incoming incidents with relevant diagnostic handlers, collects runtime diagnostic information, predicts root-cause categories, and generates explanatory narratives.</p>
+<p>Their evaluation uses a real-world dataset of Microsoft cloud incidents and reports root-cause analysis accuracy of up to 0.766.</p>
+<p>These studies demonstrate the research potential of LLMs in incident management. However, their evaluations use substantial production incident datasets and experimental settings that differ from the smaller prototype developed in this project.</p>
+<p>CloudOps AI adopts a more limited integration model. Rather than attempting to reproduce the capabilities or evaluation scale of these research systems, it uses LLMs as optional troubleshooting assistants that receive selected incident information and generate structured diagnostic responses.</p>
+<h3 id="252-limitations-and-operational-considerations">2.5.2 Limitations and Operational Considerations<a class="headerlink" href="#252-limitations-and-operational-considerations" title="Permanent link">&para;</a></h3>
+<p>Despite their potential, LLM-based troubleshooting systems introduce several operational considerations.</p>
+<p><strong>Inference latency:</strong> Generating model responses introduces additional processing time compared with deterministic diagnostic rules.</p>
+<p><strong>Availability and dependency management:</strong> Hosted AI services depend on network connectivity, provider availability, authentication, and external service configuration.</p>
+<p><strong>Response reliability:</strong> Generated recommendations may be incomplete, inaccurate, or inconsistent with the actual operational condition. Research examining LLM-generated root-cause explanations and mitigation recommendations demonstrates the importance of evaluating the quality and practical relevance of these outputs before relying on them operationally [10].</p>
+<p><strong>Resource and financial costs:</strong> Model inference may require substantial computational resources or incur usage-based service charges.</p>
+<p><strong>Data privacy:</strong> Incident descriptions and operational information may contain sensitive details that should not be unnecessarily transmitted to external providers.</p>
+<p><strong>Security:</strong> Untrusted incident information may contain instructions intended to manipulate model behavior, creating prompt-injection risks.</p>
+<p>These considerations motivate the use of controlled AI integration, response validation, request limits, and deterministic fallback mechanisms.</p>
+<h2 id="26-hybrid-ai-assisted-troubleshooting">2.6 Hybrid AI-Assisted Troubleshooting<a class="headerlink" href="#26-hybrid-ai-assisted-troubleshooting" title="Permanent link">&para;</a></h2>
+<p>A hybrid troubleshooting architecture combines deterministic diagnostic mechanisms with AI-generated interpretation.</p>
+<p>The approach is motivated by the complementary characteristics of rule-based systems and LLMs. Rule-based mechanisms provide predictable behavior for known operational conditions, while language models can generate contextual explanations and recommendations based on supplied incident information.</p>
+<p>A hybrid architecture can therefore retain a deterministic diagnostic baseline while providing optional AI assistance.</p>
+<p>In CloudOps AI, the hybrid troubleshooting component follows this general process:</p>
+<ol>
+<li>Receive incident information from the monitoring and incident-management components.</li>
+<li>Evaluate the incident using predefined diagnostic rules.</li>
+<li>Determine whether AI-assisted analysis is enabled and available.</li>
+<li>Apply inference-budget controls before submitting an AI request.</li>
+<li>Send selected incident information to the configured provider.</li>
+<li>Validate and process the returned structured response.</li>
+<li>Use rule-based troubleshooting when AI assistance is disabled, unavailable, or produces an invalid response.</li>
+<li>Return the resulting explanation and recommendations through the backend API.</li>
+</ol>
+<p>The implementation includes configurable AI provider integrations, request timeouts, response validation, caching, and inference-budget controls. It also supports automatic fallback to rule-based analysis.</p>
+<p>An important design consideration is that AI-generated recommendations are informational. The current implementation does not automatically execute corrective actions. This preserves administrator oversight and reduces the operational risks associated with autonomous remediation.</p>
+<p>The architecture therefore emphasizes AI-assisted interpretation rather than autonomous infrastructure management.</p>
+<h2 id="27-research-motivation-and-positioning">2.7 Research Motivation and Positioning<a class="headerlink" href="#27-research-motivation-and-positioning" title="Permanent link">&para;</a></h2>
+<p>Recent research has explored the application of large language models to cloud incident management, particularly automated root-cause analysis and mitigation recommendation. Studies such as the in-context learning approach presented by Zhang et al. [8] and the RCACopilot system developed by Chen et al. [9] demonstrate different approaches to applying LLMs to operational incident diagnosis.</p>
+<p>However, the development of an operational monitoring platform also involves practical engineering requirements beyond model-generated explanations. These include application registration, monitoring discovery, metrics collection, alert evaluation, authentication, deployment management, service reliability, and controlled integration with external AI providers.</p>
+<p>This project addresses these engineering considerations through the implementation of an integrated containerized monitoring and troubleshooting prototype.</p>
+<p>Its contribution lies in combining conventional monitoring infrastructure with deterministic incident analysis and optional LLM-assisted troubleshooting within a modular application architecture.</p>
+<p>Unlike large-scale research systems evaluated using extensive production incident datasets, CloudOps AI is developed and evaluated as a practical prototype using controlled application experiments, automated testing, HTTP performance benchmarking, and remote deployment validation.</p>
+<p>The evaluation therefore focuses on demonstrating functional integration, operational behavior, and the feasibility of the proposed hybrid architecture. Establishing the diagnostic accuracy and operational benefits of live AI inference remains an important area for future experimental work.</p>
+<hr />
+<h1 id="3-system-requirements-and-architecture">3. System Requirements and Architecture<a class="headerlink" href="#3-system-requirements-and-architecture" title="Permanent link">&para;</a></h1>
+<h2 id="31-system-requirements">3.1 System Requirements<a class="headerlink" href="#31-system-requirements" title="Permanent link">&para;</a></h2>
+<p>The system requirements were established based on the project's primary objective of integrating application monitoring, incident detection, and AI-assisted troubleshooting within a containerized environment.</p>
+<p>The requirements are divided into functional and non-functional requirements.</p>
+<h3 id="311-functional-requirements">3.1.1 Functional Requirements<a class="headerlink" href="#311-functional-requirements" title="Permanent link">&para;</a></h3>
+<p>The principal functional requirements are:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-01</td>
+<td>Application health monitoring</td>
+<td>The system shall expose application health information through an HTTP endpoint.</td>
+</tr>
+<tr>
+<td>FR-02</td>
+<td>Metrics collection</td>
+<td>The system shall expose application metrics for collection by Prometheus.</td>
+</tr>
+<tr>
+<td>FR-03</td>
+<td>Application registration</td>
+<td>Administrators shall be able to register applications with their monitoring endpoints.</td>
+</tr>
+<tr>
+<td>FR-04</td>
+<td>Monitoring visualization</td>
+<td>The system shall provide monitoring dashboards through Grafana.</td>
+</tr>
+<tr>
+<td>FR-05</td>
+<td>Incident detection</td>
+<td>The system shall identify configured operational conditions, including application downtime and elevated HTTP error rates.</td>
+</tr>
+<tr>
+<td>FR-06</td>
+<td>Incident management</td>
+<td>The backend shall provide API access to incident information.</td>
+</tr>
+<tr>
+<td>FR-07</td>
+<td>Rule-based troubleshooting</td>
+<td>The system shall provide deterministic explanations and recommendations for supported incident categories.</td>
+</tr>
+<tr>
+<td>FR-08</td>
+<td>AI-assisted troubleshooting</td>
+<td>The system shall support optional LLM-based incident interpretation through configurable providers.</td>
+</tr>
+<tr>
+<td>FR-09</td>
+<td>AI fallback</td>
+<td>The system shall retain rule-based troubleshooting when AI assistance is disabled, unavailable, or returns an invalid response.</td>
+</tr>
+<tr>
+<td>FR-10</td>
+<td>Administrative authentication</td>
+<td>The system shall protect administrative functionality through authentication mechanisms.</td>
+</tr>
+<tr>
+<td>FR-11</td>
+<td>Request and inference controls</td>
+<td>The system shall apply request-limiting and AI inference-budget controls.</td>
+</tr>
+<tr>
+<td>FR-12</td>
+<td>Deployment support</td>
+<td>The system shall support containerized deployment through Docker Compose.</td>
+</tr>
+</tbody>
+</table>
+<p>These requirements describe the implemented core platform. The proposed Flutter mobile application and automated remediation capabilities are not included as completed functional requirements.</p>
+<h3 id="312-non-functional-requirements">3.1.2 Non-Functional Requirements<a class="headerlink" href="#312-non-functional-requirements" title="Permanent link">&para;</a></h3>
+<p>The system also considers the following non-functional requirements:</p>
+<p><strong>Reliability:</strong> The monitoring and troubleshooting components should operate independently where possible. In particular, rule-based analysis should remain available when external AI services cannot be accessed.</p>
+<p><strong>Security:</strong> Administrative functionality should require authentication. External AI requests should be controlled, and incident information should be handled as untrusted input.</p>
+<p><strong>Maintainability:</strong> The system should use modular components that allow monitoring, troubleshooting, and infrastructure functionality to be maintained independently.</p>
+<p><strong>Portability:</strong> Containerization and declarative service configuration should support deployment across compatible development and cloud environments.</p>
+<p><strong>Performance:</strong> The application should provide responsive health and API endpoints under the evaluated workloads.</p>
+<p><strong>Resource efficiency:</strong> AI inference requests should be controlled through configurable budgets and caching mechanisms to reduce unnecessary external requests.</p>
+<p><strong>Extensibility:</strong> The architecture should allow additional monitoring targets and AI providers to be incorporated without requiring a complete redesign.</p>
+<p>These requirements informed the implementation and evaluation activities described in the subsequent chapters.</p>
+<h2 id="32-overall-system-architecture">3.2 Overall System Architecture<a class="headerlink" href="#32-overall-system-architecture" title="Permanent link">&para;</a></h2>
+<p>CloudOps AI follows a modular, service-oriented architecture in which the Flask application provides the central application and backend functionality, while supporting services perform monitoring, visualization, container resource collection, and request-limiting operations.</p>
+<p>The architecture separates application functionality from monitoring infrastructure and AI-assisted troubleshooting. This separation allows the monitoring system to continue collecting operational information independently of the availability of external AI providers.</p>
+<p>The principal architectural components are:</p>
+<ol>
+<li>Application and presentation layer.</li>
+<li>Backend API and application management layer.</li>
+<li>Monitoring and alerting layer.</li>
+<li>Visualization layer.</li>
+<li>Supporting infrastructure and data storage.</li>
+<li>Hybrid troubleshooting layer.</li>
+<li>Deployment infrastructure.</li>
+</ol>
+<h3 id="321-target-system-architecture">3.2.1 Target System Architecture<a class="headerlink" href="#321-target-system-architecture" title="Permanent link">&para;</a></h3>
+<p>The overall architecture is illustrated in Figure 3.1.</p>
+<p><img alt="CloudOps AI system architecture" src="../images/project-overview.png" /></p>
+<p><strong>Figure 3.1.</strong> Overall architecture of the CloudOps AI monitoring and troubleshooting platform.</p>
+<p>The architecture illustrates the relationships between the application, monitoring infrastructure, supporting services, and troubleshooting functionality.</p>
+<p>The primary operational workflow is:</p>
+<p><strong>Application Monitoring → Metrics Collection → Incident Detection → Rule-Based Analysis → Optional AI-Assisted Interpretation → Troubleshooting Recommendations</strong></p>
+<p>The monitoring system provides the operational information required for incident detection. The troubleshooting component then interprets supported incidents and produces explanations and recommendations.</p>
+<p>AI assistance is optional. The platform retains deterministic diagnostic functionality when AI services are unavailable or disabled.</p>
+<h2 id="33-application-and-backend-architecture">3.3 Application and Backend Architecture<a class="headerlink" href="#33-application-and-backend-architecture" title="Permanent link">&para;</a></h2>
+<p>The application and backend are implemented using Python and Flask.</p>
+<p>Flask provides the web application, administrative interface, health endpoints, monitoring metrics, and REST API functionality.</p>
+<p>The backend exposes several categories of endpoints:</p>
+<ul>
+<li><strong>Application health:</strong> Provides information about application availability.</li>
+<li><strong>Metrics:</strong> Exposes Prometheus-compatible application measurements through the <code>/metrics</code> endpoint.</li>
+<li><strong>Application management:</strong> Supports retrieving and registering monitored applications through <code>/api/applications</code>.</li>
+<li><strong>Authentication:</strong> Provides administrative login, logout, and session-validation functionality.</li>
+<li><strong>Incident management:</strong> Exposes incident information through <code>/api/incidents</code>.</li>
+<li><strong>Troubleshooting:</strong> Provides access to diagnostic explanations and recommendations.</li>
+</ul>
+<p>The backend acts as the central integration point between the monitoring infrastructure, application registry, authentication mechanisms, and troubleshooting components.</p>
+<p>Administrative operations are protected by authentication and associated request-security controls.</p>
+<p>The REST API architecture also provides a potential integration point for additional client applications. However, the proposed Flutter mobile application has not been implemented as part of the evaluated system.</p>
+<h2 id="34-monitoring-and-incident-detection-architecture">3.4 Monitoring and Incident Detection Architecture<a class="headerlink" href="#34-monitoring-and-incident-detection-architecture" title="Permanent link">&para;</a></h2>
+<p>The monitoring architecture combines Prometheus, Grafana, and cAdvisor to provide application-level and container-level operational visibility.</p>
+<p>The monitoring architecture separates metric sources from the services
+responsible for collecting, evaluating, and visualizing operational data.
+Figure 3.2 illustrates the principal monitoring data flows.</p>
+<pre class="mermaid"><code>flowchart TB
+    subgraph SOURCES["Metric Sources"]
+        FLASK["Flask Application&lt;br/&gt;HTTP Request Metrics"]
+        CAD["cAdvisor&lt;br/&gt;Container CPU and Memory"]
+        EXT["Registered Applications&lt;br/&gt;Optional Dynamic Targets"]
+    end
+
+    PROM["Prometheus&lt;br/&gt;Scraping and Metric Storage"]
+
+    subgraph CONSUMERS["Monitoring Consumers"]
+        ALERT["Alert Rules"]
+        GRAF["Grafana Dashboard"]
+        API["Flask Incident API"]
+    end
+
+    FLASK --&gt;|"HTTP /metrics"| PROM
+    CAD --&gt;|"Container metrics"| PROM
+    EXT --&gt;|"File-based discovery"| PROM
+    PROM --&gt; ALERT
+    PROM --&gt;|"PromQL queries"| GRAF
+    PROM --&gt;|"/api/v1/alerts"| API</code></pre>
+<p><strong>Figure 3.2.</strong> Monitoring and metrics collection architecture.</p>
+<p>The diagram illustrates how application and container metrics are collected
+by Prometheus. Prometheus evaluates alerting rules and makes monitoring
+information available to Grafana and the Flask incident interface.
+Registered applications can also be discovered through the configured
+file-based service discovery mechanism.</p>
+<h3 id="341-application-metrics-collection">3.4.1 Application Metrics Collection<a class="headerlink" href="#341-application-metrics-collection" title="Permanent link">&para;</a></h3>
+<p>The Flask application exposes metrics through an HTTP endpoint.</p>
+<p>Prometheus periodically retrieves these measurements using a pull-based scraping mechanism. The collected time-series data can then be queried and used by configured alerting rules.</p>
+<p>In the local deployment, the Flask service is exposed internally through the Docker Compose service name <code>app</code> on port 8000.</p>
+<p>The Prometheus configuration uses the <code>flask-app</code> job to collect metrics from:</p>
+<p><code>http://app:8000/metrics</code></p>
+<p>The local configuration uses a five-second scrape interval.</p>
+<p>This integration provides the monitoring data required for application health assessment and alert evaluation.</p>
+<h3 id="342-alert-evaluation">3.4.2 Alert Evaluation<a class="headerlink" href="#342-alert-evaluation" title="Permanent link">&para;</a></h3>
+<p>Prometheus evaluates predefined alerting rules against the collected metrics.</p>
+<p>Two principal operational conditions were implemented and tested:</p>
+<ul>
+<li><strong>ApplicationDown:</strong> Identifies application unavailability using the Prometheus target health metric.</li>
+<li><strong>HighErrorRate:</strong> Identifies an elevated proportion of HTTP server errors over a configured observation window.</li>
+</ul>
+<p>The ApplicationDown rule uses the expression:</p>
+<p><code>up{job="flask-app"} == 0</code></p>
+<p>The configured alert duration is 15 seconds, while the scrape and evaluation intervals are both five seconds.</p>
+<p>The HighErrorRate rule evaluates the proportion of HTTP 5xx responses over a one-minute rate window and requires the condition to remain satisfied for 30 seconds.</p>
+<p>The alerting architecture therefore separates metric collection from incident interpretation. Prometheus identifies operational conditions, while the backend troubleshooting component provides additional diagnostic information.</p>
+<p>The alerting process uses state transitions to distinguish a temporary
+metric condition from a sustained incident. Figure 3.3 illustrates this
+lifecycle.</p>
+<pre class="mermaid"><code>flowchart TD
+    A["Metric condition evaluated"] --&gt; B{"Condition satisfied?"}
+    B --&gt;|"No"| C["Inactive"]
+    B --&gt;|"Yes"| D["Pending"]
+    D --&gt; E{"Condition persists for&lt;br/&gt;configured duration?"}
+    E --&gt;|"No"| C
+    E --&gt;|"Yes"| F["Firing"]</code></pre>
+<p><strong>Figure 3.3.</strong> Prometheus alert lifecycle showing the transition from inactive to pending and firing states.</p>
+<p>When an alert condition becomes true, Prometheus initially marks the alert
+as pending. If the condition remains true for its configured duration, the
+alert transitions to firing. If the condition clears before that duration
+expires, the alert returns to the inactive state. This mechanism helps
+reduce alerts caused by brief or transient metric fluctuations.</p>
+<h3 id="343-container-resource-monitoring">3.4.3 Container Resource Monitoring<a class="headerlink" href="#343-container-resource-monitoring" title="Permanent link">&para;</a></h3>
+<p>cAdvisor provides container-level resource measurements in the local deployment.</p>
+<p>These measurements complement application metrics by providing information about container resource utilization and operational behavior.</p>
+<p>Prometheus collects the available cAdvisor metrics, allowing them to be queried and visualized through Grafana.</p>
+<p>The integration provides additional operational visibility but does not automatically identify the root cause of every resource-related incident.</p>
+<h3 id="344-monitoring-visualization">3.4.4 Monitoring Visualization<a class="headerlink" href="#344-monitoring-visualization" title="Permanent link">&para;</a></h3>
+<p>Grafana provides the visualization layer of the platform.</p>
+<p>It uses Prometheus as a monitoring data source and presents operational information through dashboards and panels.</p>
+<p>This separation allows Prometheus to focus on metrics collection and alert evaluation while Grafana provides the interface for examining monitoring information.</p>
+<h2 id="35-hybrid-ai-assisted-troubleshooting-architecture">3.5 Hybrid AI-Assisted Troubleshooting Architecture<a class="headerlink" href="#35-hybrid-ai-assisted-troubleshooting-architecture" title="Permanent link">&para;</a></h2>
+<p>The troubleshooting architecture combines deterministic diagnostic rules with optional large language model integrations.</p>
+<p>Its purpose is to extend conventional incident detection with explanations of potential causes and recommendations for investigating detected operational problems.</p>
+<p>Figure 3.4 illustrates how a detected monitoring condition progresses
+through the application before diagnostic recommendations are generated.</p>
+<pre class="mermaid"><code>flowchart TD
+    A["Prometheus Metrics"] --&gt; B["Alert Rule Evaluation"]
+    B --&gt; C["Pending / Firing Alert"]
+    C --&gt; D["Prometheus Alerts API"]
+    D --&gt; E["Flask Incident API"]
+    E --&gt; F["Hybrid Troubleshooting"]
+    F --&gt; G["Diagnostic Recommendations"]</code></pre>
+<p><strong>Figure 3.4.</strong> Incident processing workflow from Prometheus alert evaluation to diagnostic recommendations.</p>
+<p>Prometheus evaluates collected metrics and exposes alert information
+through its alerts API. The Flask incident API retrieves the relevant
+information and passes it to the hybrid troubleshooting component,
+which generates diagnostic recommendations for administrator review.</p>
+<h3 id="351-rule-based-analysis">3.5.1 Rule-Based Analysis<a class="headerlink" href="#351-rule-based-analysis" title="Permanent link">&para;</a></h3>
+<p>The rule-based component provides deterministic diagnostic behavior for supported incident categories.</p>
+<p>It evaluates available incident information and produces structured troubleshooting information, including explanations, possible causes, and recommended actions.</p>
+<p>This component does not depend on external AI services and therefore provides a baseline diagnostic capability when AI assistance is unavailable.</p>
+<h3 id="352-llm-provider-integration">3.5.2 LLM Provider Integration<a class="headerlink" href="#352-llm-provider-integration" title="Permanent link">&para;</a></h3>
+<p>The platform implements a provider abstraction that supports different language-model inference environments.</p>
+<p>Two provider implementations are available:</p>
+<ul>
+<li><strong>OpenAI-compatible provider:</strong> Supports OpenAI hosted inference and compatible endpoints, including DashScope and the Jetstream inference endpoint.</li>
+<li><strong>Ollama provider:</strong> Supports locally hosted language models through the Ollama API.</li>
+</ul>
+<p>Provider selection is controlled through the <code>CLOUDOPS_AI_PROVIDER</code> environment variable. A shared provider interface allows different inference implementations to be selected without changing the core troubleshooting logic.</p>
+<p>The OpenAI-compatible provider uses configurable endpoint and model settings and requires an API key. Its request timeout is configurable through <code>CLOUDOPS_AI_TIMEOUT_SECONDS</code>, with permitted values between 1 and 120 seconds. The Ollama implementation uses a locally configured endpoint and a fixed request timeout of 120 seconds.</p>
+<p>Both implementations submit selected incident information and request structured diagnostic output containing an explanation, possible causes, and recommended actions. The system instructs the model to treat incident information as untrusted input and provide read-only guidance without claiming that a root cause has been confirmed.</p>
+<p>AI-assisted analysis is disabled by default and requires explicit configuration. Provider integrations are covered by automated tests using mocked responses to validate request construction, configuration, timeout handling, and response processing. These tests do not establish successful live inference or diagnostic accuracy.</p>
+<p>Figure 3.5 illustrates the provider abstraction used to separate the
+troubleshooting logic from the underlying inference implementation.</p>
+<pre class="mermaid"><code>flowchart TD
+    A["Hybrid Troubleshooting"]
+    B["AI Client"]
+    C["Provider Factory"]
+    D["Common Provider Interface"]
+    E["OpenAI-Compatible Provider"]
+    F["Ollama Provider"]
+    G["Cloud AI API"]
+    H["Local Ollama Server"]
+
+    A --&gt; B
+    B --&gt; C
+    C --&gt; D
+    D --&gt; E
+    D --&gt; F
+    E --&gt; G
+    F --&gt; H</code></pre>
+<p><strong>Figure 3.5.</strong> AI provider architecture showing provider selection through a common interface.</p>
+<p>The provider factory selects the configured implementation through a shared
+interface. The OpenAI-compatible implementation communicates with compatible
+cloud inference endpoints, while the Ollama implementation communicates
+with a locally configured Ollama server. This abstraction allows the
+troubleshooting component to use different inference environments without
+requiring changes to its core diagnostic logic.</p>
+<h3 id="353-hybrid-analysis-and-fallback">3.5.3 Hybrid Analysis and Fallback<a class="headerlink" href="#353-hybrid-analysis-and-fallback" title="Permanent link">&para;</a></h3>
+<p>The hybrid troubleshooting mechanism combines deterministic rule-based diagnosis with optional AI-assisted analysis.</p>
+<p>The processing sequence is as follows:</p>
+<ol>
+<li>Receive the incident information and generate a deterministic rule-based diagnosis.</li>
+<li>Return the rule-based result if AI assistance is unavailable or disabled.</li>
+<li>Check the diagnosis cache for a previously generated result.</li>
+<li>Acquire an inference lock and check the cache again to avoid unnecessary duplicate inference requests.</li>
+<li>Check the configured inference budget before initiating an AI request.</li>
+<li>Submit the selected incident information to the configured AI provider when inference is permitted.</li>
+<li>Validate the returned explanation, possible causes, and recommended actions.</li>
+<li>Cache a valid AI-assisted diagnosis and return it through the backend interface.</li>
+<li>Return the original rule-based diagnosis if inference is unavailable, the budget is exhausted, the response is invalid, or an inference error occurs.</li>
+</ol>
+<p>Figure 3.6 provides a more detailed view of the caching and inference
+budget controls used during AI-assisted diagnosis.</p>
+<pre class="mermaid"><code>flowchart TD
+    A["Incident received"] --&gt; B["Generate cache key"]
+    B --&gt; C{"Diagnosis cached?"}
+    C --&gt;|"Yes"| D["Return cached diagnosis"]
+    C --&gt;|"No"| E["Acquire per-incident lock"]
+    E --&gt; F["Check cache again"]
+    F --&gt;|"Found"| D
+    F --&gt;|"Not found"| G["Check Redis inference budget"]
+    G --&gt;|"Allowed"| H["Request AI analysis"]
+    G --&gt;|"Exhausted / Unavailable"| I["Rule-based fallback"]
+    H --&gt; J{"Response valid?"}
+    J --&gt;|"Yes"| K["Store diagnosis in cache"]
+    J --&gt;|"No / Failure"| I
+    K --&gt; L["Return diagnosis"]
+    I --&gt; L</code></pre>
+<p><strong>Figure 3.6.</strong> AI diagnosis caching and inference-budget workflow.</p>
+<p>The workflow first checks whether a diagnosis is already available in
+the cache. When no cached result exists, a per-incident lock and a second
+cache lookup help prevent unnecessary duplicate inference requests.
+Redis is then used to check the shared inference budget before an AI
+request is submitted. If the budget is exhausted, unavailable, or the
+AI response is invalid, the system retains its deterministic
+rule-based diagnosis as a fallback.</p>
+<p>Structured response validation ensures that AI-generated information conforms to the expected output format. Deterministic troubleshooting remains an independent fallback, reducing the platform's dependence on external inference services.</p>
+<p>AI-generated recommendations are informational and do not directly execute infrastructure operations. The current implementation retains administrator oversight and does not provide autonomous incident remediation.</p>
+<p><strong>Figure 3.7.</strong> Hybrid AI-assisted troubleshooting workflow
+illustrating deterministic incident diagnosis, configurable
+language-model inference, response validation, caching,
+inference budgeting, and rule-based fallback.</p>
+<p><img alt="Hybrid AI-assisted troubleshooting workflow" src="../images/hybrid-troubleshooting-workflow.png" /></p>
+<h3 id="354-model-configuration-and-development-assistance">3.5.4 Model Configuration and Development Assistance<a class="headerlink" href="#354-model-configuration-and-development-assistance" title="Permanent link">&para;</a></h3>
+<p>The local inference environment uses Ollama to host and execute language models locally. During project verification, the local Ollama installation contained <strong>Qwen3:4B</strong> (<code>qwen3:4b</code>), with an approximate model size of 2.5 GB.</p>
+<p>The project example configuration specifies the following settings:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>CLOUDOPS_AI_PROVIDER=ollama
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>CLOUDOPS_AI_MODEL=qwen3:4b
+</code></pre></div>
+<p>The model is selected through the <code>CLOUDOPS_AI_MODEL</code> environment variable, while <code>CLOUDOPS_AI_PROVIDER</code> determines which provider implementation is used. This configuration separates model selection from the core troubleshooting implementation.</p>
+<p>The Ollama provider submits selected incident information to the configured local Ollama server and processes the returned response into the platform's structured diagnostic format. The expected output includes an explanation, possible causes, and recommended actions.</p>
+<p>The implementation incorporates diagnosis caching, inference budgeting, response validation, and deterministic rule-based fallback. These mechanisms are designed to reduce unnecessary inference requests and maintain diagnostic availability when AI assistance cannot be used.</p>
+<p>In addition to the application's local inference integration, <strong>Gemma 4 31B IT</strong> (<code>gemma-4-31b-it</code>), accessed through the Jetstream environment, was used as a supplementary development-assistance model for implementation support and code-related problem solving. This use is distinct from the Qwen3:4B local Ollama configuration and should not be interpreted as evidence that Gemma 4 was used for application incident inference.</p>
+<p>The local model listing and example configuration establish model availability and configuration, but do not independently establish which model handled every recorded inference request. Comprehensive quantitative evaluation of diagnostic accuracy across different language models was outside the scope of the completed experiments.</p>
+<h2 id="36-data-storage-and-supporting-infrastructure">3.6 Data Storage and Supporting Infrastructure<a class="headerlink" href="#36-data-storage-and-supporting-infrastructure" title="Permanent link">&para;</a></h2>
+<p>The platform uses SQLite and Redis for different operational requirements.</p>
+<h3 id="361-sqlite-application-registry">3.6.1 SQLite Application Registry<a class="headerlink" href="#361-sqlite-application-registry" title="Permanent link">&para;</a></h3>
+<p>SQLite provides persistent storage for registered applications.</p>
+<p>The default database location is:</p>
+<p><code>data/applications.db</code></p>
+<p>The location can be changed through the <code>CLOUDOPS_DB_PATH</code> environment variable.</p>
+<p>The application registry stores:</p>
+<ul>
+<li>Application identifier.</li>
+<li>Application name.</li>
+<li>Deployment environment.</li>
+<li>Health-check URL.</li>
+<li>Optional metrics URL.</li>
+<li>Enabled status.</li>
+<li>Monitoring approval status.</li>
+<li>Registration timestamp.</li>
+</ul>
+<p>The database is accessed through Python's SQLite interface.</p>
+<p>Docker Compose mounts the host directory <code>./data</code> at <code>/app/data</code> inside the application container. This allows the application registry database to persist outside the container's writable filesystem.</p>
+<h3 id="362-redis-supporting-infrastructure">3.6.2 Redis Supporting Infrastructure<a class="headerlink" href="#362-redis-supporting-infrastructure" title="Permanent link">&para;</a></h3>
+<p>Redis provides shared storage for request-limiting operations and AI inference budgeting.</p>
+<p>The implementation includes a Redis-backed sliding-window inference budget that coordinates request limits across application instances.</p>
+<p>The configuration uses the following environment variables:</p>
+<ul>
+<li><code>CLOUDOPS_RATE_LIMIT_STORAGE_URI</code></li>
+<li><code>CLOUDOPS_AI_BUDGET_REDIS_URL</code></li>
+</ul>
+<p>The Redis service is configured without persistence in the current Docker Compose deployment. Consequently, its in-memory state is not retained when the service is recreated.</p>
+<p>SQLite and Redis therefore serve distinct purposes: SQLite maintains the persistent application registry, whereas Redis supports shared operational controls.</p>
+<h3 id="363-monitoring-data-storage">3.6.3 Monitoring Data Storage<a class="headerlink" href="#363-monitoring-data-storage" title="Permanent link">&para;</a></h3>
+<p>Prometheus collects and stores time-series monitoring measurements, while Grafana provides their visualization.</p>
+<p>The current Docker Compose configuration mounts Prometheus configuration files and Grafana provisioning and dashboard files.</p>
+<p>However, it does not define dedicated persistent data volumes for Prometheus or Grafana application data. Consequently, persistence of monitoring history and Grafana runtime state is not guaranteed across container recreation.</p>
+<p>This limitation is considered when discussing the reliability and deployment characteristics of the platform.</p>
+<h2 id="37-deployment-architecture">3.7 Deployment Architecture<a class="headerlink" href="#37-deployment-architecture" title="Permanent link">&para;</a></h2>
+<p>The system supports two principal deployment contexts: local development and remote cloud deployment.</p>
+<h3 id="371-local-docker-compose-deployment">3.7.1 Local Docker Compose Deployment<a class="headerlink" href="#371-local-docker-compose-deployment" title="Permanent link">&para;</a></h3>
+<p>The local environment is the primary development and experimental environment.</p>
+<p>It includes:</p>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Main responsibility</th>
+<th style="text-align: right;">Container port</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flask application</td>
+<td>Dashboard, backend APIs, application metrics</td>
+<td style="text-align: right;">8000</td>
+</tr>
+<tr>
+<td>Prometheus</td>
+<td>Metrics collection and alert evaluation</td>
+<td style="text-align: right;">9090</td>
+</tr>
+<tr>
+<td>Grafana</td>
+<td>Monitoring visualization</td>
+<td style="text-align: right;">3000</td>
+</tr>
+<tr>
+<td>cAdvisor</td>
+<td>Container resource monitoring</td>
+<td style="text-align: right;">8080</td>
+</tr>
+<tr>
+<td>Redis</td>
+<td>Shared request-limiting and inference-budget storage</td>
+<td style="text-align: right;">6379</td>
+</tr>
+</tbody>
+</table>
+<p>The application, Prometheus, and Grafana interfaces are bound to localhost in the development configuration.</p>
+<p>Docker Compose defines service dependencies, health checks, restart policies, and volume mounts to support consistent local deployment.</p>
+<p>This environment is used for automated functional testing, controlled incident simulation, and HTTP performance benchmarking.</p>
+<h3 id="372-remote-jetstream2-deployment">3.7.2 Remote Jetstream2 Deployment<a class="headerlink" href="#372-remote-jetstream2-deployment" title="Permanent link">&para;</a></h3>
+<p>A complete remote deployment was conducted on an Ubuntu 24.04.5 LTS
+virtual machine hosted on Indiana University Jetstream2 [11].</p>
+<p>Docker Engine and Docker Compose were used to deploy all five services:</p>
+<ul>
+<li>Flask application.</li>
+<li>Prometheus.</li>
+<li>Grafana.</li>
+<li>cAdvisor.</li>
+<li>Redis.</li>
+</ul>
+<p>All five services passed their health checks and the deployment
+smoke test completed successfully (5/5).</p>
+<p>Prometheus successfully discovered the Flask and cAdvisor monitoring
+targets. The configured alert rules were loaded, and container CPU
+metrics were available through the Prometheus query API.</p>
+<p>Grafana's health endpoint confirmed that its database was operational.
+The application and monitoring interfaces were subsequently accessed
+from the development machine through SSH port forwarding.</p>
+<p>AI inference was disabled during this deployment. Consequently, the
+experiment validated the remote monitoring infrastructure and service
+integration independently of an external AI provider.</p>
+<p>The VM was preserved through OpenStack shelving for subsequent reuse.</p>
+<h3 id="373-deployment-boundaries">3.7.3 Deployment Boundaries<a class="headerlink" href="#373-deployment-boundaries" title="Permanent link">&para;</a></h3>
+<p>The current implementation has been validated through local deployment and a complete five-service remote deployment on Jetstream2.</p>
+<p>Deployment validation on AWS EC2 and Chameleon Cloud remains outstanding.</p>
+<p>Similarly, the current architecture does not include a production-grade multi-node monitoring configuration, comprehensive distributed tracing, or automated incident remediation.</p>
+<p>These boundaries distinguish the implemented prototype from a production-scale cloud operations platform.</p>
+<h2 id="38-architectural-design-considerations">3.8 Architectural Design Considerations<a class="headerlink" href="#38-architectural-design-considerations" title="Permanent link">&para;</a></h2>
+<p>Several architectural decisions were made to balance functionality, maintainability, and operational reliability.</p>
+<p>First, the monitoring infrastructure is separated from the troubleshooting component. This allows metrics collection and alert evaluation to operate independently of external AI inference.</p>
+<p>Second, deterministic troubleshooting is retained as a fallback mechanism. This reduces dependence on external AI providers and ensures that selected incident categories remain diagnosable when AI assistance is unavailable.</p>
+<p>Third, application registration and operational controls use separate storage technologies. SQLite maintains the application registry, while Redis provides shared, in-memory infrastructure for request limiting and inference budgeting.</p>
+<p>Fourth, Docker Compose provides a consistent method for defining the local application and its supporting services. The same general containerization approach also supports the demonstrated remote deployment.</p>
+<p>Finally, AI-generated recommendations are separated from infrastructure execution. This preserves administrator oversight and avoids introducing autonomous remediation risks into the current prototype.</p>
+<p>These design decisions establish the architectural foundation for the implementation and experimental evaluation presented in the following chapters.</p>
+<h1 id="4-system-implementation">4. System Implementation<a class="headerlink" href="#4-system-implementation" title="Permanent link">&para;</a></h1>
+<h2 id="41-implementation-overview">4.1 Implementation Overview<a class="headerlink" href="#41-implementation-overview" title="Permanent link">&para;</a></h2>
+<p>The CloudOps AI prototype was implemented as a modular, containerized application combining a Flask backend, a JavaScript-based web dashboard, Prometheus monitoring, Grafana visualization, and a hybrid AI-assisted troubleshooting component.</p>
+<p>The implementation follows a separation-of-concerns approach. Application management, monitoring, incident analysis, authentication, and supporting infrastructure are organized into distinct components. This structure allows monitoring and deterministic troubleshooting to remain operational independently of external AI services.</p>
+<p>The principal implementation components are:</p>
+<ul>
+<li><strong>Application backend:</strong> Provides HTTP endpoints, application registration, authentication, incident retrieval, and metrics exposure.</li>
+<li><strong>Web dashboard:</strong> Presents application status, registered applications, monitoring incidents, and troubleshooting recommendations.</li>
+<li><strong>Monitoring infrastructure:</strong> Uses Prometheus to collect metrics and evaluate alerting rules.</li>
+<li><strong>Visualization infrastructure:</strong> Uses Grafana to display application and container metrics.</li>
+<li><strong>Container monitoring:</strong> Uses cAdvisor to collect container resource measurements.</li>
+<li><strong>AI troubleshooting:</strong> Combines deterministic diagnostic rules with optional external or local language models.</li>
+<li><strong>Supporting infrastructure:</strong> Uses SQLite for application registration and Redis for shared rate limiting and AI inference budgeting.</li>
+</ul>
+<p>The deployment and operational workflow uses Makefile targets to
+standardize environment preparation, service startup, validation,
+testing, and shutdown. Figure 4.1 summarizes this workflow.</p>
+<pre class="mermaid"><code>flowchart TD
+    A["make check"] --&gt; B["make setup"]
+    B --&gt; C["make up"]
+    C --&gt; D["make status"]
+    D --&gt; E["make smoke"]
+    E --&gt; F["make test"]
+    F --&gt; G["make logs / make view"]
+    G --&gt; H["make down"]</code></pre>
+<p><strong>Figure 4.1.</strong> DevOps deployment and validation workflow.</p>
+<p>The workflow begins with prerequisite verification and environment
+preparation. Docker Compose is then used to start the application
+services. Service status and deployment smoke tests provide operational
+validation, followed by automated testing. The logs and viewing targets
+support inspection of the running environment, while the shutdown target
+stops the deployment when testing or operation is complete.</p>
+<h2 id="42-development-environment-and-technology-stack">4.2 Development Environment and Technology Stack<a class="headerlink" href="#42-development-environment-and-technology-stack" title="Permanent link">&para;</a></h2>
+<p>The system was developed using Python and JavaScript, with Docker Compose providing the local deployment environment.</p>
+<p>The principal technologies include:</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Technology</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Backend</td>
+<td>Python 3.14, Flask 3.1</td>
+<td>Application APIs and business logic</td>
+</tr>
+<tr>
+<td>Frontend</td>
+<td>HTML5, CSS3, JavaScript</td>
+<td>Dashboard interface and interactions</td>
+</tr>
+<tr>
+<td>Application server</td>
+<td>Gunicorn</td>
+<td>Production-oriented WSGI serving</td>
+</tr>
+<tr>
+<td>Database</td>
+<td>SQLite</td>
+<td>Persistent application registry</td>
+</tr>
+<tr>
+<td>Supporting storage</td>
+<td>Redis 7.4</td>
+<td>Shared rate limiting and inference budgeting</td>
+</tr>
+<tr>
+<td>Metrics collection</td>
+<td>Prometheus 3.15</td>
+<td>Metrics scraping and alert evaluation</td>
+</tr>
+<tr>
+<td>Visualization</td>
+<td>Grafana 13.2</td>
+<td>Monitoring dashboards</td>
+</tr>
+<tr>
+<td>Container monitoring</td>
+<td>cAdvisor 0.55</td>
+<td>Container resource metrics</td>
+</tr>
+<tr>
+<td>Containerization</td>
+<td>Docker and Docker Compose</td>
+<td>Service packaging and orchestration</td>
+</tr>
+<tr>
+<td>AI integration</td>
+<td>OpenAI-compatible API and Ollama</td>
+<td>Optional incident analysis</td>
+</tr>
+</tbody>
+</table>
+<p>The application uses a Python package structure, with its implementation located in <code>src/kbass_monitoring/</code>. Automated tests are maintained separately in the <code>tests/</code> directory.</p>
+<p>The project also uses a dependency lock file to support more reproducible container builds.</p>
+<h2 id="43-backend-implementation">4.3 Backend Implementation<a class="headerlink" href="#43-backend-implementation" title="Permanent link">&para;</a></h2>
+<p>The backend is implemented using Flask and exposes HTTP endpoints for application health, monitoring incidents, application registration, administrator authentication, monitoring discovery, and Prometheus metrics.</p>
+<p>The main application entry point is <code>src/kbass_monitoring/app.py</code>.</p>
+<h3 id="431-application-health-and-metrics">4.3.1 Application Health and Metrics<a class="headerlink" href="#431-application-health-and-metrics" title="Permanent link">&para;</a></h3>
+<p>The <code>/health</code> endpoint provides a lightweight health response indicating whether the Flask application is operational.</p>
+<p>The <code>/metrics</code> endpoint exposes application metrics in Prometheus exposition format.</p>
+<p>An HTTP request counter, <code>app_http_requests_total</code>, records requests using the following labels:</p>
+<ul>
+<li>HTTP method</li>
+<li>Request endpoint</li>
+<li>HTTP response status</li>
+</ul>
+<p>The application uses the Prometheus Python client to expose these measurements.</p>
+<p>For multi-worker deployment, Gunicorn is configured with two workers, and Prometheus multiprocess mode aggregates metrics across worker processes.</p>
+<p>The application entry point is executed through a shell script that initializes the multiprocess metrics directory before starting Gunicorn.</p>
+<h3 id="432-incident-retrieval-api">4.3.2 Incident Retrieval API<a class="headerlink" href="#432-incident-retrieval-api" title="Permanent link">&para;</a></h3>
+<p>The <code>/api/incidents</code> endpoint retrieves active and pending alerts from the Prometheus HTTP API.</p>
+<p>The backend normalizes the returned alert information into a consistent incident representation containing:</p>
+<ul>
+<li>Alert name</li>
+<li>Severity</li>
+<li>Current state</li>
+<li>Summary and description</li>
+<li>Activation timestamp</li>
+<li>Alert value and labels</li>
+<li>Troubleshooting analysis</li>
+</ul>
+<p>If Prometheus is unavailable or returns invalid data, the endpoint returns HTTP 503 with an appropriate error response.</p>
+<p>This behavior prevents monitoring failures from being incorrectly represented as an empty incident list.</p>
+<h3 id="433-application-management-api">4.3.3 Application Management API<a class="headerlink" href="#433-application-management-api" title="Permanent link">&para;</a></h3>
+<p>The application management interface provides endpoints for registering and retrieving monitored applications.</p>
+<p>The principal operations are:</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Endpoint</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>/api/applications</code></td>
+<td>Retrieve registered applications</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/applications</code></td>
+<td>Register a new application</td>
+</tr>
+<tr>
+<td>PATCH</td>
+<td><code>/api/applications/&lt;id&gt;/monitoring-approval</code></td>
+<td>Approve or revoke monitoring</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/discovery/preview</code></td>
+<td>Preview eligible Prometheus targets</td>
+</tr>
+</tbody>
+</table>
+<p>Application registration accepts a name, deployment environment, health endpoint, and optional metrics endpoint.</p>
+<p>The backend validates submitted information before storing it in the application registry.</p>
+<p>The application listing endpoint intentionally excludes endpoint URLs from its response, limiting unnecessary exposure of registered application configuration.</p>
+<p>Monitoring approval is maintained separately from application registration. Registering an application therefore does not automatically activate Prometheus scraping.</p>
+<h2 id="44-web-dashboard-implementation">4.4 Web Dashboard Implementation<a class="headerlink" href="#44-web-dashboard-implementation" title="Permanent link">&para;</a></h2>
+<p>The web interface is implemented using HTML, CSS, and JavaScript without requiring a separate frontend framework.</p>
+<p>The dashboard provides a centralized interface for viewing monitoring information and interacting with the backend.</p>
+<h3 id="441-dashboard-layout-and-design">4.4.1 Dashboard Layout and Design<a class="headerlink" href="#441-dashboard-layout-and-design" title="Permanent link">&para;</a></h3>
+<p>The interface uses a dark-themed layout consisting of a navigation sidebar, a main content area, monitoring cards, data tables, and administrative controls.</p>
+<p>CSS Grid and Flexbox are used to organize the interface. Responsive media queries adapt the layout to smaller screens.</p>
+<p>The interface includes sections for:</p>
+<ul>
+<li>Monitoring overview</li>
+<li>Application management</li>
+<li>Incident monitoring</li>
+<li>AI-assisted troubleshooting</li>
+<li>Performance analytics</li>
+</ul>
+<p>The design uses distinct status indicators for healthy services, warnings, and critical conditions.</p>
+<h3 id="442-dynamic-data-retrieval">4.4.2 Dynamic Data Retrieval<a class="headerlink" href="#442-dynamic-data-retrieval" title="Permanent link">&para;</a></h3>
+<p>The JavaScript dashboard communicates with the Flask backend using asynchronous HTTP requests.</p>
+<p>Three principal data sources are retrieved:</p>
+<ol>
+<li>Application health through <code>/health</code>.</li>
+<li>Monitoring incidents through <code>/api/incidents</code>.</li>
+<li>Registered applications through <code>/api/applications</code>.</li>
+</ol>
+<p>These requests are executed concurrently using <code>Promise.all()</code>.</p>
+<p>The dashboard refreshes automatically every 15 seconds. Administrators can also trigger an immediate refresh through the refresh control.</p>
+<p>A refresh-in-progress guard prevents overlapping dashboard refresh operations.</p>
+<p>The interface displays the latest update time and provides explicit unavailable states when an API request fails.</p>
+<h3 id="443-incident-visualization">4.4.3 Incident Visualization<a class="headerlink" href="#443-incident-visualization" title="Permanent link">&para;</a></h3>
+<p>Monitoring incidents are dynamically rendered in a table containing their names, severity levels, states, summaries, and detection timestamps.</p>
+<p>Critical incidents are counted separately from other active incidents.</p>
+<p>Administrators can select an incident through the <em>View Diagnosis</em> control to display its troubleshooting information.</p>
+<p>The troubleshooting panel presents:</p>
+<ul>
+<li>Incident explanation</li>
+<li>Possible causes</li>
+<li>Recommended actions</li>
+<li>Diagnosis source</li>
+<li>Root-cause confirmation status</li>
+</ul>
+<p>The interface distinguishes between AI-assisted and rule-based diagnoses.</p>
+<p>Incident information is inserted into the document using safe DOM operations and <code>textContent</code>, rather than interpreting externally supplied incident descriptions as HTML.</p>
+<h3 id="444-application-visualization">4.4.4 Application Visualization<a class="headerlink" href="#444-application-visualization" title="Permanent link">&para;</a></h3>
+<p>The application management section retrieves registered applications from the backend and displays their names, deployment environments, and enabled status.</p>
+<p>The interface also provides an application registration form for administrators.</p>
+<p>After successful registration, the form is reset, a confirmation message displays the generated application identifier, and the application listing is refreshed.</p>
+<h2 id="45-administrator-authentication-and-application-registration">4.5 Administrator Authentication and Application Registration<a class="headerlink" href="#45-administrator-authentication-and-application-registration" title="Permanent link">&para;</a></h2>
+<p>Administrative operations are protected through token-based authentication and browser sessions.</p>
+<h3 id="451-browser-authentication">4.5.1 Browser Authentication<a class="headerlink" href="#451-browser-authentication" title="Permanent link">&para;</a></h3>
+<p>The administrator initially authenticates using the configured management token.</p>
+<p>The <code>/api/auth/login</code> endpoint validates the supplied token and establishes a browser session.</p>
+<p>The Flask session is configured with:</p>
+<ul>
+<li>HTTP-only cookies</li>
+<li>SameSite protection</li>
+<li>A configurable secure-cookie setting</li>
+<li>A 30-minute permanent session lifetime</li>
+</ul>
+<p>After successful authentication, the backend generates a CSRF token associated with the browser session.</p>
+<p>The frontend retains this token in memory and supplies it through the <code>X-CSRF-Token</code> header for protected browser management operations.</p>
+<h3 id="452-session-management">4.5.2 Session Management<a class="headerlink" href="#452-session-management" title="Permanent link">&para;</a></h3>
+<p>The implementation supports the following authentication operations:</p>
+<table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Method</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/api/auth/login</code></td>
+<td>POST</td>
+<td>Authenticate an administrator</td>
+</tr>
+<tr>
+<td><code>/api/auth/logout</code></td>
+<td>POST</td>
+<td>Terminate an administrator session</td>
+</tr>
+<tr>
+<td><code>/api/auth/session</code></td>
+<td>GET</td>
+<td>Validate and restore a browser session</td>
+</tr>
+</tbody>
+</table>
+<p>When the dashboard loads, it attempts to restore an existing authenticated session.</p>
+<p>The frontend also periodically validates the session every 60 seconds. If validation fails, administrative controls are disabled and the administrator must authenticate again.</p>
+<h3 id="453-application-registration-validation">4.5.3 Application Registration Validation<a class="headerlink" href="#453-application-registration-validation" title="Permanent link">&para;</a></h3>
+<p>Application registration requires an authenticated administrator.</p>
+<p>The backend validates application names, deployment environments, and endpoint URLs before inserting records into SQLite.</p>
+<p>The supported deployment environments are:</p>
+<ul>
+<li>Local</li>
+<li>Chameleon</li>
+<li>AWS</li>
+<li>Other</li>
+</ul>
+<p>Endpoint validation restricts protocols to HTTP and HTTPS, rejects embedded credentials, prohibits non-standard ports, and rejects localhost, internal hostnames, and non-public IP addresses.</p>
+<p>Additional DNS validation is available for approved monitoring targets before activation.</p>
+<h2 id="46-monitoring-and-alert-detection-implementation">4.6 Monitoring and Alert Detection Implementation<a class="headerlink" href="#46-monitoring-and-alert-detection-implementation" title="Permanent link">&para;</a></h2>
+<p>Prometheus is responsible for collecting application and infrastructure metrics and evaluating monitoring rules.</p>
+<p>The monitoring configuration uses a five-second scrape interval and a five-second evaluation interval.</p>
+<h3 id="461-application-monitoring">4.6.1 Application Monitoring<a class="headerlink" href="#461-application-monitoring" title="Permanent link">&para;</a></h3>
+<p>The Flask application is monitored through the <code>flask-app</code> Prometheus job, which scrapes the application metrics endpoint.</p>
+<p>The system also supports file-based service discovery for eligible registered applications.</p>
+<p>The registered application discovery workflow separates target preview, administrator approval, and target-file generation.</p>
+<p>This provides an additional control before external applications become monitoring targets.</p>
+<h3 id="462-container-resource-monitoring">4.6.2 Container Resource Monitoring<a class="headerlink" href="#462-container-resource-monitoring" title="Permanent link">&para;</a></h3>
+<p>cAdvisor collects container-level resource measurements.</p>
+<p>The collected metrics support monitoring of CPU utilization and memory working-set consumption.</p>
+<p>Prometheus evaluates these measurements against configured thresholds.</p>
+<h3 id="463-alerting-rules">4.6.3 Alerting Rules<a class="headerlink" href="#463-alerting-rules" title="Permanent link">&para;</a></h3>
+<p>Four principal alert rules are implemented:</p>
+<table>
+<thead>
+<tr>
+<th>Alert</th>
+<th>Condition</th>
+<th>Evaluation duration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ApplicationDown</td>
+<td>Application scrape target unavailable</td>
+<td>15 seconds</td>
+</tr>
+<tr>
+<td>HighErrorRate</td>
+<td>HTTP 5xx error ratio exceeds 5%</td>
+<td>30 seconds</td>
+</tr>
+<tr>
+<td>HighCPUUsage</td>
+<td>Container CPU usage exceeds 80% of one core</td>
+<td>1 minute</td>
+</tr>
+<tr>
+<td>HighMemoryUsage</td>
+<td>Container memory working set exceeds 512 MiB</td>
+<td>1 minute</td>
+</tr>
+</tbody>
+</table>
+<p>The rules use severity labels and annotations to provide contextual information about detected incidents.</p>
+<p>Prometheus exposes active and pending alerts through its HTTP API, allowing the Flask backend to retrieve and normalize incident information.</p>
+<h2 id="47-hybrid-ai-assisted-troubleshooting-implementation">4.7 Hybrid AI-Assisted Troubleshooting Implementation<a class="headerlink" href="#47-hybrid-ai-assisted-troubleshooting-implementation" title="Permanent link">&para;</a></h2>
+<p>The troubleshooting component combines deterministic diagnostic rules with optional language-model inference.</p>
+<p>Its principal implementation is located in <code>hybrid_troubleshooting.py</code>.</p>
+<h3 id="471-rule-based-diagnostic-engine">4.7.1 Rule-Based Diagnostic Engine<a class="headerlink" href="#471-rule-based-diagnostic-engine" title="Permanent link">&para;</a></h3>
+<p>The deterministic diagnostic engine is implemented in <code>troubleshooting.py</code>.</p>
+<p>It provides predefined explanations, possible causes, and recommended actions for selected incident categories:</p>
+<ul>
+<li>ApplicationDown</li>
+<li>HighErrorRate</li>
+<li>HighCPUUsage</li>
+<li>HighMemoryUsage</li>
+</ul>
+<p>Unknown incident types receive a generic diagnostic response.</p>
+<p>All rule-based diagnoses explicitly indicate that the root cause has not been confirmed.</p>
+<p>This distinction is important because an alert identifies an observed condition but does not necessarily establish its underlying cause.</p>
+<h3 id="472-language-model-provider-integration">4.7.2 Language-Model Provider Integration<a class="headerlink" href="#472-language-model-provider-integration" title="Permanent link">&para;</a></h3>
+<p>The system implements a common provider interface through <code>BaseLLMProvider</code>.</p>
+<p>Two providers are supported:</p>
+<ol>
+<li>OpenAI-compatible API integration.</li>
+<li>Local Ollama integration.</li>
+</ol>
+<p>The provider factory selects the configured implementation.</p>
+<p>Incident information is reduced to selected fields before being transmitted to the language model. These include the incident name, state, summary, and description.</p>
+<p>The system requests structured JSON containing an explanation, possible causes, and recommended actions.</p>
+<p>Both provider implementations instruct the model to treat incident details as untrusted input and to provide read-only troubleshooting guidance.</p>
+<h3 id="473-hybrid-analysis-and-fallback">4.7.3 Hybrid Analysis and Fallback<a class="headerlink" href="#473-hybrid-analysis-and-fallback" title="Permanent link">&para;</a></h3>
+<p>The hybrid troubleshooting component first generates a deterministic diagnosis.</p>
+<p>When AI assistance is disabled, the deterministic result is returned directly.</p>
+<p>When AI assistance is enabled, the configured provider is invoked subject to caching and inference-budget controls.</p>
+<p>The returned response is validated before being accepted.</p>
+<p>The system checks that the required fields exist and that explanations, possible causes, and recommended actions have the expected data types.</p>
+<p>Invalid responses and inference failures result in a fallback to the rule-based diagnosis.</p>
+<p>This approach preserves basic troubleshooting functionality when an external or local AI provider is unavailable.</p>
+<h3 id="474-diagnosis-caching">4.7.4 Diagnosis Caching<a class="headerlink" href="#474-diagnosis-caching" title="Permanent link">&para;</a></h3>
+<p>An in-memory diagnosis cache reduces repeated inference requests for equivalent incidents.</p>
+<p>The cache uses:</p>
+<ul>
+<li>A 15-minute time-to-live.</li>
+<li>A maximum of 100 entries.</li>
+<li>Thread synchronization.</li>
+<li>Deep copies when storing and retrieving results.</li>
+<li>Per-key inference locking to reduce duplicate concurrent requests.</li>
+</ul>
+<p>The cache is maintained within an application process and is not a distributed cache shared across Gunicorn workers.</p>
+<h3 id="475-ai-inference-budgeting">4.7.5 AI Inference Budgeting<a class="headerlink" href="#475-ai-inference-budgeting" title="Permanent link">&para;</a></h3>
+<p>The system limits AI inference attempts to 10 requests per 60-second window.</p>
+<p>It supports two implementations:</p>
+<ul>
+<li>An in-memory sliding-window budget.</li>
+<li>A Redis-backed shared sliding-window budget.</li>
+</ul>
+<p>When Redis is configured, the application uses an atomic Redis script to coordinate inference-budget decisions across application workers.</p>
+<p>The budget is acquired only when an actual inference attempt is required.</p>
+<p>If the budget is exhausted or Redis becomes unavailable, the system records the corresponding outcome and returns the deterministic diagnosis.</p>
+<p>Prometheus metrics expose the number of allowed, exhausted, and unavailable inference-budget decisions.</p>
+<h2 id="48-data-storage-and-supporting-infrastructure">4.8 Data Storage and Supporting Infrastructure<a class="headerlink" href="#48-data-storage-and-supporting-infrastructure" title="Permanent link">&para;</a></h2>
+<h3 id="481-sqlite-application-registry">4.8.1 SQLite Application Registry<a class="headerlink" href="#481-sqlite-application-registry" title="Permanent link">&para;</a></h3>
+<p>SQLite stores registered application information.</p>
+<p>The registry includes:</p>
+<ul>
+<li>Application identifier</li>
+<li>Application name</li>
+<li>Deployment environment</li>
+<li>Health endpoint</li>
+<li>Optional metrics endpoint</li>
+<li>Enabled status</li>
+<li>Monitoring approval status</li>
+<li>Registration timestamp</li>
+</ul>
+<p>The registry initializes its database table automatically and includes a schema migration check for the monitoring approval field.</p>
+<p>Database access uses parameterized SQL statements.</p>
+<h3 id="482-redis-infrastructure">4.8.2 Redis Infrastructure<a class="headerlink" href="#482-redis-infrastructure" title="Permanent link">&para;</a></h3>
+<p>Redis provides shared infrastructure for request rate limiting and AI inference budgeting.</p>
+<p>The Flask-Limiter component uses Redis storage when configured.</p>
+<p>The administrator login endpoint is restricted to five requests per minute.</p>
+<p>The inference-budget implementation uses Redis atomic operations to maintain a shared request limit across workers.</p>
+<p>Redis is configured without persistence in the current local Docker Compose environment. Consequently, its in-memory state is not intended to survive container recreation.</p>
+<h3 id="483-prometheus-and-grafana-storage">4.8.3 Prometheus and Grafana Storage<a class="headerlink" href="#483-prometheus-and-grafana-storage" title="Permanent link">&para;</a></h3>
+<p>Prometheus collects and evaluates time-series monitoring data.</p>
+<p>Grafana is configured with Prometheus as its default data source.</p>
+<p>Dashboard provisioning is performed through configuration files and a JSON dashboard definition.</p>
+<p>The dashboard contains seven principal panels covering HTTP request counts, successful responses, application availability, request rates, AI inference-budget decisions, CPU utilization, and memory consumption.</p>
+<h2 id="49-security-and-reliability-mechanisms">4.9 Security and Reliability Mechanisms<a class="headerlink" href="#49-security-and-reliability-mechanisms" title="Permanent link">&para;</a></h2>
+<p>Security and reliability considerations were incorporated into the application and its supporting infrastructure.</p>
+<p>Figure 4.2 summarizes the principal security controls and reliability
+mechanisms governing administrator access and AI-assisted troubleshooting.</p>
+<pre class="mermaid"><code>flowchart TD
+    U["Administrator"] --&gt; AUTH["Authentication"]
+    AUTH --&gt; CSRF["Session and CSRF Validation"]
+    AUTH --&gt; TOKEN["Management Token Validation"]
+
+    CSRF --&gt; API["Flask Management API"]
+    TOKEN --&gt; API
+
+    API --&gt; AI["AI Troubleshooting"]
+    AI --&gt; VALIDATE["Response Validation"]
+    VALIDATE --&gt; RESULT["Diagnostic Guidance"]
+
+    AI --&gt; BUDGET["Redis Inference Budget"]
+    BUDGET --&gt;|"Unavailable / Exhausted"| FALLBACK["Rule-Based Fallback"]
+    VALIDATE --&gt;|"Invalid Response"| FALLBACK
+    AI --&gt;|"Provider Failure"| FALLBACK</code></pre>
+<p><strong>Figure 4.2.</strong> Security and reliability architecture showing administrator authentication, protected management APIs, AI response validation, inference budgeting, and deterministic fallback.</p>
+<p>The principal mechanisms include:</p>
+<p><strong>Authentication and access control</strong>
+- Management-token authentication.
+- Browser administrator sessions.
+- CSRF token validation.
+- HTTP-only session cookies.
+- Periodic session validation.</p>
+<p><strong>Input and network validation</strong>
+- Application registration validation.
+- Restrictions on endpoint protocols and ports.
+- Rejection of localhost and internal hostnames.
+- Rejection of non-public IP addresses.
+- DNS validation before potential monitoring activation.</p>
+<p><strong>Service reliability</strong>
+- Container health checks.
+- Automatic container restart policies.
+- Explicit handling of Prometheus failures.
+- Redis failure handling.
+- Rule-based AI fallback.
+- Bounded diagnosis caching and inference budgeting.</p>
+<p><strong>Operational safeguards</strong>
+- Application registration is separated from monitoring approval.
+- Target preview does not activate Prometheus scraping.
+- AI-generated recommendations are read-only.
+- No autonomous infrastructure remediation is implemented.</p>
+<p>Docker Compose binds the principal application, Prometheus, Grafana, and cAdvisor host ports to the loopback interface in the local environment.</p>
+<p>These safeguards establish a controlled prototype environment while leaving more advanced production security and operational requirements for future development.</p>
+<h1 id="5-experimental-evaluation">5. Experimental Evaluation<a class="headerlink" href="#5-experimental-evaluation" title="Permanent link">&para;</a></h1>
+<h2 id="51-evaluation-objectives">5.1 Evaluation Objectives<a class="headerlink" href="#51-evaluation-objectives" title="Permanent link">&para;</a></h2>
+<p>The experimental evaluation assesses the functional correctness, operational behavior, performance, and deployment characteristics of the AI-Assisted Cloud Monitoring and Troubleshooting Dashboard.</p>
+<p>The evaluation is organized around the following objectives:</p>
+<ol>
+<li><strong>Functional verification:</strong> Verify the correct operation of the application, monitoring infrastructure, REST APIs, authentication mechanisms, and supporting services.</li>
+<li><strong>Automated testing:</strong> Evaluate application behavior through automated tests covering core functionality, security controls, monitoring integration, and troubleshooting mechanisms.</li>
+<li><strong>HTTP performance:</strong> Measure response latency, throughput, and request reliability under sequential, concurrent, and sustained workloads.</li>
+<li><strong>Incident detection and recovery:</strong> Measure the time required for Prometheus to detect application failures and recognize service recovery under controlled conditions.</li>
+<li><strong>Remote deployment validation:</strong> Verify the deployment and operational integration of the application and monitoring components in a remote cloud environment.</li>
+<li><strong>Hybrid AI troubleshooting:</strong> Evaluate the implementation and functional behavior of LLM provider integration, deterministic fallback, diagnosis caching, and inference budgeting.</li>
+</ol>
+<p>The evaluation combines automated functional tests, controlled experiments, performance measurements, and deployment verification. Each experiment is assessed according to its defined procedure and recorded results. Quantitative evaluation of live AI diagnostic accuracy and recommendation quality is distinguished from the functional verification of the implemented AI integration and reliability mechanisms.</p>
+<p><img alt="Research methodology and experimental evaluation framework" src="../images/research-methodology-evaluation.png" /></p>
+<h2 id="52-experimental-environment">5.2 Experimental Environment<a class="headerlink" href="#52-experimental-environment" title="Permanent link">&para;</a></h2>
+<p>The evaluation was conducted across two environments: a local containerized development environment and a remote Jetstream2 cloud deployment.</p>
+<p>The local environment provided the primary platform for implementation verification, automated testing, controlled failure experiments, and HTTP performance benchmarking.</p>
+<p>The principal software components and experimental tools are summarized in Table 5.1.</p>
+<p><strong>Table 5.1. Experimental Environment and Technologies</strong></p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Technology</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Operating system</td>
+<td>macOS</td>
+</tr>
+<tr>
+<td>Application framework</td>
+<td>Python and Flask</td>
+</tr>
+<tr>
+<td>Containerization</td>
+<td>Docker and Docker Compose</td>
+</tr>
+<tr>
+<td>Application server</td>
+<td>Flask development server</td>
+</tr>
+<tr>
+<td>Metrics collection and alerting</td>
+<td>Prometheus</td>
+</tr>
+<tr>
+<td>Monitoring visualization</td>
+<td>Grafana</td>
+</tr>
+<tr>
+<td>Container resource monitoring</td>
+<td>cAdvisor</td>
+</tr>
+<tr>
+<td>Application registry</td>
+<td>SQLite</td>
+</tr>
+<tr>
+<td>Supporting infrastructure</td>
+<td>Redis</td>
+</tr>
+<tr>
+<td>Automated testing</td>
+<td>pytest</td>
+</tr>
+<tr>
+<td>Performance benchmarking</td>
+<td>Python standard library</td>
+</tr>
+</tbody>
+</table>
+<p>The local monitoring infrastructure was orchestrated using Docker Compose, which coordinated the application and its supporting services.</p>
+<p>Prometheus was configured with a five-second metrics scraping interval and a five-second rule evaluation interval. The ApplicationDown alert used a pending period of 15 seconds before transitioning to the firing state.</p>
+<p>The remote deployment was conducted on an Ubuntu 24.04.5 LTS virtual machine hosted on Indiana University Jetstream2. All five services were deployed and verified through health checks and a successful 5/5 smoke test. Additional checks covered Prometheus target discovery, alert-rule loading, container CPU metrics, Grafana health, and remote browser access through SSH port forwarding. AI inference was disabled during this experiment.</p>
+<p>The local and remote environments served different evaluation purposes: the local environment supported controlled experiments and performance measurements, whereas the remote environment was used to validate deployment and monitoring integration outside the development machine.</p>
+<h2 id="53-functional-and-automated-testing">5.3 Functional and Automated Testing<a class="headerlink" href="#53-functional-and-automated-testing" title="Permanent link">&para;</a></h2>
+<p>Automated functional testing was performed using pytest to verify the behavior of the implemented application components and their interactions.</p>
+<p>The test suite covered the principal application functionality, security mechanisms, monitoring integration, and hybrid troubleshooting architecture.</p>
+<p>The tested areas included:</p>
+<ul>
+<li>Application registration, persistent storage, and input validation.</li>
+<li>Administrator authentication and browser session management.</li>
+<li>CSRF protection and access-control enforcement.</li>
+<li>Incident retrieval and rule-based troubleshooting.</li>
+<li>AI provider integration and structured response validation.</li>
+<li>Hybrid troubleshooting and deterministic fallback behavior.</li>
+<li>Diagnosis caching and inference budgeting.</li>
+<li>Redis-backed request limiting and inference-budget management.</li>
+<li>Redis availability and graceful handling of storage failures.</li>
+<li>Prometheus monitoring discovery and administrator-controlled approval.</li>
+<li>Application metrics collection and simulated error conditions.</li>
+</ul>
+<p>The recorded automated test execution produced the results presented in Table 5.2.</p>
+<p><strong>Table 5.2. Automated Test Results</strong></p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tests passed</td>
+<td style="text-align: right;">156</td>
+</tr>
+<tr>
+<td>Additional subtests passed</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Failed tests</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Recorded execution time</td>
+<td style="text-align: right;">0.53 seconds</td>
+</tr>
+</tbody>
+</table>
+<p>All 156 tests and 10 additional subtests completed successfully, with no recorded test failures.</p>
+<p>These results verify the expected behavior of the tested application components, including authentication, application management, monitoring integration, and the hybrid troubleshooting mechanisms.</p>
+<p>In particular, the tests confirmed that deterministic troubleshooting remains available when AI assistance is disabled, inference requests exceed their configured budget, Redis becomes unavailable, or an AI provider returns an invalid response or encounters an inference error.</p>
+<p>The results establish functional correctness within the scope of the implemented test cases. They complement the controlled performance and deployment experiments presented in the following sections.</p>
+<h2 id="54-http-performance-evaluation">5.4 HTTP Performance Evaluation<a class="headerlink" href="#54-http-performance-evaluation" title="Permanent link">&para;</a></h2>
+<h3 id="541-experimental-configurations">5.4.1 Experimental Configurations<a class="headerlink" href="#541-experimental-configurations" title="Permanent link">&para;</a></h3>
+<p>HTTP performance was evaluated using the application's <code>/health</code> endpoint under three initial workload configurations and one sustained workload experiment.</p>
+<p>The experiments measured client-observed response latency, throughput, and request success.</p>
+<p>The initial configurations were:</p>
+<ol>
+<li>Sequential execution: 100 requests using one worker.</li>
+<li>Concurrent execution: 100 requests using ten workers.</li>
+<li>Larger concurrent workload: 1,000 requests using ten workers.</li>
+</ol>
+<p>A sustained experiment subsequently executed 29 batches of 1,000 requests using ten workers over approximately 31 seconds.</p>
+<h3 id="542-experimental-results">5.4.2 Experimental Results<a class="headerlink" href="#542-experimental-results" title="Permanent link">&para;</a></h3>
+<p>The initial benchmark results are presented below.</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">Sequential</th>
+<th style="text-align: right;">Concurrent</th>
+<th style="text-align: right;">Larger workload</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Requests</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">1,000</td>
+</tr>
+<tr>
+<td>Workers</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Successful</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">1,000</td>
+</tr>
+<tr>
+<td>Failed</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Average latency (ms)</td>
+<td style="text-align: right;">3.35</td>
+<td style="text-align: right;">9.95</td>
+<td style="text-align: right;">7.47</td>
+</tr>
+<tr>
+<td>Median latency (ms)</td>
+<td style="text-align: right;">2.70</td>
+<td style="text-align: right;">6.99</td>
+<td style="text-align: right;">6.87</td>
+</tr>
+<tr>
+<td>P95 latency (ms)</td>
+<td style="text-align: right;">5.29</td>
+<td style="text-align: right;">34.77</td>
+<td style="text-align: right;">10.28</td>
+</tr>
+<tr>
+<td>Maximum latency (ms)</td>
+<td style="text-align: right;">25.13</td>
+<td style="text-align: right;">40.51</td>
+<td style="text-align: right;">40.52</td>
+</tr>
+<tr>
+<td>Throughput (requests/s)</td>
+<td style="text-align: right;">297.26</td>
+<td style="text-align: right;">969.02</td>
+<td style="text-align: right;">1,330.52</td>
+</tr>
+</tbody>
+</table>
+<p>The sustained workload experiment consisted of 29 consecutive
+batches, each containing 1,000 requests executed using ten
+concurrent workers. The aggregate statistics were calculated
+from all 29,000 individual request measurements.</p>
+<p>The aggregate sustained workload results are summarized in Table 5.3.</p>
+<p><strong>Table 5.3. Sustained HTTP Performance Results</strong></p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Experiment duration</td>
+<td style="text-align: right;">30.886 seconds</td>
+</tr>
+<tr>
+<td>Number of batches</td>
+<td style="text-align: right;">29</td>
+</tr>
+<tr>
+<td>Concurrent workers</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Total requests</td>
+<td style="text-align: right;">29,000</td>
+</tr>
+<tr>
+<td>Successful requests</td>
+<td style="text-align: right;">29,000</td>
+</tr>
+<tr>
+<td>Failed requests</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Overall throughput</td>
+<td style="text-align: right;">938.92 requests/s</td>
+</tr>
+<tr>
+<td>Minimum latency</td>
+<td style="text-align: right;">2.964 ms</td>
+</tr>
+<tr>
+<td>Mean latency</td>
+<td style="text-align: right;">9.752 ms</td>
+</tr>
+<tr>
+<td>Median latency</td>
+<td style="text-align: right;">7.880 ms</td>
+</tr>
+<tr>
+<td>P95 latency</td>
+<td style="text-align: right;">17.605 ms</td>
+</tr>
+<tr>
+<td>P99 latency</td>
+<td style="text-align: right;">26.666 ms</td>
+</tr>
+<tr>
+<td>Maximum latency</td>
+<td style="text-align: right;">46.897 ms</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Figure 5.1.</strong> HTTP throughput across the 29 experimental batches.</p>
+<p><img alt="HTTP throughput across experimental batches" src="../images/benchmark-throughput.png" /></p>
+<p><strong>Figure 5.2.</strong> Average HTTP response latency across the 29 experimental batches.</p>
+<p><img alt="Average HTTP response latency across experimental batches" src="../images/benchmark-batch-latency.png" /></p>
+<p><strong>Figure 5.3.</strong> Distribution of response latencies across the 29,000 successful requests.</p>
+<p><img alt="Distribution of HTTP response latencies" src="../images/benchmark-latency-distribution.png" /></p>
+<p>All 29,000 requests returned HTTP 200, resulting in a
+100% observed request success rate during the experiment.</p>
+<h3 id="543-results-interpretation">5.4.3 Results Interpretation<a class="headerlink" href="#543-results-interpretation" title="Permanent link">&para;</a></h3>
+<p>The experimental results demonstrate that the application
+successfully handled the evaluated sequential and concurrent
+HTTP workloads without recorded request failures.</p>
+<p>Under the sustained workload, the application processed
+29,000 requests over approximately 30.89 seconds, achieving
+an overall throughput of 938.92 requests per second.
+The aggregate mean response latency was 9.752 ms, while
+the 95th-percentile and 99th-percentile latencies were
+17.605 ms and 26.666 ms, respectively.</p>
+<p>The latency distribution provides additional insight into
+request-processing behavior. The median response latency was
+7.880 ms, compared with a P95 of 17.605 ms and a P99 of
+26.666 ms. As illustrated in Figure 5.3, these measurements
+characterize the distribution of response times and indicate
+that a smaller proportion of requests experienced higher
+latencies than the median.</p>
+<p>Compared with the sequential baseline, concurrent execution
+produced substantially higher observed throughput. The
+1,000-request concurrent benchmark achieved approximately
+1,330.52 requests per second, while the sequential benchmark
+achieved approximately 297.26 requests per second.</p>
+<p>Figures 5.1 and 5.2 provide a batch-level view of throughput
+and average response latency, respectively. Unlike the
+aggregate measurements, these figures reveal how performance
+varied throughout the sustained experiment. Figure 5.3
+complements this analysis by illustrating the distribution
+of individual request latencies.</p>
+<p>A comparison of the batch-level measurements also revealed
+a difference between the earlier and later portions of the
+experiment, as illustrated in Figure 5.4. For descriptive
+analysis, the 29 batches were divided into two consecutive
+phases: batches 1–16 and batches 17–29.</p>
+<p>The phase-level averages are presented in Table 5.4.</p>
+<p><strong>Table 5.4. Descriptive Performance Comparison Across Experimental Phases</strong></p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">Batches 1–16</th>
+<th style="text-align: right;">Batches 17–29</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Number of batches</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>Mean batch throughput (requests/s)</td>
+<td style="text-align: right;">1,336.97</td>
+<td style="text-align: right;">802.10</td>
+</tr>
+<tr>
+<td>Mean batch response latency (ms)</td>
+<td style="text-align: right;">7.447</td>
+<td style="text-align: right;">12.588</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Figure 5.4.</strong> Comparison of mean throughput and response latency
+across the two experimental phases.</p>
+<p><img alt="Comparison of performance across experimental phases" src="../images/benchmark-phase-comparison.png" /></p>
+<p>The later phase exhibited lower mean throughput and higher mean
+response latency than the earlier phase. Specifically, mean batch
+throughput decreased from 1,336.97 to 802.10 requests per second,
+while mean batch response latency increased from 7.447 to 12.588
+milliseconds.</p>
+<p>This pattern indicates that the observed request-processing
+performance was not uniform across all 29 batches. However, the
+comparison is descriptive rather than a controlled investigation
+of the cause of the change. Since CPU utilization, memory
+consumption, and other system-level measurements were not recorded,
+the available evidence does not establish whether the difference
+resulted from resource contention, application behavior, host
+activity, or another factor.</p>
+<p>The phase comparison therefore provides an additional observation
+about performance variation during the sustained workload rather
+than evidence of a specific underlying bottleneck.</p>
+<p>Overall, the measurements demonstrate successful HTTP request
+processing under the evaluated local deployment conditions.</p>
+<h3 id="544-experimental-limitations">5.4.4 Experimental Limitations<a class="headerlink" href="#544-experimental-limitations" title="Permanent link">&para;</a></h3>
+<p>Although the experiments demonstrated successful request
+processing under the evaluated workloads, several factors
+must be considered when interpreting the results.</p>
+<p>First, the benchmarks were conducted on a local macOS
+environment rather than on the remote cloud deployment.
+Second, the evaluated endpoint was <code>/health</code>, which performs
+minimal application processing compared with more
+computationally intensive operations.</p>
+<p>Additionally, the application used Flask's development
+server rather than a production-oriented WSGI server.
+The benchmark therefore characterizes the tested execution
+configuration and does not establish the maximum capacity
+of a production deployment.</p>
+<p>The measurements also include local networking and
+client-side request overhead. CPU and memory utilization
+were not recorded during the experiments.</p>
+<p>Consequently, the results should be interpreted as measured
+performance characteristics of the evaluated configuration,
+rather than generalized production-capacity guarantees.</p>
+<h2 id="55-prometheus-alert-detection-and-recovery-evaluation">5.5 Prometheus Alert Detection and Recovery Evaluation<a class="headerlink" href="#55-prometheus-alert-detection-and-recovery-evaluation" title="Permanent link">&para;</a></h2>
+<h3 id="551-experimental-procedure">5.5.1 Experimental Procedure<a class="headerlink" href="#551-experimental-procedure" title="Permanent link">&para;</a></h3>
+<p>A controlled failure experiment was conducted to evaluate how quickly Prometheus detects application downtime and recognizes service recovery.</p>
+<p>The experiment used the ApplicationDown alert with the following configuration:</p>
+<ul>
+<li>Prometheus scrape interval: 5 seconds.</li>
+<li>Evaluation interval: 5 seconds.</li>
+<li>Alert firing duration: 15 seconds.</li>
+<li>Measurement polling interval: 0.5 seconds.</li>
+</ul>
+<p>The Flask application was stopped and subsequently restarted using Docker Compose. The Prometheus rules API was periodically queried to observe alert transitions.</p>
+<p>Detection latency was measured from completion of the container shutdown command until the alert was first observed in the firing state. Recovery latency was measured from completion of the restart command until the alert was observed as inactive.</p>
+<h3 id="552-experimental-results">5.5.2 Experimental Results<a class="headerlink" href="#552-experimental-results" title="Permanent link">&para;</a></h3>
+<p>Three independent trials produced the following results:</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">Trial 1</th>
+<th style="text-align: right;">Trial 2</th>
+<th style="text-align: right;">Trial 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Detection latency (s)</td>
+<td style="text-align: right;">26.171</td>
+<td style="text-align: right;">24.147</td>
+<td style="text-align: right;">23.657</td>
+</tr>
+<tr>
+<td>Recovery latency (s)</td>
+<td style="text-align: right;">9.795</td>
+<td style="text-align: right;">9.275</td>
+<td style="text-align: right;">9.787</td>
+</tr>
+</tbody>
+</table>
+<p>Summary statistics:</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">Mean</th>
+<th style="text-align: right;">Minimum</th>
+<th style="text-align: right;">Maximum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Detection latency (s)</td>
+<td style="text-align: right;">24.658</td>
+<td style="text-align: right;">23.657</td>
+<td style="text-align: right;">26.171</td>
+</tr>
+<tr>
+<td>Recovery latency (s)</td>
+<td style="text-align: right;">9.619</td>
+<td style="text-align: right;">9.275</td>
+<td style="text-align: right;">9.795</td>
+</tr>
+</tbody>
+</table>
+<h3 id="553-controlled-http-error-rate-experiment">5.5.3 Controlled HTTP Error-Rate Experiment<a class="headerlink" href="#553-controlled-http-error-rate-experiment" title="Permanent link">&para;</a></h3>
+<p>A separate controlled experiment was conducted to evaluate the
+Prometheus HighErrorRate alert under simulated application errors.</p>
+<p>The application was configured to generate HTTP 500 responses
+during a controlled workload lasting approximately 100.2 seconds.
+The experiment produced the following observations:</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Experiment duration</td>
+<td style="text-align: right;">100.2 seconds</td>
+</tr>
+<tr>
+<td>HTTP 500 responses</td>
+<td style="text-align: right;">481</td>
+</tr>
+<tr>
+<td>Observed HTTP error ratio</td>
+<td style="text-align: right;">93.68%</td>
+</tr>
+<tr>
+<td>HighErrorRate alert</td>
+<td style="text-align: right;">Firing</td>
+</tr>
+</tbody>
+</table>
+<p>The Prometheus-observed HTTP error ratio reached approximately
+93.68%, and the HighErrorRate alert transitioned to the firing
+state during the experiment.</p>
+<p>After the application was restored to its normal configuration,
+the alert subsequently returned to its inactive state.</p>
+<p>These observations demonstrate that the monitoring configuration
+could identify elevated application error rates and recognize
+their recovery under the tested conditions.</p>
+<p>The experiment complements the application downtime experiment
+by evaluating a different failure condition: an application
+that remains available but returns a high proportion of server
+errors.</p>
+<h3 id="554-results-interpretation">5.5.4 Results Interpretation<a class="headerlink" href="#554-results-interpretation" title="Permanent link">&para;</a></h3>
+<p>The experiments evaluated two complementary application failure
+conditions: complete application unavailability and elevated HTTP
+error rates.</p>
+<p>For the ApplicationDown experiment, Prometheus successfully detected
+application downtime in all three trials. The average observed
+detection latency was approximately 24.66 seconds after completion
+of the shutdown command. Following application restart, the alert
+returned to its inactive state in approximately 9.62 seconds on
+average.</p>
+<p>The HighErrorRate experiment demonstrated that Prometheus could
+also identify application-level errors without requiring the
+application to become unavailable. During the controlled workload,
+481 HTTP 500 responses were recorded over approximately 100.2
+seconds, with an observed HTTP error ratio of approximately 93.68%.
+The HighErrorRate alert transitioned to the firing state and
+subsequently returned to its inactive state after normal application
+operation was restored.</p>
+<p>Together, these experiments demonstrate that the monitoring
+configuration can identify both service availability failures
+and elevated application error rates under the tested local
+conditions.</p>
+<p>The findings illustrate the complementary roles of availability
+monitoring and application-level error monitoring in identifying
+operational incidents. However, the measurements characterize
+the specific experimental configurations and should not be
+interpreted as universal detection or recovery guarantees.</p>
+<h3 id="555-experimental-limitations">5.5.5 Experimental Limitations<a class="headerlink" href="#555-experimental-limitations" title="Permanent link">&para;</a></h3>
+<p>The experiment involved only three trials and used periodic polling of the Prometheus API.</p>
+<p>Consequently, the recorded measurements represent client-observed alert transitions rather than exact internal Prometheus event timestamps.</p>
+<p>Additionally, Docker command completion does not necessarily coincide with the precise moment of application failure or recovery. Notification delivery latency was not measured.</p>
+<p>Further experiments with additional trials and direct timestamp collection would provide a more comprehensive evaluation.</p>
+<h2 id="56-remote-cloud-deployment-evaluation">5.6 Remote Cloud Deployment Evaluation<a class="headerlink" href="#56-remote-cloud-deployment-evaluation" title="Permanent link">&para;</a></h2>
+<h3 id="561-deployment-environment">5.6.1 Deployment Environment<a class="headerlink" href="#561-deployment-environment" title="Permanent link">&para;</a></h3>
+<p>A remote deployment experiment was conducted on an Ubuntu 24.04.5 LTS
+virtual machine hosted on Indiana University Jetstream2 [11]. The
+experiment evaluated whether the CloudOps AI application and its
+supporting monitoring services could be deployed and operated outside
+the local development environment.</p>
+<p>The deployment used Docker Engine and Docker Compose with the project's
+main configuration and cloud-specific override.</p>
+<p>The five deployed services were:</p>
+<ul>
+<li>Flask application: application dashboard, APIs, and application metrics.</li>
+<li>Prometheus: metrics collection, target discovery, and alert evaluation.</li>
+<li>Grafana: monitoring visualization.</li>
+<li>cAdvisor: container resource metrics.</li>
+<li>Redis: shared request limiting and AI inference budgeting.</li>
+</ul>
+<p>AI inference was disabled during this deployment. Consequently, the
+experiment evaluated the monitoring and deployment infrastructure
+independently of an external AI provider.</p>
+<h3 id="562-deployment-verification">5.6.2 Deployment Verification<a class="headerlink" href="#562-deployment-verification" title="Permanent link">&para;</a></h3>
+<p>The remote deployment was verified through container health checks,
+the deployment smoke-test script, Prometheus APIs, and Grafana's health
+endpoint.</p>
+<p>The deployment smoke test completed successfully, with all five
+service checks passing.</p>
+<table>
+<thead>
+<tr>
+<th>Verification</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flask application health</td>
+<td>Passed</td>
+</tr>
+<tr>
+<td>Prometheus readiness</td>
+<td>Passed</td>
+</tr>
+<tr>
+<td>Grafana health</td>
+<td>Passed</td>
+</tr>
+<tr>
+<td>cAdvisor health</td>
+<td>Passed</td>
+</tr>
+<tr>
+<td>Redis connectivity</td>
+<td>Passed</td>
+</tr>
+<tr>
+<td>Deployment smoke test</td>
+<td>5/5 checks passed</td>
+</tr>
+<tr>
+<td>Prometheus Flask target discovery</td>
+<td>Healthy</td>
+</tr>
+<tr>
+<td>Prometheus cAdvisor target discovery</td>
+<td>Healthy</td>
+</tr>
+<tr>
+<td>Prometheus alert-rule loading</td>
+<td>Verified</td>
+</tr>
+<tr>
+<td>Container CPU metrics</td>
+<td>Available</td>
+</tr>
+<tr>
+<td>Remote Grafana access</td>
+<td>Verified through SSH port forwarding</td>
+</tr>
+</tbody>
+</table>
+<p>Prometheus successfully discovered the Flask application at
+<code>app:8000</code> and cAdvisor at <code>cadvisor:8080</code>. Both targets reported
+a healthy status, and Prometheus successfully loaded the configured
+application and infrastructure alert rules.</p>
+<p>The Prometheus query API also returned container CPU metrics,
+confirming that infrastructure metrics were being collected.</p>
+<p>Grafana's health API returned a healthy database status. The Flask
+application and monitoring interfaces were subsequently accessed
+remotely through an SSH tunnel. This allowed the dashboards to be
+viewed from the development machine without exposing the administrative
+interfaces directly to the public internet.</p>
+<p>Deployment verification evidence was retained separately from the
+Git repository.</p>
+<h3 id="563-results-and-limitations">5.6.3 Results and Limitations<a class="headerlink" href="#563-results-and-limitations" title="Permanent link">&para;</a></h3>
+<p>The December 7, 2026 deployment successfully demonstrated that all five
+CloudOps AI services could be started, become healthy, and operate
+together in a remote Jetstream2 environment.</p>
+<p>The successful 5/5 smoke test, healthy Prometheus targets, loaded
+alert rules, available container metrics, and remote Grafana access
+provide evidence of functional deployment and monitoring integration.</p>
+<p>However, this experiment was not designed to measure remote application
+performance, cloud scalability, or live AI inference quality. It also
+did not constitute a comparative evaluation of cloud providers.</p>
+<p>The deployment therefore establishes successful operational
+verification on Jetstream2, rather than equivalent validation across
+multiple cloud platforms. AWS EC2 and Chameleon Cloud deployment
+evaluations remain outstanding.</p>
+<h2 id="57-evaluation-of-hybrid-ai-assisted-troubleshooting">5.7 Evaluation of Hybrid AI-Assisted Troubleshooting<a class="headerlink" href="#57-evaluation-of-hybrid-ai-assisted-troubleshooting" title="Permanent link">&para;</a></h2>
+<h3 id="571-evaluation-approach">5.7.1 Evaluation Approach<a class="headerlink" href="#571-evaluation-approach" title="Permanent link">&para;</a></h3>
+<p>The hybrid troubleshooting component combines deterministic, rule-based diagnosis with optional large language model (LLM) assistance.</p>
+<p>The implementation was evaluated through code-level verification and automated tests covering provider integration, response validation, caching, inference budgeting, and fallback behavior.</p>
+<p>The system supports two LLM providers:</p>
+<ul>
+<li>OpenAI-compatible API integration.</li>
+<li>Local inference through Ollama.</li>
+</ul>
+<p>The rule-based diagnostic engine provides recommendations for selected incidents, including application downtime, high HTTP error rates, excessive CPU usage, and high memory usage.</p>
+<h3 id="572-fallback-and-reliability-evaluation">5.7.2 Fallback and Reliability Evaluation<a class="headerlink" href="#572-fallback-and-reliability-evaluation" title="Permanent link">&para;</a></h3>
+<p>The hybrid analysis component uses rule-based recommendations when AI assistance is disabled, unavailable, or returns an invalid response.</p>
+<p>Additional reliability mechanisms include:</p>
+<ul>
+<li>A bounded diagnosis cache with a 15-minute time-to-live.</li>
+<li>A maximum of 100 cached diagnoses per application process.</li>
+<li>A sliding-window inference budget of 10 requests per minute.</li>
+<li>Redis-backed shared inference budgeting when Redis is configured.</li>
+<li>Fallback to deterministic diagnosis when the shared inference budget is unavailable or exhausted.</li>
+<li>Validation of the structure and data types of AI-generated responses.</li>
+</ul>
+<p>Automated tests verified the expected fallback behavior and inference-budget decisions.</p>
+<h3 id="573-redis-inference-budget-and-failure-resilience-experiments">5.7.3 Redis Inference Budget and Failure Resilience Experiments<a class="headerlink" href="#573-redis-inference-budget-and-failure-resilience-experiments" title="Permanent link">&para;</a></h3>
+<p>Additional controlled experiments evaluated the shared Redis-backed inference budget, concurrent reservation behavior, and application operation during Redis unavailability.</p>
+<p>The configured inference budget permitted a maximum of 10 inference attempts within a rolling 60-second window.</p>
+<p>A concurrent reservation experiment submitted 20 simultaneous requests to Redis using the implemented Lua-based reservation logic. The experiment produced the following results:</p>
+<p><strong>Table 5.5. Concurrent Redis Inference Budget Results</strong></p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Concurrent reservation attempts</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>Accepted reservations</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Rejected reservations</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Final Redis reservations</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Configured budget</td>
+<td style="text-align: right;">10 per 60 seconds</td>
+</tr>
+</tbody>
+</table>
+<p>The results demonstrate that the Redis reservation mechanism maintained the configured limit under concurrent access. No more than 10 reservations were accepted during the experiment.</p>
+<p>A separate failure-resilience experiment evaluated the application's behavior when Redis became unavailable. The Redis container was deliberately stopped while the Flask application, Prometheus, Grafana, and cAdvisor remained operational.</p>
+<p>The application health endpoint continued returning HTTP 200 responses. A controlled workload generated 45 HTTP 500 requests, resulting in a HighErrorRate incident.</p>
+<p>The incident API successfully returned the detected incident with a rule-based diagnosis, despite AI assistance remaining enabled. This behavior was consistent with the implementation's fail-closed inference-budget policy: when the shared Redis budget could not be checked, AI inference was not attempted and deterministic troubleshooting recommendations were returned instead.</p>
+<p>Redis was subsequently restarted, and connectivity was verified successfully using the Redis PING command, which returned PONG.</p>
+<p><strong>Table 5.6. Redis Failure and Recovery Results</strong></p>
+<table>
+<thead>
+<tr>
+<th>Measurement</th>
+<th>Observed result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Redis during failure experiment</td>
+<td>Stopped</td>
+</tr>
+<tr>
+<td>Flask health endpoint</td>
+<td>HTTP 200</td>
+</tr>
+<tr>
+<td>Controlled HTTP error workload</td>
+<td>45 requests</td>
+</tr>
+<tr>
+<td>HighErrorRate incident</td>
+<td>Firing</td>
+</tr>
+<tr>
+<td>Incident API</td>
+<td>Successful</td>
+</tr>
+<tr>
+<td>Diagnosis type during Redis outage</td>
+<td>Rule-based</td>
+</tr>
+<tr>
+<td>Redis after recovery</td>
+<td>PONG</td>
+</tr>
+</tbody>
+</table>
+<p>Together, these experiments demonstrate two important reliability properties: atomic enforcement of the shared inference budget under concurrent requests and continued availability of monitoring and deterministic troubleshooting during a Redis outage.</p>
+<p>The results also illustrate the distinction between the availability of the monitoring application and the availability of its optional AI capabilities. Redis unavailability prevented AI inference but did not prevent incident detection or rule-based diagnosis.</p>
+<p>These mechanisms demonstrate that the AI component is designed to operate as an optional enhancement rather than a mandatory dependency of the monitoring system.</p>
+<h3 id="574-evaluation-limitations">5.7.4 Evaluation Limitations<a class="headerlink" href="#574-evaluation-limitations" title="Permanent link">&para;</a></h3>
+<p>Although the hybrid architecture and its supporting reliability mechanisms have been implemented, a comprehensive quantitative evaluation of live AI inference has not yet been completed.</p>
+<p>In particular, the experiments have not established:</p>
+<ul>
+<li>Diagnostic accuracy against independently verified root causes.</li>
+<li>Consistency of recommendations across repeated inference runs.</li>
+<li>Response latency across different AI providers.</li>
+<li>Comparative performance between OpenAI and Ollama.</li>
+<li>The operational benefit of AI-assisted diagnosis compared with rule-based recommendations alone.</li>
+</ul>
+<p>Consequently, the current results establish implementation and fallback functionality rather than the diagnostic effectiveness of the AI component.</p>
+<p>Future experiments should evaluate live inference using controlled incidents with known underlying causes and compare the resulting recommendations against the deterministic baseline.</p>
+<h2 id="58-overall-evaluation-and-research-limitations">5.8 Overall Evaluation and Research Limitations<a class="headerlink" href="#58-overall-evaluation-and-research-limitations" title="Permanent link">&para;</a></h2>
+<h3 id="581-summary-of-experimental-findings">5.8.1 Summary of Experimental Findings<a class="headerlink" href="#581-summary-of-experimental-findings" title="Permanent link">&para;</a></h3>
+<p>The experimental evaluation provides evidence of the functional integration and operational behavior of the CloudOps AI prototype.</p>
+<p>The principal findings are summarized below.</p>
+<table>
+<thead>
+<tr>
+<th>Evaluation area</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Automated testing</td>
+<td>156 tests and 10 subtests passed</td>
+</tr>
+<tr>
+<td>HTTP performance</td>
+<td>29,000 successful requests in the sustained experiment</td>
+</tr>
+<tr>
+<td>Sustained throughput</td>
+<td>938.92 requests per second</td>
+</tr>
+<tr>
+<td>Average HTTP latency</td>
+<td>9.75 ms</td>
+</tr>
+<tr>
+<td>Application failure detection</td>
+<td>24.658 seconds average</td>
+</tr>
+<tr>
+<td>Application recovery detection</td>
+<td>9.619 seconds average</td>
+</tr>
+<tr>
+<td>Remote deployment</td>
+<td>Five services deployed and healthy on Jetstream2; smoke test passed (5/5)</td>
+</tr>
+<tr>
+<td>Hybrid AI architecture</td>
+<td>Provider integration, caching, inference budgeting, and fallback implemented</td>
+</tr>
+<tr>
+<td>HighErrorRate experiment</td>
+<td>481 HTTP 500 responses; 93.68% observed error ratio; alert fired and recovered</td>
+</tr>
+<tr>
+<td>Redis concurrency</td>
+<td>20 simultaneous attempts; 10 accepted and 10 rejected</td>
+</tr>
+<tr>
+<td>Redis failure resilience</td>
+<td>Monitoring and rule-based diagnosis remained operational during Redis outage</td>
+</tr>
+<tr>
+<td>Live AI diagnostic evaluation</td>
+<td>Pending</td>
+</tr>
+</tbody>
+</table>
+<p>Overall, the results demonstrate that the prototype integrates application monitoring, incident detection, troubleshooting recommendations, and supporting reliability mechanisms.</p>
+<p>The experiments also demonstrate successful operation under the tested local HTTP workloads and successful monitoring integration in a remote cloud environment.</p>
+<p>However, these findings should be interpreted within the limitations of the experimental environment and the scope of the completed experiments.</p>
+<h3 id="582-research-limitations">5.8.2 Research Limitations<a class="headerlink" href="#582-research-limitations" title="Permanent link">&para;</a></h3>
+<p>Several limitations affect the interpretation and generalizability of the results.</p>
+<p>First, HTTP performance measurements were obtained using a lightweight health endpoint and the Flask development server. They do not represent production workload capacity.</p>
+<p>Second, the alert latency experiment involved only three trials and measured client-observed transitions through periodic API polling rather than exact internal Prometheus event timestamps.</p>
+<p>Third, system resource utilization and alert notification delivery latency were not comprehensively evaluated.</p>
+<p>Fourth, remote deployment validation was limited to Jetstream2. Equivalent deployment and performance experiments on AWS and Chameleon Cloud remain outstanding.</p>
+<p>Finally, although the hybrid AI architecture has been implemented and tested at the component level, quantitative evaluation of live AI inference, diagnostic accuracy, and recommendation quality remains incomplete.</p>
+<p>These limitations identify the distinction between the prototype's demonstrated capabilities and the additional experiments required to establish its effectiveness in more demanding operational environments.</p>
+<h2 id="59-future-experimental-work">5.9 Future Experimental Work<a class="headerlink" href="#59-future-experimental-work" title="Permanent link">&para;</a></h2>
+<p>Future evaluation should extend the current experiments in the following areas:</p>
+<ol>
+<li>Repeat HTTP benchmarks using a production WSGI server and more representative application workloads.</li>
+<li>Measure CPU and memory utilization during sustained workloads.</li>
+<li>Conduct additional alert detection and recovery trials.</li>
+<li>Collect precise Prometheus alert transition timestamps.</li>
+<li>Evaluate deployment and monitoring performance on AWS and Chameleon Cloud.</li>
+<li>Compare live AI inference with deterministic rule-based diagnosis.</li>
+<li>Measure AI response latency, diagnostic accuracy, and recommendation quality.</li>
+<li>Evaluate privacy, reliability, and operational considerations associated with external and local LLM providers.</li>
+</ol>
+<p>These experiments would provide a stronger basis for assessing the scalability, reliability, and practical benefits of the proposed monitoring and troubleshooting architecture.</p>
+<h1 id="6-discussion">6. Discussion<a class="headerlink" href="#6-discussion" title="Permanent link">&para;</a></h1>
+<h2 id="61-discussion-overview">6.1 Discussion Overview<a class="headerlink" href="#61-discussion-overview" title="Permanent link">&para;</a></h2>
+<p>This chapter discusses the implementation and experimental findings of the AI-Assisted Cloud Monitoring and Troubleshooting Dashboard. It examines how the results relate to the original project objectives and research questions, identifies the project's principal contributions, and considers the practical implications of integrating monitoring infrastructure with AI-assisted troubleshooting.</p>
+<p>The discussion draws on the functional testing, HTTP performance measurements, alert detection experiments, and remote deployment validation presented in Chapter 5.</p>
+<p>Particular attention is given to the distinction between capabilities demonstrated through implementation and those that require further experimental validation.</p>
+<h2 id="62-interpretation-of-experimental-findings">6.2 Interpretation of Experimental Findings<a class="headerlink" href="#62-interpretation-of-experimental-findings" title="Permanent link">&para;</a></h2>
+<p>The experimental results demonstrate the feasibility of integrating application monitoring, incident detection, and AI-assisted troubleshooting within a unified prototype.</p>
+<p>The successful execution of the automated test suite provides evidence that the principal application components and their interactions behave as expected under the tested conditions. This includes application management, administrator authentication, monitoring APIs, diagnostic fallback, and supporting infrastructure.</p>
+<p>The HTTP performance experiments demonstrated that the application handled the tested local workloads without recorded request failures. The sustained experiment processed 29,000 successful requests over approximately 31 seconds. However, because the benchmark used a lightweight health endpoint and the Flask development server, these results should be interpreted as baseline observations rather than evidence of production-scale performance.</p>
+<p>The alert detection experiments demonstrated that Prometheus could identify application downtime and recognize recovery. The relatively consistent measurements across the three trials suggest that the configured scraping and alert evaluation mechanisms behaved consistently in the tested environment.</p>
+<p>Remote deployment validation demonstrated that all five services could operate together outside the local development environment. The successful smoke test, healthy Prometheus targets, loaded alert rules, available container CPU metrics, Grafana health verification, and remote dashboard access provided evidence of complete service and monitoring integration on Jetstream2.</p>
+<p>Finally, the hybrid AI architecture demonstrates an approach in which deterministic troubleshooting remains available independently of optional inference services. Provider integration, response validation, diagnosis caching, and inference budgeting provide supporting mechanisms for this design.</p>
+<p>The additional Redis experiments provide evidence of the reliability of these mechanisms under concurrent access and supporting-service failure. In the concurrency experiment, 20 simultaneous reservation attempts resulted in 10 accepted and 10 rejected requests, consistent with the configured inference limit. In a separate Redis outage experiment, the application continued responding to health checks and returning rule-based incident diagnoses while Redis was unavailable. These observations demonstrate that the shared inference budget can enforce a limit under concurrent access and that the monitoring application can retain its core troubleshooting functionality when its shared budgeting service fails.</p>
+<p>Nevertheless, the effectiveness and accuracy of live AI-generated diagnoses have not yet been established through quantitative experiments.</p>
+<p>Taken together, these findings demonstrate functional integration and operational feasibility within the scope of the prototype, while leaving broader scalability and diagnostic effectiveness for future evaluation.</p>
+<h2 id="63-discussion-of-research-questions">6.3 Discussion of Research Questions<a class="headerlink" href="#63-discussion-of-research-questions" title="Permanent link">&para;</a></h2>
+<p>This section examines the six research and evaluation questions introduced in Chapter 1. Each question is discussed in relation to the implemented system, the associated engineering decisions, and the experimental findings presented in Chapter 5.</p>
+<h3 id="631-integration-of-monitoring-and-ai-assisted-troubleshooting">6.3.1 Integration of Monitoring and AI-Assisted Troubleshooting<a class="headerlink" href="#631-integration-of-monitoring-and-ai-assisted-troubleshooting" title="Permanent link">&para;</a></h3>
+<p>The first research question examines how application monitoring, incident detection, and AI-assisted troubleshooting can be integrated into a unified containerized platform.</p>
+<p>The project addresses this question through the implementation of an integrated architecture combining Flask, Prometheus, Grafana, cAdvisor, and a hybrid troubleshooting component. These technologies perform complementary roles within the platform. Flask provides the application backend, REST APIs, and administrative interface; Prometheus collects metrics and evaluates alerting rules; Grafana provides monitoring visualization; and cAdvisor supplies container-level resource measurements.</p>
+<p>The integration extends beyond monitoring and visualization. The backend retrieves active and pending Prometheus alerts, normalizes their information, and associates detected incidents with structured troubleshooting analysis. The analysis combines deterministic diagnostic rules with optional LLM-based inference through a configurable provider architecture.</p>
+<p>The platform also incorporates application registration, administrator authentication, monitoring discovery, and supporting infrastructure for persistent application records and shared operational controls. These capabilities provide a unified workflow for managing monitored applications and examining their operational status.</p>
+<p>The successful automated tests, local Docker Compose deployment, and remote Jetstream2 deployment provide evidence that the principal components and their interactions operate as intended in the evaluated environments.</p>
+<p>The results therefore demonstrate that conventional monitoring infrastructure and AI-assisted troubleshooting can be integrated within a single operational platform without making incident detection dependent on external AI services.</p>
+<h3 id="632-effectiveness-of-monitoring-rules-and-incident-detection">6.3.2 Effectiveness of Monitoring Rules and Incident Detection<a class="headerlink" href="#632-effectiveness-of-monitoring-rules-and-incident-detection" title="Permanent link">&para;</a></h3>
+<p>The second research question examines how effectively monitoring rules identify selected application failures and elevated HTTP error rates.</p>
+<p>The project implements Prometheus alerting rules for four operational conditions: ApplicationDown, HighErrorRate, HighCPUUsage, and HighMemoryUsage.</p>
+<p>ApplicationDown identifies unavailable application monitoring targets, while HighErrorRate evaluates the proportion of HTTP 5xx responses over a one-minute observation window. The rule triggers when the error ratio exceeds 5% for at least 30 seconds.</p>
+<p>The HighCPUUsage and HighMemoryUsage rules extend monitoring to container resource consumption. They identify CPU utilization exceeding 80% of one core and memory working-set consumption exceeding 512 MiB, respectively, when the configured conditions persist for one minute.</p>
+<p>The monitoring rules were evaluated through automated tests, configuration checks, and controlled operational experiments. Two application-level failure scenarios were examined.</p>
+<p>First, the ApplicationDown rule was evaluated by stopping and restarting the monitored Flask application. Prometheus successfully detected application unavailability and subsequently recognized service recovery across all three experimental trials.</p>
+<p>Second, the HighErrorRate rule was evaluated by generating HTTP 500 responses during a controlled workload. The experiment recorded 481 HTTP 500 responses over approximately 100.2 seconds, corresponding to an observed HTTP error ratio of approximately 93.68%. Prometheus transitioned the HighErrorRate alert to the firing state, and the alert subsequently returned to its inactive state after normal application operation was restored.</p>
+<p>Together, these experiments demonstrate that the monitoring configuration can identify two distinct application failure conditions: complete service unavailability and elevated HTTP error rates while the application remains available.</p>
+<p>The automated tests and implementation checks provide additional evidence of the configured monitoring mechanisms. However, the quantitative detection and recovery latency measurements presented in the following subsection specifically concern ApplicationDown. Equivalent timing measurements were not established for HighErrorRate, HighCPUUsage, or HighMemoryUsage.</p>
+<p>These findings demonstrate the practical use of metric-based alerting for identifying selected application and infrastructure conditions and providing incident information to the troubleshooting backend.</p>
+<h3 id="633-application-failure-detection-and-recovery-latency">6.3.3 Application Failure Detection and Recovery Latency<a class="headerlink" href="#633-application-failure-detection-and-recovery-latency" title="Permanent link">&para;</a></h3>
+<p>The third research question examines the time required for Prometheus to detect application failures and recognize service recovery under controlled conditions.</p>
+<p>The evaluation involved three independent trials in which the Flask application was stopped and subsequently restarted using Docker Compose. Prometheus was configured with five-second scraping and evaluation intervals, while the ApplicationDown alert required the failure condition to persist for 15 seconds before entering the firing state.</p>
+<p>The measured detection latency ranged from 23.657 to 26.171 seconds, with a mean of 24.658 seconds. Recovery latency ranged from 9.275 to 9.795 seconds, with a mean of 9.619 seconds.</p>
+<p>The relatively consistent measurements across the three trials indicate that the monitoring configuration produced repeatable alert transitions under the tested local conditions.</p>
+<p>The longer detection time compared with the configured 15-second alert duration reflects the combined effect of metric scraping, alert evaluation, and the measurement procedure. Similarly, recovery recognition depends on subsequent successful metric collection and alert reevaluation.</p>
+<p>The experiments therefore demonstrate that the monitoring system can identify application downtime and recognize recovery within measurable time intervals. These measurements provide an operational baseline for the evaluated configuration rather than universal detection or recovery guarantees.</p>
+<h3 id="634-reliability-of-hybrid-ai-assisted-troubleshooting">6.3.4 Reliability of Hybrid AI-Assisted Troubleshooting<a class="headerlink" href="#634-reliability-of-hybrid-ai-assisted-troubleshooting" title="Permanent link">&para;</a></h3>
+<p>The fourth research question examines how deterministic troubleshooting can maintain diagnostic availability when external AI services are disabled or unavailable.</p>
+<p>The project addresses this question through a hybrid troubleshooting architecture that generates a rule-based diagnosis independently of AI inference. When AI assistance is enabled, the system can request additional explanations, possible causes, and recommended troubleshooting actions from the configured language model provider.</p>
+<p>Several mechanisms support the reliability of this architecture.</p>
+<p>First, structured response validation ensures that AI-generated results contain the expected fields and data types. Invalid responses are rejected rather than incorporated into the diagnosis.</p>
+<p>Second, diagnosis caching reduces repeated inference requests for previously analyzed incidents. An inference lock and a subsequent cache check help prevent unnecessary duplicate requests.</p>
+<p>Third, configurable inference budgeting limits the number of AI requests within a specified time window. The implementation supports both a thread-safe in-memory budget and a Redis-backed shared budget for application workers.</p>
+<p>Finally, failure handling preserves deterministic troubleshooting when inference is disabled, the budget is exhausted, Redis is unavailable, or the AI provider encounters an error or returns an invalid response.</p>
+<p>These mechanisms were evaluated through automated tests covering successful AI-assisted analysis, disabled inference, provider failures, invalid responses, cached diagnoses, exhausted inference budgets, and Redis availability failures.</p>
+<p>The results confirm that the platform retains its rule-based troubleshooting functionality across the tested AI availability and failure scenarios.</p>
+<p>An important distinction is that these experiments evaluate the reliability of the integration and fallback mechanisms rather than the diagnostic accuracy of the language models themselves. Quantitative comparisons of AI-generated recommendations against verified incident root causes remain outside the completed evaluation.</p>
+<p>Nevertheless, the implemented architecture demonstrates how AI-assisted analysis can extend conventional troubleshooting without making the availability of basic diagnostic functionality dependent on external inference services.</p>
+<h3 id="635-http-performance-under-different-workloads">6.3.5 HTTP Performance Under Different Workloads<a class="headerlink" href="#635-http-performance-under-different-workloads" title="Permanent link">&para;</a></h3>
+<p>The fifth research question examines the performance and operational behavior of the application under sequential, concurrent, and sustained HTTP workloads.</p>
+<p>The evaluation used the Flask application's <code>/health</code> endpoint and measured client-observed response latency, throughput, and request success.</p>
+<p>The initial experiments covered sequential execution with 100 requests, concurrent execution with 100 requests using ten workers, and a larger concurrent workload of 1,000 requests using ten workers. These experiments achieved throughputs of approximately 297.26, 969.02, and 1,330.52 requests per second, respectively.</p>
+<p>A subsequent sustained workload experiment executed 29 batches of 1,000 requests using ten concurrent workers. The experiment processed 29,000 requests, all of which completed successfully, with no recorded HTTP request failures.</p>
+<p>The sustained experiment recorded an overall throughput of approximately 938.92 requests per second. Aggregate response latency measurements included a mean of 9.75 milliseconds, a median of 7.88 milliseconds, and a 95th-percentile latency of 17.61 milliseconds.</p>
+<p>The results demonstrate that the application handled the tested sequential, concurrent, and sustained workloads without recorded request failures. The higher throughput observed under concurrent execution also illustrates the effect of concurrent request processing on the measured workload.</p>
+<p>However, these measurements represent client-observed performance for a lightweight health endpoint running on the Flask development server. They do not characterize the performance of every backend operation, the complete monitoring workflow, or AI-assisted inference under concurrent workloads.</p>
+<p>Consequently, the experiments provide a measured performance baseline for the evaluated local configuration rather than a production capacity estimate.</p>
+<h3 id="636-deployment-and-operational-integration-across-environments">6.3.6 Deployment and Operational Integration Across Environments<a class="headerlink" href="#636-deployment-and-operational-integration-across-environments" title="Permanent link">&para;</a></h3>
+<p>The sixth research question examines the deployment and operational considerations associated with implementing the monitoring platform in local and remote cloud environments.</p>
+<p>The project implements a Docker Compose deployment that coordinates the Flask application, Prometheus, Grafana, cAdvisor, and Redis. Supporting configurations and service dependencies allow the components to operate together within the local development environment.</p>
+<p>The local deployment was used for functional testing, controlled incident simulation, monitoring verification, and HTTP performance evaluation.</p>
+<p>In addition, all five services were deployed and operationally verified on a Jetstream2 virtual machine. The successful smoke test and additional monitoring checks demonstrated that the complete application stack could operate outside the local development environment.</p>
+<p>The use of configurable application settings, containerized services, and service-specific configurations supports adaptation to different deployment environments. The implementation also incorporates persistent SQLite application storage and shared Redis-based operational controls.</p>
+<p>The deployment experiments therefore demonstrate successful operation in both local and remote cloud environments.</p>
+<p>Nevertheless, successful deployment on Jetstream2 should not be interpreted as equivalent validation across every cloud provider. Although AWS and Chameleon Cloud are relevant deployment targets in the broader project architecture, equivalent operational validation on those platforms was not established by the completed experiments.</p>
+<p>Overall, the findings demonstrate that the implemented monitoring platform can be deployed and operated in different infrastructure contexts, while provider-specific deployment and configuration requirements remain important considerations.</p>
+<h2 id="64-contributions-of-the-project">6.4 Contributions of the Project<a class="headerlink" href="#64-contributions-of-the-project" title="Permanent link">&para;</a></h2>
+<p>The project makes several practical and technical contributions through the design, implementation, and experimental evaluation of an integrated cloud monitoring and troubleshooting platform.</p>
+<h3 id="641-unified-monitoring-and-troubleshooting-architecture">6.4.1 Unified Monitoring and Troubleshooting Architecture<a class="headerlink" href="#641-unified-monitoring-and-troubleshooting-architecture" title="Permanent link">&para;</a></h3>
+<p>The project demonstrates an architecture that combines application monitoring, metrics collection, alert detection, visualization, and troubleshooting recommendations within a single application.</p>
+<p>This integration provides administrators with a common interface for observing application health and investigating selected operational incidents.</p>
+<h3 id="642-hybrid-diagnostic-architecture">6.4.2 Hybrid Diagnostic Architecture<a class="headerlink" href="#642-hybrid-diagnostic-architecture" title="Permanent link">&para;</a></h3>
+<p>A central contribution is the integration of deterministic troubleshooting with optional LLM-based analysis.</p>
+<p>The architecture retains rule-based diagnosis as a fallback while allowing configurable AI providers to generate additional explanations and recommendations.</p>
+<p>This design reduces the dependency of core troubleshooting functionality on external inference services.</p>
+<h3 id="643-reliability-and-resource-management">6.4.3 Reliability and Resource Management<a class="headerlink" href="#643-reliability-and-resource-management" title="Permanent link">&para;</a></h3>
+<p>The implementation incorporates several mechanisms supporting reliable operation, including bounded diagnosis caching, inference budgeting, Redis-backed shared limits, structured response validation, and explicit handling of supporting-service failures.</p>
+<p>The Redis-backed inference budget is particularly important when multiple application workers may attempt AI inference concurrently. The controlled concurrency experiment demonstrated that the implemented Lua-based reservation mechanism accepted 10 of 20 simultaneous attempts, maintaining the configured maximum of 10 reservations within the rolling 60-second window. This provides experimental evidence that the shared budget prevents concurrent workers from independently exceeding the configured limit.</p>
+<p>The Redis outage experiment further demonstrated the value of the hybrid troubleshooting architecture. When Redis was stopped, the application continued responding to health checks and its incident API returned rule-based diagnostic recommendations rather than attempting AI inference without a verified budget reservation. Redis recovery was subsequently confirmed through a successful connectivity check.</p>
+<p>These findings illustrate a useful separation between core monitoring functionality and optional AI capabilities. A failure in supporting infrastructure can restrict AI-assisted operations without necessarily disabling incident detection or deterministic troubleshooting. However, the experiments establish behavior under the tested conditions rather than comprehensive production reliability.</p>
+<h3 id="644-security-conscious-application-management">6.4.4 Security-Conscious Application Management<a class="headerlink" href="#644-security-conscious-application-management" title="Permanent link">&para;</a></h3>
+<p>The project incorporates administrator authentication, browser sessions, CSRF protection, endpoint validation, and explicit monitoring approval.</p>
+<p>The separation between application registration, monitoring approval, and target activation provides an additional control over which external applications may become monitoring targets.</p>
+<h3 id="645-experimental-evaluation">6.4.5 Experimental Evaluation<a class="headerlink" href="#645-experimental-evaluation" title="Permanent link">&para;</a></h3>
+<p>The project provides an experimental baseline covering automated functional testing, HTTP performance, alert detection and recovery, and remote deployment validation.</p>
+<p>Although the evaluation remains limited in scope, it provides measurable observations that can support subsequent development and more comprehensive experiments.</p>
+<h2 id="65-practical-implications">6.5 Practical Implications<a class="headerlink" href="#65-practical-implications" title="Permanent link">&para;</a></h2>
+<p>The implemented platform demonstrates how conventional monitoring systems can be extended beyond collecting and displaying operational metrics to provide contextual troubleshooting guidance.</p>
+<p>By combining incident information with potential causes and recommended actions, the platform provides administrators with structured guidance for investigating common application failures.</p>
+<p>The integration of deterministic troubleshooting with optional AI assistance also provides a practical approach to managing inference availability, request consumption, and dependence on external language-model services.</p>
+<p>Furthermore, the application registration and monitoring approval mechanisms demonstrate the importance of access control when extending monitoring capabilities to external applications.</p>
+<p>Although the platform has been implemented and experimentally evaluated, the completed experiments do not establish production readiness. Production deployment would require further security assessment, broader infrastructure validation, and performance evaluation under representative operational workloads.</p>
+<h2 id="66-challenges-and-lessons-learned">6.6 Challenges and Lessons Learned<a class="headerlink" href="#66-challenges-and-lessons-learned" title="Permanent link">&para;</a></h2>
+<p>The development of the CloudOps AI platform involved several technical and architectural challenges.</p>
+<h3 id="661-integrating-multiple-infrastructure-components">6.6.1 Integrating Multiple Infrastructure Components<a class="headerlink" href="#661-integrating-multiple-infrastructure-components" title="Permanent link">&para;</a></h3>
+<p>Integrating Flask, Prometheus, Grafana, cAdvisor, SQLite, and Redis required careful configuration of service dependencies, network communication, persistent storage, and monitoring endpoints.</p>
+<p>The use of Docker Compose helped establish a reproducible local environment and simplified the management of supporting services.</p>
+<h3 id="662-balancing-ai-integration-and-reliability">6.6.2 Balancing AI Integration and Reliability<a class="headerlink" href="#662-balancing-ai-integration-and-reliability" title="Permanent link">&para;</a></h3>
+<p>Integrating external and local language-model providers introduced additional considerations involving inference availability, response validation, latency, and resource consumption.</p>
+<p>Retaining deterministic troubleshooting as a fallback helped ensure that basic diagnostic functionality remained available independently of AI inference.</p>
+<h3 id="663-application-security-and-monitoring-controls">6.6.3 Application Security and Monitoring Controls<a class="headerlink" href="#663-application-security-and-monitoring-controls" title="Permanent link">&para;</a></h3>
+<p>Application registration and monitoring discovery introduced security considerations beyond ordinary application development.</p>
+<p>The implementation therefore separated registration, approval, target preview, and monitoring activation. Authentication, CSRF protection, endpoint restrictions, and DNS validation were incorporated to reduce risks associated with managing external monitoring targets.</p>
+<h3 id="664-evaluating-monitoring-behavior">6.6.4 Evaluating Monitoring Behavior<a class="headerlink" href="#664-evaluating-monitoring-behavior" title="Permanent link">&para;</a></h3>
+<p>Measuring alert detection and recovery required controlled application failures and repeated observations of Prometheus alert states.</p>
+<p>The experiments highlighted the importance of distinguishing application failure time, container command completion, alert evaluation, and client-observed state transitions. This distinction is important when interpreting monitoring latency measurements.</p>
+<p>The additional Redis outage experiment provided another important operational observation. Although the shared inference-budget service was unavailable, the Flask application continued responding to health checks and the incident API returned rule-based recommendations for a detected HighErrorRate incident. This demonstrated that the failure of an optional supporting service did not automatically result in the loss of the core monitoring and troubleshooting workflow.</p>
+<p>The concurrent reservation experiment also highlighted the importance of testing shared resource controls under simultaneous access rather than relying exclusively on sequential functional tests. The observed 10 accepted and 10 rejected reservations provided evidence that the configured shared inference limit was maintained during the tested concurrent workload.</p>
+<p>These experiments reinforced the importance of evaluating not only whether individual components work under normal conditions, but also how the overall application behaves when supporting services become unavailable or multiple workers compete for shared resources.</p>
+<h3 id="665-managing-development-scope">6.6.5 Managing Development Scope<a class="headerlink" href="#665-managing-development-scope" title="Permanent link">&para;</a></h3>
+<p>The project combines cloud infrastructure, software engineering, monitoring, security, and AI-assisted troubleshooting. Implementing and evaluating all these components within a semester required prioritizing the core monitoring and troubleshooting workflow.</p>
+<p>The development process therefore focused on completing the primary architecture and its supporting experiments before pursuing additional extensions.</p>
+<p>These experiences reinforced the importance of incremental development, automated testing, explicit security boundaries, and evidence-based evaluation.</p>
+<h2 id="67-remaining-limitations">6.7 Remaining Limitations<a class="headerlink" href="#67-remaining-limitations" title="Permanent link">&para;</a></h2>
+<p>Although the core functionality has been implemented and tested, several areas remain outside the scope of the completed experimental evaluation or require further validation.</p>
+<p>The experimental evaluation includes local Docker Compose testing and a complete five-service remote deployment on Jetstream2. Equivalent deployment validation on AWS and Chameleon Cloud remains outstanding.</p>
+<p>The HTTP benchmarks use a lightweight endpoint and the Flask development server. More representative workloads and a production WSGI server are necessary for meaningful capacity evaluation.</p>
+<p>The AI component has not undergone a comprehensive live-inference evaluation against independently verified incident causes. Its diagnostic accuracy and practical benefits therefore remain undetermined.</p>
+<p>Additionally, the current implementation does not provide autonomous incident remediation, comprehensive distributed tracing, or production-grade multi-node monitoring. Quantitative evaluation of alert notification delivery has also not been completed.</p>
+<p>These limitations define the boundary of the current implementation and provide direction for future development.</p>
+<h1 id="7-conclusion">7. Conclusion<a class="headerlink" href="#7-conclusion" title="Permanent link">&para;</a></h1>
+<p>This project presented the design, implementation, and experimental evaluation of an AI-Assisted Cloud Monitoring and Troubleshooting Dashboard. Its primary objective was to investigate how application monitoring, incident detection, and AI-assisted troubleshooting could be integrated into a unified platform.</p>
+<p>The implemented system combines a Flask-based backend with Prometheus metrics collection, Grafana visualization, cAdvisor container monitoring, SQLite for persistent application registration, and Redis for shared request limiting and AI inference budgeting. It also incorporates administrator authentication, browser session management, monitoring approval, and application discovery mechanisms.</p>
+<p>A central contribution is the hybrid troubleshooting architecture, which combines deterministic diagnostic rules with optional large language model integrations. The implementation incorporates structured response validation, configurable inference providers, diagnosis caching, inference budgeting, and fallback mechanisms. Automated testing confirmed that deterministic troubleshooting remains available across the tested scenarios involving disabled AI assistance, provider failures, invalid responses, exhausted inference budgets, and Redis availability failures. These findings demonstrate the reliability of the implemented integration mechanisms, although the diagnostic accuracy of live AI-generated recommendations has not yet been quantitatively established.</p>
+<p>The experimental evaluation produced several measurable findings. The automated test suite completed with 156 passing tests and 10 additional passing subtests, with no recorded failures. HTTP performance experiments processed 29,000 successful requests during the sustained workload, achieving an overall throughput of 938.92 requests per second. The measured mean response latency was 9.75 milliseconds, with a 95th-percentile latency of 17.605 milliseconds. In three controlled application failure and recovery trials, Prometheus recorded a mean detection latency of 24.658 seconds and a mean recovery recognition latency of 9.619 seconds. A separate HighErrorRate experiment recorded 481 HTTP 500 responses over approximately 100.2 seconds, with an observed error ratio of 93.68%; the alert successfully fired and subsequently returned to its inactive state.</p>
+<p>Additional experiments evaluated the reliability of the Redis-backed inference budget and the application's behavior during supporting-service failure. Under 20 simultaneous reservation attempts, the shared Redis mechanism accepted 10 requests and rejected 10, maintaining the configured inference limit. In a separate experiment, stopping Redis did not prevent the application from responding to health checks or returning rule-based diagnoses for detected incidents. Redis connectivity was subsequently restored and verified. These findings demonstrate the ability of the implemented architecture to enforce shared inference limits under the tested concurrent workload while retaining core monitoring and troubleshooting functionality during a Redis outage.</p>
+<p>The project also demonstrated successful local containerized deployment and a complete five-service deployment on the Indiana University Jetstream2 research cloud. On December 7, 2026, all five services passed the deployment smoke test. Prometheus successfully discovered the Flask and cAdvisor monitoring targets, loaded the configured alert rules, and exposed container CPU metrics. Grafana health and remote dashboard access through SSH port forwarding were also verified. These results provide evidence of the platform's operational integration in both local and remote deployment environments.</p>
+<p>The findings should nevertheless be interpreted within the scope of the completed evaluation. HTTP performance measurements were obtained using a lightweight health endpoint and the Flask development server. Remote deployment validation was conducted on Jetstream2, and equivalent operational validation on AWS and Chameleon Cloud remains outstanding. Furthermore, comprehensive live-inference experiments evaluating AI-generated diagnostic accuracy against independently verified incident causes have not been completed.</p>
+<p>Future work can extend the platform through deployment validation on additional cloud providers, performance evaluation using production-grade application servers, broader infrastructure monitoring experiments, and systematic assessment of AI-generated troubleshooting recommendations. Additional investigation could also examine the effectiveness of diagnostic assistance in reducing incident investigation time and improving operational decision-making.</p>
+<p>In conclusion, this project demonstrates the successful implementation and experimental evaluation of an integrated cloud monitoring and troubleshooting platform. By combining conventional monitoring infrastructure, deterministic diagnosis, and optional AI-assisted analysis, it establishes a practical technical foundation for further research and development into AI-enhanced cloud operations.</p>
+<h1 id="acknowledgements">Acknowledgements<a class="headerlink" href="#acknowledgements" title="Permanent link">&para;</a></h1>
+<p>I would like to express my sincere appreciation to Professor Gregor von
+Laszewski, the course instructor, for his guidance and support throughout
+the development of this project.</p>
+<p>I also acknowledge the computational resources provided through Indiana
+University's Jetstream2 research cloud, which supported the remote
+deployment and verification experiments.</p>
+<p>AI-assisted development tools were used as supplementary implementation
+and learning aids during the project. OpenAI GPT-6 was used to assist
+with technical reasoning, code review, debugging, and documentation.
+Gemma 4, accessed through the Jetstream environment, was also used for
+implementation assistance, including code-related problem solving and
+development support.</p>
+<p>These tools supported the development process but did not replace the
+author's responsibility for the system design, implementation decisions,
+experimental procedures, verification of results, and final interpretation
+of the findings. Experimental results reported in this document are based
+on the project's recorded tests and deployment evidence.</p>
+<h1 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h1>
+<p>[1] OpenTelemetry Authors, "Signals," OpenTelemetry Documentation. [Online]. Available: https://opentelemetry.io/docs/concepts/signals/. Accessed: Nov. 17, 2026.</p>
+<p>[2] Prometheus Authors, "Overview," Prometheus Documentation. [Online]. Available: https://prometheus.io/docs/introduction/overview/. Accessed: Nov. 17, 2026.</p>
+<p>[3] Grafana Labs, "Prometheus Data Source," Grafana Documentation. [Online]. Available: https://grafana.com/docs/grafana/latest/datasources/prometheus/. Accessed: Nov. 17, 2026.</p>
+<p>[4] Prometheus Authors, "Monitoring Docker Container Metrics Using cAdvisor," Prometheus Documentation. [Online]. Available: https://prometheus.io/docs/guides/cadvisor/. Accessed: Nov. 17, 2026.</p>
+<p>[5] Docker Inc., "Docker Compose," Docker Documentation. [Online]. Available: https://docs.docker.com/compose/. Accessed: Nov. 17, 2026.</p>
+<p>[6] P. Notaro, J. Cardoso, and M. Gerndt, "A Survey of AIOps Methods for Failure Management," ACM Transactions on Intelligent Systems and Technology, vol. 12, no. 6, Art. no. 81, Nov. 2021, doi: 10.1145/3483424.</p>
+<p>[7] L. Zhang, T. Jia, M. Jia, Y. Wu, and A. Liu, "A Survey of AIOps in the Era of Large Language Models," ACM Computing Surveys, vol. 58, no. 2, Art. no. 44, pp. 1–35, 2026, doi: 10.1145/3746635.</p>
+<p>[8] X. Zhang et al., "Automated Root Causing of Cloud Incidents using In-Context Learning with GPT-4," in Companion Proceedings of the 32nd ACM International Conference on the Foundations of Software Engineering (FSE Companion 2024), 2024, pp. 266–277, doi: 10.1145/3663529.3663846.</p>
+<p>[9] Y. Chen, H. Xie, M. Ma, Y. Kang, and X. Gao, "Automatic Root Cause Analysis via Large Language Models for Cloud Incidents," in Proceedings of the 19th ACM European Conference on Computer Systems (EuroSys 2024), 2024, pp. 674–688, doi: 10.1145/3627703.3629553.</p>
+<p>[10] T. Ahmed, S. Ghosh, C. Bansal, T. Zimmermann, X. Zhang, and S. Rajmohan, "Recommending Root-Cause and Mitigation Steps for Cloud Incidents using Large Language Models," in Proceedings of the 2023 IEEE/ACM 45th International Conference on Software Engineering (ICSE), 2023, pp. 1737–1749, doi: 10.1109/ICSE48619.2023.00149.</p>
+<p>[11] D. Y. Hancock et al., "Jetstream2: Accelerating Cloud Computing via Jetstream," in Proceedings of the Practice and Experience in Advanced Research Computing Conference (PEARC '21), 2021, doi: 10.1145/3437359.3465565.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../.." class="md-footer__link md-footer__link--prev" aria-label="Previous: Home">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Home
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../midterm/" class="md-footer__link md-footer__link--next" aria-label="Next: Midterm Report">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Midterm Report
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
+      
+        <script src="../../javascripts/mermaid-init.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
